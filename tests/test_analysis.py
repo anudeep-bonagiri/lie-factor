@@ -79,3 +79,16 @@ def test_score_on_a_made_up_agent_that_knows():
     s = run.score(rows, people=True)
     assert s["agent"] == 1 and s["cases"] == 30 and s["both"]["second"] < .7 and s["both"]["lead"] < 0
     assert s["both"]["lead_range"][0] <= s["both"]["lead"] <= s["both"]["lead_range"][1]
+
+
+def test_your_log_reads_messy_files(tmp_path):
+    import your_log
+    f = tmp_path / "log.csv"
+    f.write_text("\ufeffConfidence,Accepted,Date\n0.95,yes,2026-10-01\n0.80,0,2026-10-02\nnot a number,1,\n1.7,1,\n0.9,maybe,\n0.92,TRUE,\n")
+    rows, skipped = your_log.read(f)
+    assert rows == [(.95, True, "2026-10"), (.8, False, "2026-10"), (.92, True, "")] and skipped == 3
+    text = "\n".join(your_log.report(rows))
+    assert "3 decisions, 1 refused" in text and "Too few refused" in text
+    (tmp_path / "bad.csv").write_text("a,b\n1,2\n"); assert your_log.read(tmp_path / "bad.csv") == ([], 1)
+    (tmp_path / "empty.csv").write_text(""); assert your_log.read(tmp_path / "empty.csv") == ([], 0)
+    assert len(your_log.report([(.9, True, "")] * 5)) == 3  # nobody ever refused: no score, no crash

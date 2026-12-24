@@ -60,6 +60,21 @@ for (const [name, f, t] of [["below 0.90", (r) => conf(r) < .9, theirs.bar.below
 same("mean stated", m.reduce((a, r) => a + conf(r), 0) / m.length, theirs.stated.mean);
 for (const [mo, t] of Object.entries(theirs.months)) { const x = prop.filter((r) => r.reviewedAt.startsWith(mo)); same(mo, x.length, t.proposals); same(mo + " 0.90", x.filter((r) => conf(r) >= .9).length, t.at_or_above_90); }
 
+if (which === "first") { // the numbers added later
+  const L = JSON.parse(fs.readFileSync(`${ROOT}results/after.json`)), plain = (r) => r.stateReason === "completed" && !comment(r) && why(r) !== "fixed" && !undone(r);
+  const clear = m.filter((r) => !plain(r)), one = (x) => [x.length, x.filter(good.main).length], yes = m.filter((r) => second(r) === 2);
+  for (const [k, f] of [["below", (r) => conf(r) < .9], ["at_or_above", (r) => conf(r) >= .9], ["top", (r) => conf(r) >= .95], ["confirmed", (r) => second(r) === 2]]) {
+    const [n, a] = one(clear.filter(f)), t = L.bar_no_plain_click[k]; same("no plain click " + k, n, t.n); same("no plain click accepted " + k, a, t.accepted);
+  }
+  same("agent among confirmed", pairs(yes, conf, good.main), L.agent_among_confirmed.agent);
+  const bot = prop.filter((r) => r.autoClosedAt); same("bot closes as accepted", pairs([...m, ...bot], conf, (r) => r.autoClosedAt ? true : good.main(r)), L.bot_closes_as_accepted.agent);
+  const starts = bot.map((r) => r.autoClosedAt).sort()[0], when = (r) => r.closedAt ?? r.dismissedAt;
+  same("before", pairs(m.filter((r) => when(r) < starts), conf, good.main), theirs.checks["before automatic closing"].agent); same("after", pairs(m.filter((r) => when(r) >= starts), conf, good.main), theirs.checks["after automatic closing"].agent);
+  const late = m.filter((r) => r.verifiedAt && r.closedAt && r.verifiedAt > r.closedAt); same("late verdicts", pairs(late, second, good.main), theirs.checks["verdict came after the close"].both.second);
+  same("plain clicks", m.filter((r) => plain(r) && !good.main(r)).length, theirs.rejected_as.plain_click);
+}
+for (const [k, x] of Object.entries(Object.groupBy(m, why))) if (theirs.kinds[k].agent !== undefined) same("kind " + k, pairs(x, conf, good.main), theirs.kinds[k].agent);
+
 // Third source: the index file the team publishes for its own tools.
 let inIndex = 0, moved = 0;
 const byKey = new Map(rows.map((r) => [r.repo + "#" + r.number, r]));
