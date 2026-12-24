@@ -30,3 +30,5 @@ docs/DEV_TEMPLATE.md
 docs/facts.json
 .cache/
 .pytest_cache/
+# source data: public but unlicensed, so it is downloaded and never committed
+.raw/
