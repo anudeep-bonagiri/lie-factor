@@ -35,3 +35,15 @@ def wilson(k, n, z=1.959964):
     p, d = k / n, 1 + z * z / n
     mid, half = (p + z * z / (2 * n)) / d, z * ((p * (1 - p) + z * z / (4 * n)) / n) ** 0.5 / d
     return [mid - half, mid + half]
+
+
+def within(score, good, key):
+    """The same score, comparing only pairs that share a key (same month, same repository, same person)."""
+    score, good, key = np.asarray(score, float), np.asarray(good, bool), np.asarray(key, str)
+    top = pairs = 0
+    for k in np.unique(key):
+        m = key == k
+        n = int(good[m].sum()) * int((~good[m]).sum())
+        if n:
+            top, pairs = top + auc(score[m], good[m]) * n, pairs + n
+    return dict(score=float(top / pairs), pairs=int(pairs)) if pairs else None
