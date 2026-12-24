@@ -50,7 +50,7 @@ def fetch(repos):
 
 def front_matter(text):
     out = {}
-    for line in text.split("---", 2)[1].strip().splitlines():
+    for line in text.split("\n---\n", 1)[0].split("\n")[1:]:  # a value may hold "---", so only a whole line ends it
         m = re.match(r"([A-Za-z]\w*): ?(.*)$", line)
         if m:
             value = m.group(2)
