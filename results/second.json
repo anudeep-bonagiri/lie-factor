@@ -1,0 +1,578 @@
+{
+ "commit": "29d967627fb8d871b7ca617ccf9af3a0933511ad",
+ "repositories": [
+  "microsoft/monaco-editor",
+  "microsoft/vscode-eslint",
+  "microsoft/vscode-languageserver-node",
+  "microsoft/vscode-livepreview",
+  "microsoft/vscode-pull-request-github",
+  "microsoft/vscode-python-environments",
+  "microsoft/vscode-python",
+  "microsoft/vscode-remote-release"
+ ],
+ "flow": {
+  "reviewed": 3478,
+  "proposals": 547,
+  "human": 115,
+  "no_reason": 0,
+  "removed_open": 0,
+  "auto_closed": 0,
+  "auto_replied": 0,
+  "other_bot": 15,
+  "reporter": 4,
+  "gone": 8,
+  "undecided": 405,
+  "withdrawn_now": 367,
+  "wrong_then_rereviewed": 0,
+  "first_decision": "2026-08-17T21:53:35Z",
+  "last_decision": "2026-12-19T01:02:30Z"
+ },
+ "rules": {
+  "strict": {
+   "cases": 115,
+   "accepted": 59,
+   "rejected": 56,
+   "agent": 0.7006658595641646,
+   "agent_range": [
+    0.6031803494124922,
+    0.794271031459221
+   ],
+   "people": 12,
+   "agent_range_people": [
+    0.35255357142857147,
+    0.819743292547789
+   ],
+   "both": {
+    "cases": 82,
+    "accepted": 42,
+    "agent": 0.8244047619047619,
+    "second": 0.5464285714285714,
+    "lead": -0.2779761904761905,
+    "agent_range": [
+     0.7305135389224101,
+     0.9051934895291589
+    ],
+    "second_range": [
+     0.453487499127034,
+     0.6389087540842449
+    ],
+    "lead_range": [
+     -0.3960994951291004,
+     -0.15645506919963442
+    ],
+    "lead_range_people": [
+     -0.34696969696969693,
+     0.045454545454545414
+    ]
+   }
+  },
+  "main": {
+   "cases": 115,
+   "accepted": 110,
+   "rejected": 5,
+   "agent": 0.8645454545454545,
+   "agent_range": [
+    0.714028314028314,
+    0.9864864864864865
+   ],
+   "people": 12,
+   "agent_range_people": [
+    0.7592257920571174,
+    0.9430709644625176
+   ],
+   "both": {
+    "cases": 82,
+    "accepted": 80,
+    "agent": 0.784375,
+    "second": 0.9125,
+    "lead": 0.12812499999999993,
+    "agent_range": [
+     0.5185185185185185,
+     1.0
+    ],
+    "second_range": [
+     0.86875,
+     0.9506172839506173
+    ],
+    "lead_range": [
+     -0.1049382716049383,
+     0.3987341772151899
+    ],
+    "lead_range_people": [
+     -0.008839285714285775,
+     0.19137931034482758
+    ]
+   }
+  },
+  "loose": {
+   "cases": 115,
+   "accepted": 115,
+   "rejected": 0
+  }
+ },
+ "bar": {
+  "below": {
+   "n": 4,
+   "accepted": 2,
+   "share": 0.5,
+   "range": [
+    0.15003898774401986,
+    0.8499610122559802
+   ]
+  },
+  "at_or_above": {
+   "n": 111,
+   "accepted": 108,
+   "share": 0.972972972972973,
+   "range": [
+    0.9235375929627093,
+    0.9907663615745764
+   ]
+  },
+  "middle": {
+   "n": 50,
+   "accepted": 47,
+   "share": 0.94,
+   "range": [
+    0.8378290820312557,
+    0.9793850298115638
+   ]
+  },
+  "top": {
+   "n": 61,
+   "accepted": 61,
+   "share": 1.0,
+   "range": [
+    0.9407561312226413,
+    1.0
+   ]
+  },
+  "gap": 0.472972972972973,
+  "gap_range": [
+   -0.036036036036036,
+   0.9824561403508771
+  ],
+  "gap_range_people": [
+   -0.04225352112676062,
+   0.98
+  ]
+ },
+ "stated": {
+  "mean": 0.9471304347826087,
+  "accepted": 0.9565217391304348,
+  "over": -0.00939130434782609,
+  "over_range": [
+   -0.042521739130435,
+   0.029567391304347906
+  ],
+  "over_range_people": [
+   -0.05359158415841592,
+   0.06574305555555565
+  ],
+  "mean_at_or_above": 0.9494594594594594
+ },
+ "bands": [
+  {
+   "low": 0.85,
+   "high": 0.9,
+   "mean": 0.8825,
+   "n": 4,
+   "accepted": 2,
+   "share": 0.5,
+   "range": [
+    0.15003898774401986,
+    0.8499610122559802
+   ]
+  },
+  {
+   "low": 0.9,
+   "high": 0.93,
+   "mean": 0.9099999999999998,
+   "n": 22,
+   "accepted": 20,
+   "share": 0.9090909090909091,
+   "range": [
+    0.721850529721749,
+    0.9747045712376774
+   ]
+  },
+  {
+   "low": 0.93,
+   "high": 0.95,
+   "mean": 0.9371428571428574,
+   "n": 28,
+   "accepted": 27,
+   "share": 0.9642857142857143,
+   "range": [
+    0.8228780209422653,
+    0.9936674802210836
+   ]
+  },
+  {
+   "low": 0.95,
+   "high": 0.97,
+   "mean": 0.9570967741935484,
+   "n": 31,
+   "accepted": 31,
+   "share": 1.0,
+   "range": [
+    0.889744602991977,
+    1.0
+   ]
+  },
+  {
+   "low": 0.97,
+   "high": 1.01,
+   "mean": 0.9819999999999999,
+   "n": 30,
+   "accepted": 30,
+   "share": 1.0,
+   "range": [
+    0.886486605238548,
+    1.0
+   ]
+  }
+ ],
+ "verdicts": {
+  "refuted": {
+   "n": 16,
+   "accepted": 14,
+   "share": 0.875,
+   "range": [
+    0.6397717251782153,
+    0.9650225125737311
+   ]
+  },
+  "unverifiable": {
+   "n": 3,
+   "accepted": 3,
+   "share": 1.0,
+   "range": [
+    0.4385029643606803,
+    1.0
+   ]
+  },
+  "confirmed": {
+   "n": 63,
+   "accepted": 63,
+   "share": 1.0,
+   "range": [
+    0.9425287995566037,
+    1.0000000000000002
+   ]
+  }
+ },
+ "act_alone": {
+  "no bar": {
+   "n": 115,
+   "accepted": 110,
+   "share": 0.9565217391304348,
+   "range": [
+    0.9022421500841081,
+    0.981287899011625
+   ]
+  },
+  "0.90 bar": {
+   "n": 111,
+   "accepted": 108,
+   "share": 0.972972972972973,
+   "range": [
+    0.9235375929627093,
+    0.9907663615745764
+   ]
+  },
+  "0.95 bar": {
+   "n": 61,
+   "accepted": 61,
+   "share": 1.0,
+   "range": [
+    0.9407561312226413,
+    1.0
+   ]
+  },
+  "confirmed": {
+   "n": 63,
+   "accepted": 63,
+   "share": 1.0,
+   "range": [
+    0.9425287995566037,
+    1.0000000000000002
+   ]
+  },
+  "confirmed and 0.95": {
+   "n": 32,
+   "accepted": 32,
+   "share": 1.0,
+   "range": [
+    0.8928208002353198,
+    1.0000000000000002
+   ]
+  }
+ },
+ "kinds": {
+  "fixed": {
+   "cases": 24,
+   "accepted": 24,
+   "rejected": 0
+  },
+  "duplicate": {
+   "cases": 59,
+   "accepted": 56,
+   "rejected": 3,
+   "agent": 0.75,
+   "agent_range": [
+    0.43103448275862066,
+    0.9913793103448276
+   ],
+   "both": {
+    "cases": 58,
+    "accepted": 56,
+    "agent": 0.7232142857142857,
+    "second": 0.9017857142857143,
+    "lead": 0.1785714285714286,
+    "agent_range": [
+     0.3864200595829196,
+     1.0
+    ],
+    "second_range": [
+     0.8461538461538461,
+     0.9537037037037037
+    ],
+    "lead_range": [
+     -0.1228070175438597,
+     0.5175438596491229
+    ]
+   }
+  },
+  "judgement": {
+   "cases": 32,
+   "accepted": 30,
+   "rejected": 2,
+   "agent": 0.9333333333333333,
+   "agent_range": [
+    0.7903225806451613,
+    1.0
+   ]
+  }
+ },
+ "rejected_as": {
+  "removed_or_wrong": 0,
+  "plain_click": 3,
+  "other_reason": 2
+ },
+ "checks": {
+  "no agent comment": {
+   "cases": 56,
+   "accepted": 51,
+   "rejected": 5,
+   "agent": 0.8019607843137255,
+   "agent_range": [
+    0.5963541666666666,
+    0.9711538461538461
+   ],
+   "both": {
+    "cases": 40,
+    "accepted": 38,
+    "agent": 0.6578947368421053,
+    "second": 0.8947368421052632,
+    "lead": 0.23684210526315785,
+    "agent_range": [
+     0.2638888888888889,
+     1.0
+    ],
+    "second_range": [
+     0.8243243243243243,
+     0.9583333333333334
+    ],
+    "lead_range": [
+     -0.13157894736842102,
+     0.641025641025641
+    ]
+   }
+  },
+  "no plain click": {
+   "cases": 112,
+   "accepted": 110,
+   "rejected": 2,
+   "agent": 0.7318181818181818,
+   "agent_range": [
+    0.5863636363636363,
+    0.8693693693693694
+   ],
+   "both": {
+    "cases": 81,
+    "accepted": 80,
+    "agent": 0.58125,
+    "second": 0.9125,
+    "lead": 0.33124999999999993,
+    "agent_range": [
+     0.48717948717948717,
+     0.6772151898734177
+    ],
+    "second_range": [
+     0.86875,
+     0.95
+    ],
+    "lead_range": [
+     0.23749999999999993,
+     0.42500000000000004
+    ]
+   }
+  },
+  "verdict came after the close": {
+   "cases": 20,
+   "accepted": 19,
+   "rejected": 1,
+   "agent": 0.7894736842105263,
+   "agent_range": [
+    0.6052631578947368,
+    0.9473684210526315
+   ],
+   "both": {
+    "cases": 20,
+    "accepted": 19,
+    "agent": 0.7894736842105263,
+    "second": 0.868421052631579,
+    "lead": 0.07894736842105265,
+    "agent_range": [
+     0.6052631578947368,
+     0.9473684210526315
+    ],
+    "second_range": [
+     0.7631578947368421,
+     0.9722222222222222
+    ],
+    "lead_range": [
+     -0.06056985294117646,
+     0.23684210526315785
+    ]
+   }
+  }
+ },
+ "within": {
+  "review month": {
+   "score": 0.9067796610169492,
+   "pairs": 177
+  },
+  "kind": {
+   "score": 0.7982456140350878,
+   "pairs": 228
+  },
+  "person": {
+   "score": 0.9393939393939394,
+   "pairs": 66
+  },
+  "repository": {
+   "score": 0.8478260869565217,
+   "pairs": 115
+  }
+ },
+ "by_repository": {
+  "microsoft/monaco-editor": {
+   "cases": 0,
+   "accepted": 0,
+   "rejected": 0
+  },
+  "microsoft/vscode-eslint": {
+   "cases": 13,
+   "accepted": 13,
+   "rejected": 0
+  },
+  "microsoft/vscode-languageserver-node": {
+   "cases": 1,
+   "accepted": 1,
+   "rejected": 0
+  },
+  "microsoft/vscode-livepreview": {
+   "cases": 14,
+   "accepted": 14,
+   "rejected": 0
+  },
+  "microsoft/vscode-pull-request-github": {
+   "cases": 25,
+   "accepted": 22,
+   "rejected": 3,
+   "agent": 0.9393939393939394,
+   "agent_range": [
+    0.7708333333333334,
+    1.0
+   ],
+   "both": {
+    "cases": 21,
+    "accepted": 19,
+    "agent": 0.8947368421052632,
+    "second": 0.868421052631579,
+    "lead": -0.02631578947368418,
+    "agent_range": [
+     0.675,
+     1.0
+    ],
+    "second_range": [
+     0.7631578947368421,
+     0.9705882352941176
+    ],
+    "lead_range": [
+     -0.19999999999999996,
+     0.17500000000000004
+    ]
+   }
+  },
+  "microsoft/vscode-python-environments": {
+   "cases": 9,
+   "accepted": 8,
+   "rejected": 1,
+   "agent": 0.9375,
+   "agent_range": [
+    0.8125,
+    1.0
+   ]
+  },
+  "microsoft/vscode-python": {
+   "cases": 11,
+   "accepted": 11,
+   "rejected": 0
+  },
+  "microsoft/vscode-remote-release": {
+   "cases": 42,
+   "accepted": 41,
+   "rejected": 1,
+   "agent": 0.6829268292682927,
+   "agent_range": [
+    0.5375,
+    0.8170731707317073
+   ]
+  }
+ },
+ "months": {
+  "2026-08": {
+   "proposals": 56,
+   "at_or_above_90": 53,
+   "share": 0.9464285714285714,
+   "median": 0.96
+  },
+  "2026-09": {
+   "proposals": 13,
+   "at_or_above_90": 13,
+   "share": 1.0,
+   "median": 0.97
+  },
+  "2026-10": {
+   "proposals": 78,
+   "at_or_above_90": 76,
+   "share": 0.9743589743589743,
+   "median": 0.94
+  },
+  "2026-11": {
+   "proposals": 377,
+   "at_or_above_90": 368,
+   "share": 0.9761273209549072,
+   "median": 0.94
+  },
+  "2026-12": {
+   "proposals": 23,
+   "at_or_above_90": 23,
+   "share": 1.0,
+   "median": 0.96
+  }
+ }
+}
