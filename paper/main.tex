@@ -1,0 +1,201 @@
+% Build with: make paper   (LuaLaTeX from TinyTeX). Every result comes in through \n{...} from numbers.tex.
+\documentclass[10pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,top=0.95in,bottom=0.95in]{geometry}
+\usepackage{fontspec,xcolor,graphicx,booktabs,tabularx,array,caption,float,etoolbox}
+\usepackage[hidelinks,pdfusetitle]{hyperref}
+\setmainfont{texgyrepagella}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,ItalicFont=*-italic,BoldItalicFont=*-bolditalic]
+\newfontfamily\head{FamiljenGrotesk-Medium}[Path=../fonts/,Extension=.ttf,BoldFont=FamiljenGrotesk-Bold]
+\newfontfamily\sans{FamiljenGrotesk-Regular}[Path=../fonts/,Extension=.ttf,BoldFont=FamiljenGrotesk-Bold]
+\definecolor{ink}{HTML}{1F2A30}\definecolor{soft}{HTML}{55646B}\definecolor{red}{HTML}{C23A2A}\definecolor{pad}{HTML}{EEF3E7}\definecolor{rule}{HTML}{C3D0BC}
+\color{ink}
+\input{numbers.tex}
+\newcommand{\n}[1]{\ifcsname num@#1\endcsname\csname num@#1\endcsname\else\errmessage{No number called #1}\fi}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-2.6ex plus -.6ex}{0.9ex}{\head\bfseries\fontsize{13}{15}\selectfont}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-1.8ex plus -.4ex}{0.5ex}{\head\bfseries\fontsize{10.5}{12.5}\selectfont}}
+\renewcommand\@biblabel[1]{#1.}
+\makeatother
+\captionsetup{font={small},labelfont={bf},labelsep=period,justification=raggedright,singlelinecheck=false,skip=5pt}
+\setlength{\parskip}{0.45em}\setlength{\parindent}{0pt}\frenchspacing\emergencystretch=2em
+\renewcommand{\arraystretch}{1.18}
+\hypersetup{pdftitle={Sure of Itself: when an AI agent says it is 90\% sure, should you let it act alone?},pdfauthor={Anudeep Bonagiri}}
+
+% The drawing slot. Put a photo at paper/hand/drawing.jpg and it appears here. Without it nothing shows and nothing is missing.
+\newcommand{\drawing}{\IfFileExists{hand/drawing.jpg}{%
+\begin{figure}[H]\centering\includegraphics[width=\textwidth,height=2.4in,keepaspectratio]{hand/drawing.jpg}
+\caption*{\textbf{Drawn by hand.} One hundred times the agent said it was 90\% sure or more. Each dot is a time people went along with it. Each cross is a time they did something else.}\end{figure}}{}}
+
+\begin{document}
+\thispagestyle{plain}
+{\raggedright
+{\head\bfseries\fontsize{30}{32}\selectfont Sure of Itself\par}\vspace{5pt}
+{\head\fontsize{14}{18}\selectfont When an AI agent says it is 90\% sure, should you let it act alone?\par}\vspace{9pt}
+{\sans\small Anudeep Bonagiri, University of Texas at San Antonio\par}}
+\vspace{8pt}
+
+\fcolorbox{rule}{pad}{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule}{\vspace{3pt}\small
+{\head\bfseries Abstract.}\enspace
+AI agents now do real work, and one published rule is to let them act alone when they say they are at least 90\% sure. I tested that bar on a public record of \n{proposals} proposals by one AI agent to close reports in the Visual Studio Code issue tracker, each with the confidence the agent stated. A team member then decided \n{cases} of them. When the agent said 90\% or more, people went along with \n{above} of its proposals. When it said less, they went along with \n{below}. As a way to tell accepted proposals from the rest, its number scores \n{agent} (95\% range \n{agent.range}), where 0.5 is a coin flip. A second AI that checked the work without seeing the first one's answer scored \n{both.second} against \n{both.agent} on the same \n{both} cases, but that lead disappears under a stricter definition of accepted. The same 90\% bar let through \n{jul} of proposals in July and \n{dec} in December. I then froze the questions and the code and opened eight smaller repositories. There my main result failed its own test: the number scored \n{two.agent}, on \n{two.cases} decisions of which only \n{two.rejected} went the other way. A stated confidence is not a setting that can be copied from one project or month to the next. It has to be measured against what people decide, in the place where the agent works, before it is used to let the agent act alone.\vspace{3pt}}}
+
+\drawing
+
+\section{Introduction}
+An AI agent can now propose more work than people can check. So teams look for a rule that says which actions need a person, and the easiest signal to reach for is the agent's own confidence. One published guide puts ``90\%+'' confidence and low risk in its auto-approve tier, and lists typical bars for customer service, financial services and healthcare \cite{selfmd}. Amazon Web Services describes a system that compares ``stated confidence against historical accuracy'' as one of eight signals \cite{aws}. When the Visual Studio Code team showed an issue-closing agent to its engineers, the first question was about the score: many proposals were at 0.9 or higher, so ``Why not close all of those automatically?'' \cite{blog}.
+
+If the number is good, the rule frees people for harder work. If it is not, the rule lets mistakes through with a stamp of certainty on them. In an issue tracker the cost is a report that somebody wrote with care. The team feared that people whose reports are wrongly closed would not complain, and would simply stop reporting \cite{blog}. In a bank or a clinic the cost is higher.
+
+This paper asks one question with real decisions: \textbf{does the confidence an agent states tell you which of its proposals people will accept?} It makes three contributions.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item A measurement on \n{cases} human decisions about the work of one deployed agent, under three definitions of accepted.
+\item A test on eight other repositories with the questions, definitions and code frozen first. The main result did not hold there, and I report that as it came out.
+\item A short script that scores any agent's log in the same way, and an estimate of how many turned-down proposals you need before the score means anything.
+\end{enumerate}
+
+\subsection{What is already known}
+Modern neural networks are often badly calibrated: their confidence does not match how often they are right \cite{guo}. Language models do carry some knowledge of their own limits \cite{kadavath}. Asking a chat model for its confidence in words can be better calibrated than its internal probabilities \cite{tian}, yet models that state their confidence tend to be overconfident \cite{xiong}. Agents show the same pattern on benchmarks. One study found agents that succeed 22\% of the time and predict 77\% \cite{kaddour}. Another found every model it tested overconfident, but most better than random at telling success from failure \cite{barkan}. In web search agents, answers given with high confidence were right far more often \cite{browseconf}, and the size of the error depends on the kind of tool in use \cite{xuan}. A study of when to act and when to escalate found that the thresholds models use differ widely, and asks for them to be measured before deployment \cite{disorbo}. Letting a model abstain below a threshold is an old idea with good theory behind it \cite{geifman}, but the theory needs a score that ranks cases well.
+
+These studies score the agent against a known answer. Here the outcome is what the people who own the work did with the proposal. The team itself took the first look at this agent's score. It checked 92 confident proposals and found that those at 0.95 were wrong as often as those at 0.90 \cite{blog,calibration}. I found no other analysis of this ledger in two rounds of searching on December 24, 2026.
+
+\section{Methods}
+\subsection{Data}
+The VS Code Sweeper is an AI agent that reads issues in Microsoft's public trackers. For each one it recommends an action. A proposal to close carries a reason, a drafted comment and a confidence between 0 and 1. A model from a different vendor then checks some proposals without seeing what the first one wrote, and answers confirmed, refuted or unverifiable \cite{blog}. People on the team decide. One public ledger holds a record for each issue: what the agent proposed, how sure it said it was, what the second AI answered, who closed the issue in what role, and whether the agent's comment was used \cite{ledger}.
+
+I use one fixed version of that ledger, commit \texttt{\n{commit}}. The \textbf{first set} is \texttt{microsoft/vscode}, with \n{reviewed} reviewed issues and \n{proposals} proposals to close (Figure~\ref{fig:flow}). The \textbf{second set} pools eight smaller repositories from the same ledger, with \n{two.reviewed} reviewed issues and \n{two.proposals} proposals.
+
+\begin{figure}[h]\includegraphics[width=\textwidth]{fig/flow.pdf}
+\caption{Where the \n{proposals} proposals in the first set went. Only the dark part is used to judge the agent. The bot closed only proposals that the second AI had confirmed. ``Other closes'' are by another bot, by the person who reported the issue, or by an account that no longer exists.}\label{fig:flow}\end{figure}
+
+\subsection{What counts as a decision, and as accepted}
+A proposal is \textbf{human-decided} when a team member closed the issue, or removed the proposal and left the issue open. Closes by a bot, by the reporter or by a deleted account are left out. That leaves \n{human} cases. A decision is \textbf{reversed} when a maintainer removed the proposal, judged the close wrong, or the issue is open again. The ledger does not say outright whether a person agreed, so I define it three ways (Table~\ref{tab:def}).
+
+\begin{table}[h]\small\caption{Three definitions of accepted. A reversed case is never accepted.}\label{tab:def}
+\begin{tabularx}{\textwidth}{@{}l X r r@{}}\toprule
+ & Accepted means & Cases & Accepted\\\midrule
+Strict & The person posted the agent's own comment & \n{strict.cases} & \n{strict.accepted} (\n{strict.share})\\
+\textbf{Main} & The person posted the comment, or closed for the same reason & \textbf{\n{cases}} & \textbf{\n{accepted} (\n{overall})}\\
+Loose & The team closed it, whatever the reason & \n{loose.cases} & \n{loose.accepted} (\n{loose.share})\\\bottomrule
+\end{tabularx}\end{table}
+
+Main is used unless I say otherwise. It leaves out \n{no_reason} early records in which no reason can be read. ``Same reason'' means that GitHub's close reason, or the team's duplicate label, matches what the agent proposed.
+
+\textbf{An example.} The agent said it was 95\% sure that issue 330214 duplicated issue 133843, and the second AI confirmed it. A maintainer removed the proposal. Both are about commenting out code in CSS, but one asks for line comments and the other asks for block comments to be fixed. This counts as not accepted.
+
+\subsection{Measures}
+The score is the area under the ROC curve: the chance that a random accepted proposal carries a higher number than a random one that was not accepted, with ties counting half \cite{hanley}. A coin flip gives 0.5. One guide for diagnostic tests calls 0.7 to 0.8 fair, and anything lower poor or worse \cite{corbacioglu}. The second AI is scored the same way, with refuted, unverifiable and confirmed as 0, 1 and 2, and always against the agent on the same cases. Ranges are the middle 95\% of 10,000 resamples of the cases. Because one person's decisions are alike, I also resample the \n{people} people instead of the cases. Shares in the text and figures carry Wilson ranges in the results file.
+
+\subsection{Order of work, and what was not blind}
+A claim is stronger when the test is fixed before the data is seen \cite{nosek}. The order here was:
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{A first look at \texttt{microsoft/vscode} came before any rule was written.} It used a smaller index file and a script that was not kept, and it found an agent score of 0.555. So nothing about the first set is blind, and I treat all of it as exploratory.
+\item I wrote the definitions and a kill test and committed them (\texttt{30dc95b}). The project would stop if the agent's number scored above 0.65 under any definition, or if the second AI's lead vanished under all three. It passed. The lead held under one of the three.
+\item I explored the first set, then committed the questions, the definitions and the code (\texttt{1da7d5b}).
+\item Only then did I download the second set. The commit times are from my own machine, so a reader has to take this order on trust.
+\end{enumerate}
+The frozen rule for the second set was: with at least 100 human-decided cases, the main result holds if the agent's number scores 0.65 or less, and fails above that. Results added after step 4 are marked $\dagger$.
+
+\subsection{Counting twice}
+A second program in another language reads the same commit, applies the definitions again from their written form, and scores by comparing every pair of cases. It agrees with the first on all \n{checked} counts and scores it checks in the first set and all \n{two.checked} in the second. The publisher's separate index file lists \n{index} of the first set's proposals and \n{two.index} of the second's. Every one has the same confidence, reason and outcome as the ledger.
+
+\section{Results}
+\begin{figure}[t]\includegraphics[width=\textwidth]{fig/marks.pdf}
+\caption{Every human decision in the first set. Top: \n{cases} proposals at the confidence the agent stated. Bottom: the share accepted in seven bands, with 95\% ranges. On the dashed line, the stated number would equal the share accepted.}\label{fig:marks}\end{figure}
+
+\subsection{The number barely separates accepted from not accepted}
+The agent's stated confidence scores \n{agent} (\n{agent.range}; resampling people, \n{agent.people}). It is better than a coin flip, but not by much. Going from under 90\% to 90\% or more raises the share accepted from \n{below} to \n{above}, a gap of \n{gap} points (\n{gap.range}; resampling people, \n{gap.people}). Figure~\ref{fig:marks} shows why the bar does so little: \n{above.not} of the \n{rejected} proposals that people did not accept sit above it. A bar at 95\% keeps only \n{top.n} of the \n{cases} cases and lifts the share accepted to \n{top} (Table~\ref{tab:alone}).
+
+As a percentage the number is too high. The agent said \n{stated} on average and people accepted \n{overall}, a difference of \n{over} points (\n{over.range}). Above the bar it said \n{stated.above} and people accepted \n{above}.
+
+\subsection{A second AI did better, under some definitions}
+On the \n{both} cases that have both, the second AI scores \n{both.second} and the agent \n{both.agent}. The lead is \n{lead} (\n{lead.range}; resampling people, \n{lead.people}). People accepted \n{confirmed} of what the second AI confirmed and \n{refuted} of what it refuted. Once it had confirmed, the agent's number added little: \n{amongconf} (\n{amongconf.range}) among those \n{confirmed.n} cases.$^\dagger$
+
+This lead is not solid. Under the strict definition it is \n{strict.lead} (\n{strict.lead.range}). Under the loose one it is \n{loose.lead} (\n{loose.lead.range}), with only \n{loose.rejected} cases not accepted.
+
+\begin{table}[h]\small\caption{If the agent had been allowed to act alone. The last column$^\dagger$ leaves out \n{plain} closes that may only be a click on GitHub's plain Close button (Section~\ref{sec:limits}).}\label{tab:alone}
+\begin{tabularx}{\textwidth}{@{}X r r r r@{}}\toprule
+Let it act alone when & Cases & People agreed & People did not & Agreed, plain clicks out\\\midrule
+It says 90\% or more & \n{alone.ninety.n} & \n{alone.ninety} & \n{alone.ninety.not} & \n{clear.above}\\
+It says 95\% or more & \n{alone.ninetyfive.n} & \n{alone.ninetyfive} & \n{alone.ninetyfive.not} & \n{clear.top}\\
+The second AI confirms & \n{alone.conf.n} & \n{alone.conf} & \n{alone.conf.not} & \n{clear.conf}\\
+Always & \n{alone.none.n} & \n{alone.none} & \n{alone.none.not} & \n{noplain.share}\\\bottomrule
+\end{tabularx}\end{table}
+
+\subsection{Ninety percent did not mean the same thing for long}
+In July \n{jul} of the agent's proposals were at 90\% or more. In December it was \n{dec} (Figure~\ref{fig:months}). The team changed its prompt many times in between \cite{blog}, and the mix of issues changed too, so I cannot say what caused it. For anyone with a fixed bar the effect is the same: a rule that would have held back most proposals in July would have held back almost none in December, without anyone touching it.
+
+\begin{figure}[h]\includegraphics[width=\textwidth]{fig/months.pdf}
+\caption{Share of the agent's proposals at 90\% or more, by month of review, first set. The number of proposals is at the foot of each bar. June has only a few days.}\label{fig:months}\end{figure}
+
+\subsection{Checks on the first set}
+Figure~\ref{fig:scores} repeats the two main scores under eight choices. The agent's number stays between \n{loose.agent} and \n{before.agent}. The highest value matters. In the \n{before.cases} cases decided before the bot began closing issues, the number scored \n{before.agent} (\n{before.agent.range}) and the second AI had no lead. In the \n{after.cases} cases after it, the number scored \n{after.agent}, a change of \n{drop} (\n{drop.range}).$^\dagger$ One likely reason is that the bot took away confirmed cases and left people the ones that are harder to sort. The number was worth a little in the summer and close to nothing by the end.
+
+People could see the second AI's verdict when they decided, which may have pushed them toward it. In \n{late.cases} cases the second AI ran only after the person had closed the issue, so nobody can have seen it. Its lead is still there, \n{late.lead} (\n{late.lead.range}), with \n{late.rejected} cases not accepted.
+
+Comparing only cases from the same review month gives \n{within.month} for the agent, the same kind of reason \n{within.kind}, and the same person \n{within.person}. Leaving out any one person moves it between \n{leaveout.low} and \n{leaveout.high}.$^\dagger$ Counting all \n{auto_closed} bot closes as accepted gives \n{withbot}.$^\dagger$
+
+\begin{figure}[t]\includegraphics[width=\textwidth]{fig/scores.pdf}
+\caption{The two main scores under each check, with 95\% ranges. The bottom row is the second set, opened after the rules were frozen. The left panel uses every case. The right panel uses the cases that have a second verdict.}\label{fig:scores}\end{figure}
+
+\subsection{The second set: my main result failed}
+The second set has \n{two.cases} human-decided cases, enough by the rule I had fixed. The agent's number scored \n{two.agent} (\n{two.agent.range}). That is far above the 0.65 limit, so \textbf{the main result did not hold}. The gap between the two sets is \n{jump} (\n{jump.range}).$^\dagger$ The second AI led by \n{two.lead} (\n{two.lead.range}), which is the same direction but not settled. The agent was not overconfident there either: it said \n{two.stated} on average and people accepted \n{two.overall}.
+
+Figure~\ref{fig:second} shows how thin this is. Only \n{two.rejected} proposals were not accepted. All \n{two.top.n} at 95\% or more were. Shuffling the outcomes gives a score this high about \n{shuffle} times,$^\dagger$ so luck alone is unlikely, but \n{two.rejected} cases from \n{two.people} people cannot say how good the number is. My rule asked for 100 cases when it should have asked for a number of cases that went the other way. I wrote the rule, so the failure stands.
+
+\begin{figure}[h]\includegraphics[width=\textwidth]{fig/second.pdf}
+\caption{Every human decision in the second set, pooled over eight repositories. The axis starts at 84\%.}\label{fig:second}\end{figure}
+
+\section{What to do instead}
+The two sets disagree, and that is the useful part. The same agent's number was nearly worthless in one place and looked good in another, and it drifted within one place in half a year. A bar copied from a guide, or from last quarter, has no known meaning. Three things follow.
+\begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\item \textbf{Log before you automate.} Keep the stated confidence next to what the person decided, from the first day.
+\item \textbf{Count the times people disagreed, not the total.} With a score near the one here and four accepted for each one that is not, 5 disagreements give a 95\% range of about $\pm$\n{width.5}, 25 give $\pm$\n{width.25}, and 100 give $\pm$\n{width.100}.$^\dagger$ About 100 is a sensible least.
+\item \textbf{Score it again every month, and after every change to the prompt or model.} If the share above your bar moves, the bar has changed even though the setting has not.
+\end{enumerate}
+The script \texttt{analysis/your\_log.py} does this for any file with a confidence and a decision in each row. It says when there are too few disagreements to trust the answer.
+
+A bar on confidence is also not the only choice. The team lets its bot act only when a different model has confirmed, no engineer has objected, and nothing has changed since the review \cite{blog}. In my data the second AI beats the number in most checks but not in all, so it needs the same test.
+
+\section{Limits}\label{sec:limits}
+\textbf{One team, one agent, one kind of action.} Closing issues in one company's trackers says little about medical or financial agents. That is an argument for measuring, not for copying my numbers.
+
+\textbf{A person choosing another reason does not prove the agent was wrong.} Nor does going along prove it was right: when the team checked confident proposals closely, at least one in five was wrong \cite{blog}. I measure agreement with people, not truth.
+
+\textbf{Many of the disagreements may be a habit.} Of the \n{rejected} cases not accepted, \n{plain} were closed as ``completed'' without the agent's comment. That is what GitHub's plain Close button records, so the person may have agreed and not picked a reason. Without them people agreed far more often (\n{noplain.share}), and the agent's score was \n{noplain.agent} (\n{noplain.agent.range}). Another \n{otherreason} were closed for a clearly different reason, and \n{removed} were removed or judged wrong. A few of the removals only passed the issue to someone else.
+
+\textbf{People may have been led.} They could see the second verdict, and perhaps the confidence. If the number swayed them, its true value is lower than I report.
+
+\textbf{Some cases are missing.} The ledger keeps only the latest review. In the first set \n{withdrawn_now} issues had an earlier close proposal that a later review replaced, and \n{wrong_then_rereviewed} closes judged wrong were reviewed again. None of these are counted. Another \n{undecided} proposals are still open.
+
+\textbf{The people are few.} There are \n{people} in the first set, and five of them made \n{topfive} of the decisions.$^\dagger$ I wrote the definitions alone, and nobody else labeled the cases.
+
+\section{Conclusions}
+On \n{cases} real decisions in one large project, an AI agent's stated confidence barely told accepted proposals from the rest. A 90\% bar moved the share accepted from \n{below} to \n{above}, and within six months almost everything the agent said was above that bar. On eight smaller projects the same number looked good, on too few disagreements to be sure. So the answer to the question in the title is: not because of the number alone. An agent's confidence is a claim like any other. Before it is allowed to replace a person, it should be checked against the people it would replace, in the place where it will work, and checked again when anything changes.
+
+\section*{Data, code and use of AI}
+\textbf{Data.} The ledger is public but has no licence. My repository holds counts, code and a script that downloads the ledger from its source. It does not hold a copy. Account names are replaced by numbers as each record is read. No maintainer or reporter is named here, and the only account name is the one in the address of the ledger.
+
+\textbf{Code.} \url{https://github.com/anudeep-bonagiri/lie-factor}. One command, \texttt{make numbers}, goes from the fixed commit to every result. \texttt{make check} runs the tests, the recount, and a comparison of every number in this PDF with the results.
+
+\textbf{Use of AI.} An AI coding assistant, Claude Code, did much of this work. It helped choose the question, found the dataset, searched for and opened the sources, wrote the code, drew the charts and drafted the text. No AI model was used to label or judge any case: each outcome is read from the ledger by fixed rules. I am responsible for the claims. The reader should also know that, according to the team, the second AI in the data was a Claude model at the time of its post \cite{blog}, and that Claude Code runs on Claude as well.
+
+\small\raggedright
+\begin{thebibliography}{99}\setlength{\itemsep}{1.5pt}
+\bibitem{selfmd} self.md. Human-on-the-loop. September 18, 2025. \url{https://self.md/concepts/human-on-the-loop}
+\bibitem{aws} AWS Architecture Blog. Closing the AI agent trust gap with graduated autonomy. August 26, 2026. \url{https://aws.amazon.com/blogs/architecture/closing-the-ai-agent-trust-gap-with-graduated-autonomy/}
+\bibitem{blog} Visual Studio Code team. VS Code Sweeper: reviewing 25,000 issues, and when we let a bot close one. Visual Studio Code blog, December 10, 2026. \url{https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper}
+\bibitem{guo} C. Guo, G. Pleiss, Y. Sun, K. Q. Weinberger. On calibration of modern neural networks. ICML 2017. \url{https://arxiv.org/abs/1706.04599}
+\bibitem{kadavath} S. Kadavath et al. Language models (mostly) know what they know. 2022. \url{https://arxiv.org/abs/2207.05221}
+\bibitem{tian} K. Tian et al. Just ask for calibration: strategies for eliciting calibrated confidence scores from language models fine-tuned with human feedback. EMNLP 2023. \url{https://arxiv.org/abs/2305.14975}
+\bibitem{xiong} M. Xiong et al. Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs. ICLR 2024. \url{https://arxiv.org/abs/2306.13063}
+\bibitem{kaddour} J. Kaddour et al. Agentic uncertainty reveals agentic overconfidence. 2026. \url{https://arxiv.org/abs/2602.06948}
+\bibitem{barkan} C. O. Barkan, S. Black, O. Sourbut. Do large language models know what they are capable of? 2025. \url{https://arxiv.org/abs/2512.24661}
+\bibitem{browseconf} L. Ou et al. BrowseConf: confidence-guided test-time scaling for web agents. 2025. \url{https://arxiv.org/abs/2510.23458}
+\bibitem{xuan} W. Xuan et al. The confidence dichotomy: analyzing and mitigating miscalibration in tool-use agents. 2026. \url{https://arxiv.org/abs/2601.07264}
+\bibitem{disorbo} M. DosSantos DiSorbo, H. Ju. Act or escalate? Evaluating escalation behavior in automation with language models. 2026. \url{https://arxiv.org/abs/2604.08588}
+\bibitem{geifman} Y. Geifman, R. El-Yaniv. Selective classification for deep neural networks. 2017. \url{https://arxiv.org/abs/1705.08500}
+\bibitem{calibration} Close-proposal calibration report, in \cite{ledger}, file \texttt{calibration/close-calibration-report.md}. August 13, 2026.
+\bibitem{ledger} \texttt{egamma/vscodesweeper-state}. Review ledger of the VS Code Sweeper. Branch \texttt{state}, commit \texttt{\n{commit}}, December 24, 2026. \url{https://github.com/egamma/vscodesweeper-state}
+\bibitem{hanley} J. A. Hanley, B. J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology 143, 1982. \url{https://doi.org/10.1148/radiology.143.1.7063747}
+\bibitem{corbacioglu} Ş. K. Çorbacıoğlu, G. Aksel. Receiver operating characteristic curve analysis in diagnostic accuracy studies. Turkish Journal of Emergency Medicine 23, 2023. \url{https://doi.org/10.4103/tjem.tjem_182_23}
+\bibitem{nosek} B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor. The preregistration revolution. PNAS 115, 2018. \url{https://doi.org/10.1073/pnas.1708274114}
+\end{thebibliography}
+\end{document}

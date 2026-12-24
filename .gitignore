@@ -32,3 +32,9 @@ docs/facts.json
 .pytest_cache/
 # source data: public but unlicensed, so it is downloaded and never committed
 .raw/
+
+# LaTeX leftovers
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/main.pdf

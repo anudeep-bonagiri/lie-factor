@@ -1,0 +1,931 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="468pt" height="72pt" viewBox="0 0 468 72" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.11.2, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 72 
+L 468 72 
+L 468 0 
+L 0 0 
+L 0 72 
+z
+" style="fill: none"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 2.34 43.945043 
+L 243.649688 43.945043 
+L 243.649688 7.456696 
+L 2.34 7.456696 
+z
+" clip-path="url(#pd4d6d94579)" style="fill: #1f2a30"/>
+   </g>
+   <g id="patch_3">
+    <path d="M 245.269216 43.945043 
+L 334.073341 43.945043 
+L 334.073341 7.456696 
+L 245.269216 7.456696 
+z
+" clip-path="url(#pd4d6d94579)" style="fill: #8fa09a"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 335.692869 43.945043 
+L 413.8351 43.945043 
+L 413.8351 7.456696 
+L 335.692869 7.456696 
+z
+" clip-path="url(#pd4d6d94579)" style="fill: #c3d0bc"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 415.454629 43.945043 
+L 464.040472 43.945043 
+L 464.040472 7.456696 
+L 415.454629 7.456696 
+z
+" clip-path="url(#pd4d6d94579)" style="fill: #dfe8d6"/>
+   </g>
+   <g id="text_1">
+    <!-- 1,800 -->
+    <g style="fill: #ffffff" transform="translate(6.38882 26.592696) scale(0.14 -0.14)">
+     <defs>
+      <path id="FamiljenGrotesk-Bold-197" d="M 437 0 
+L 437 651 
+L 1424 651 
+L 1424 2837 
+L 528 2837 
+L 523 3413 
+L 779 3435 
+Q 1019 3456 1176 3512 
+Q 1333 3568 1429 3717 
+Q 1525 3867 1573 4160 
+L 2288 4160 
+L 2288 651 
+L 3189 651 
+L 3189 0 
+L 437 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-1ed" d="M 288 -800 
+L 288 -768 
+Q 427 -539 515 -347 
+Q 603 -155 656 0 
+Q 469 43 378 173 
+Q 288 304 288 491 
+Q 288 715 421 853 
+Q 555 992 800 992 
+Q 1045 992 1178 842 
+Q 1312 693 1312 395 
+Q 1312 133 1216 -187 
+Q 1120 -507 960 -800 
+L 288 -800 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-19e" d="M 1813 -75 
+Q 1040 -75 616 258 
+Q 192 592 192 1109 
+Q 192 1493 421 1749 
+Q 651 2005 1024 2117 
+L 1024 2245 
+Q 725 2352 544 2573 
+Q 363 2795 363 3136 
+Q 363 3445 523 3693 
+Q 683 3941 1003 4088 
+Q 1323 4235 1803 4235 
+Q 2501 4235 2882 3925 
+Q 3264 3616 3264 3125 
+Q 3264 2784 3090 2568 
+Q 2917 2352 2603 2245 
+L 2603 2117 
+Q 2992 2005 3213 1746 
+Q 3435 1488 3435 1109 
+Q 3435 773 3251 506 
+Q 3067 240 2707 82 
+Q 2347 -75 1813 -75 
+z
+M 1813 565 
+Q 2176 565 2368 749 
+Q 2560 933 2560 1221 
+Q 2560 1515 2368 1696 
+Q 2176 1877 1813 1877 
+Q 1456 1877 1261 1696 
+Q 1067 1515 1067 1221 
+Q 1067 933 1261 749 
+Q 1456 565 1813 565 
+z
+M 1813 2485 
+Q 2117 2485 2282 2637 
+Q 2448 2789 2448 3040 
+Q 2448 3291 2282 3443 
+Q 2117 3595 1813 3595 
+Q 1515 3595 1347 3443 
+Q 1179 3291 1179 3040 
+Q 1179 2789 1347 2637 
+Q 1515 2485 1813 2485 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-196" d="M 1813 -75 
+Q 992 -75 586 496 
+Q 181 1067 181 2080 
+Q 181 3093 586 3664 
+Q 992 4235 1813 4235 
+Q 2640 4235 3042 3664 
+Q 3445 3093 3445 2080 
+Q 3445 1067 3042 496 
+Q 2640 -75 1813 -75 
+z
+M 1813 629 
+Q 2192 629 2370 992 
+Q 2549 1355 2549 2080 
+Q 2549 2805 2370 3168 
+Q 2192 3531 1813 3531 
+Q 1435 3531 1256 3168 
+Q 1077 2805 1077 2080 
+Q 1077 1355 1256 992 
+Q 1435 629 1813 629 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Bold-197"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-1ed" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19e" transform="translate(81.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(138.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(195.015625 0)"/>
+    </g>
+   </g>
+   <g id="text_2">
+    <!-- A person on the team decided -->
+    <g style="fill: #1f2a30" transform="translate(2.879843 61.269565) scale(0.08 -0.08)">
+     <defs>
+      <path id="FamiljenGrotesk-Regular-1" d="M 85 0 
+L 85 32 
+L 1440 4160 
+L 2400 4160 
+L 3755 32 
+L 3755 0 
+L 3131 0 
+L 1963 3696 
+L 1835 3696 
+L 667 0 
+L 85 0 
+z
+M 965 1211 
+L 1131 1712 
+L 2667 1712 
+L 2832 1211 
+L 965 1211 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-1e5" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-151" d="M 459 -1067 
+L 459 3200 
+L 971 3200 
+L 971 2784 
+L 1099 2784 
+Q 1184 2976 1402 3128 
+Q 1621 3280 1989 3280 
+Q 2400 3280 2688 3074 
+Q 2976 2869 3128 2490 
+Q 3280 2112 3280 1600 
+Q 3280 1093 3128 714 
+Q 2976 336 2690 128 
+Q 2405 -80 2000 -80 
+Q 1675 -80 1472 48 
+Q 1269 176 1163 384 
+L 1035 384 
+L 1035 -1067 
+L 459 -1067 
+z
+M 1888 400 
+Q 2277 400 2485 714 
+Q 2693 1029 2693 1600 
+Q 2693 2171 2485 2485 
+Q 2277 2800 1888 2800 
+Q 1488 2800 1253 2469 
+Q 1019 2139 1019 1600 
+Q 1019 1061 1253 730 
+Q 1488 400 1888 400 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-ef" d="M 1675 -80 
+Q 971 -80 605 381 
+Q 240 843 240 1600 
+Q 240 2101 402 2477 
+Q 565 2853 882 3066 
+Q 1200 3280 1669 3280 
+Q 2325 3280 2669 2853 
+Q 3013 2427 3013 1616 
+L 3013 1451 
+L 800 1451 
+Q 827 981 1043 680 
+Q 1259 379 1680 379 
+Q 1984 379 2170 549 
+Q 2357 720 2437 1024 
+L 2981 1024 
+Q 2912 699 2752 451 
+Q 2592 203 2325 61 
+Q 2059 -80 1675 -80 
+z
+M 805 1867 
+L 2453 1867 
+Q 2437 2331 2229 2576 
+Q 2021 2821 1664 2821 
+Q 1285 2821 1069 2570 
+Q 853 2320 805 1867 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-154" d="M 469 0 
+L 469 3200 
+L 981 3200 
+L 981 2656 
+L 1109 2656 
+Q 1141 2789 1221 2922 
+Q 1301 3056 1477 3144 
+Q 1653 3232 1973 3232 
+L 2080 3232 
+L 2080 2688 
+L 1920 2688 
+Q 1440 2688 1242 2440 
+Q 1045 2192 1045 1664 
+L 1045 0 
+L 469 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-15a" d="M 1504 -80 
+Q 1061 -80 773 77 
+Q 485 235 341 488 
+Q 197 741 181 1024 
+L 747 1024 
+Q 763 864 848 712 
+Q 933 560 1098 464 
+Q 1264 368 1520 368 
+Q 1803 368 1957 488 
+Q 2112 608 2112 805 
+Q 2112 976 1992 1096 
+Q 1872 1216 1621 1307 
+L 1243 1440 
+Q 987 1536 781 1650 
+Q 576 1765 453 1938 
+Q 331 2112 331 2379 
+Q 331 2789 624 3034 
+Q 917 3280 1429 3280 
+Q 1797 3280 2040 3152 
+Q 2283 3024 2411 2802 
+Q 2539 2581 2560 2304 
+L 2016 2304 
+Q 1995 2507 1856 2669 
+Q 1717 2832 1403 2832 
+Q 1152 2832 1018 2722 
+Q 885 2613 885 2427 
+Q 885 2245 1013 2128 
+Q 1141 2011 1397 1915 
+L 1776 1787 
+Q 2032 1691 2234 1576 
+Q 2437 1461 2552 1290 
+Q 2667 1120 2667 853 
+Q 2667 443 2368 181 
+Q 2069 -80 1504 -80 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-132" d="M 1680 -80 
+Q 949 -80 594 376 
+Q 240 832 240 1600 
+Q 240 2368 594 2824 
+Q 949 3280 1680 3280 
+Q 2411 3280 2765 2824 
+Q 3120 2368 3120 1600 
+Q 3120 832 2765 376 
+Q 2411 -80 1680 -80 
+z
+M 1680 389 
+Q 2123 389 2328 714 
+Q 2533 1040 2533 1600 
+Q 2533 2160 2328 2485 
+Q 2123 2811 1680 2811 
+Q 1237 2811 1032 2485 
+Q 827 2160 827 1600 
+Q 827 1040 1032 714 
+Q 1237 389 1680 389 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-12b" d="M 459 0 
+L 459 3200 
+L 971 3200 
+L 971 2720 
+L 1099 2720 
+Q 1189 2987 1413 3133 
+Q 1637 3280 1984 3280 
+Q 2544 3280 2797 2936 
+Q 3051 2592 3051 2053 
+L 3051 0 
+L 2475 0 
+L 2475 1931 
+Q 2475 2347 2325 2568 
+Q 2176 2789 1861 2789 
+Q 1472 2789 1253 2482 
+Q 1035 2176 1035 1723 
+L 1035 0 
+L 459 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-161" d="M 859 0 
+Q 741 144 669 346 
+Q 597 549 597 955 
+L 597 2752 
+L 160 2752 
+L 160 3200 
+L 608 3200 
+L 608 4000 
+L 1163 4000 
+L 1163 3200 
+L 1707 3200 
+L 1707 2752 
+L 1173 2752 
+L 1173 1045 
+Q 1173 608 1266 392 
+Q 1360 176 1493 32 
+L 1493 0 
+L 859 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-10b" d="M 459 0 
+L 459 4267 
+L 1035 4267 
+L 1035 2784 
+L 1163 2784 
+Q 1280 3024 1482 3152 
+Q 1685 3280 1995 3280 
+Q 2544 3280 2797 2936 
+Q 3051 2592 3051 2053 
+L 3051 0 
+L 2475 0 
+L 2475 1931 
+Q 2475 2347 2325 2568 
+Q 2176 2789 1861 2789 
+Q 1472 2789 1253 2482 
+Q 1035 2176 1035 1723 
+L 1035 0 
+L 459 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-c8" d="M 1531 -80 
+Q 1120 -80 832 128 
+Q 544 336 392 712 
+Q 240 1088 240 1600 
+Q 240 2112 392 2488 
+Q 544 2864 834 3072 
+Q 1125 3280 1541 3280 
+Q 1904 3280 2120 3128 
+Q 2336 2976 2421 2784 
+L 2549 2784 
+L 2549 3200 
+L 3061 3200 
+L 3061 0 
+L 2549 0 
+L 2549 416 
+L 2421 416 
+Q 2336 224 2117 72 
+Q 1899 -80 1531 -80 
+z
+M 1632 400 
+Q 2032 400 2266 730 
+Q 2501 1061 2501 1600 
+Q 2501 2139 2266 2469 
+Q 2032 2800 1632 2800 
+Q 1243 2800 1035 2485 
+Q 827 2171 827 1600 
+Q 827 1029 1035 714 
+Q 1243 400 1632 400 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-12a" d="M 459 0 
+L 459 3200 
+L 971 3200 
+L 971 2715 
+L 1099 2715 
+Q 1173 2987 1384 3133 
+Q 1595 3280 1920 3280 
+Q 2267 3280 2485 3128 
+Q 2704 2976 2805 2715 
+L 2933 2715 
+Q 3024 2987 3245 3133 
+Q 3467 3280 3808 3280 
+Q 4336 3280 4573 2936 
+Q 4811 2592 4811 2053 
+L 4811 0 
+L 4235 0 
+L 4235 1931 
+Q 4235 2347 4101 2568 
+Q 3968 2789 3675 2789 
+Q 3317 2789 3120 2482 
+Q 2923 2176 2923 1723 
+L 2923 0 
+L 2347 0 
+L 2347 1931 
+Q 2347 2347 2213 2568 
+Q 2080 2789 1787 2789 
+Q 1429 2789 1232 2482 
+Q 1035 2176 1035 1723 
+L 1035 0 
+L 459 0 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-ea" d="M 1520 -80 
+Q 1109 -80 821 128 
+Q 533 336 381 712 
+Q 229 1088 229 1600 
+Q 229 2112 381 2488 
+Q 533 2864 818 3072 
+Q 1104 3280 1509 3280 
+Q 1835 3280 2040 3152 
+Q 2245 3024 2347 2816 
+L 2475 2816 
+L 2475 4267 
+L 3051 4267 
+L 3051 0 
+L 2539 0 
+L 2539 416 
+L 2411 416 
+Q 2325 224 2106 72 
+Q 1888 -80 1520 -80 
+z
+M 1621 400 
+Q 2021 400 2256 730 
+Q 2491 1061 2491 1600 
+Q 2491 2139 2256 2469 
+Q 2021 2800 1621 2800 
+Q 1232 2800 1024 2485 
+Q 816 2171 816 1600 
+Q 816 1029 1024 714 
+Q 1232 400 1621 400 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-e4" d="M 1632 -80 
+Q 939 -80 589 381 
+Q 240 843 240 1600 
+Q 240 2368 594 2824 
+Q 949 3280 1632 3280 
+Q 2192 3280 2536 2968 
+Q 2880 2656 2955 2080 
+L 2395 2080 
+Q 2347 2421 2160 2616 
+Q 1973 2811 1648 2811 
+Q 1227 2811 1027 2485 
+Q 827 2160 827 1600 
+Q 827 1040 1027 714 
+Q 1227 389 1648 389 
+Q 1973 389 2160 584 
+Q 2347 779 2395 1120 
+L 2955 1120 
+Q 2869 539 2528 229 
+Q 2187 -80 1632 -80 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-10e" d="M 459 0 
+L 459 3200 
+L 1035 3200 
+L 1035 0 
+L 459 0 
+z
+M 747 3648 
+Q 582 3648 488 3744 
+Q 395 3840 395 4000 
+Q 395 4160 488 4256 
+Q 582 4352 747 4352 
+Q 918 4352 1008 4256 
+Q 1099 4160 1099 4000 
+Q 1099 3840 1008 3744 
+Q 918 3648 747 3648 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Regular-1"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(60 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-151" transform="translate(80 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(135 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(185.828125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(220.828125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(265.828125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(318.328125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(372.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(392.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(445 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(499.171875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(519.171875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-10b" transform="translate(548.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(602.515625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(653.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(673.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(702.515625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(753.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-12a" transform="translate(808.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(890.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(910.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(965.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-e4" transform="translate(1015.84375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(1065.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(1088.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(1143.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(1194.171875 0)"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- 670 -->
+    <g style="fill: #1f2a30" transform="translate(249.318037 26.592696) scale(0.14 -0.14)">
+     <defs>
+      <path id="FamiljenGrotesk-Bold-19c" d="M 1840 -75 
+Q 1339 -75 989 122 
+Q 640 320 458 658 
+Q 277 997 277 1419 
+Q 277 1755 378 2051 
+Q 480 2347 640 2619 
+Q 800 2891 976 3136 
+Q 987 3147 1064 3253 
+Q 1141 3360 1256 3520 
+Q 1371 3680 1496 3850 
+Q 1621 4021 1733 4160 
+L 2741 4160 
+L 2741 4128 
+Q 2640 4005 2389 3709 
+Q 2139 3413 1824 3013 
+Q 1632 2768 1528 2624 
+Q 1424 2480 1408 2453 
+L 1536 2453 
+Q 1627 2528 1776 2608 
+Q 1925 2688 2171 2688 
+Q 2512 2688 2789 2530 
+Q 3067 2373 3229 2080 
+Q 3392 1787 3392 1387 
+Q 3392 976 3210 642 
+Q 3029 309 2685 117 
+Q 2341 -75 1840 -75 
+z
+M 1851 565 
+Q 2187 565 2381 776 
+Q 2576 987 2576 1355 
+Q 2576 1733 2378 1938 
+Q 2181 2144 1851 2144 
+Q 1499 2144 1299 1922 
+Q 1099 1701 1099 1360 
+Q 1099 1152 1181 970 
+Q 1264 789 1432 677 
+Q 1600 565 1851 565 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-19d" d="M 640 0 
+L 640 32 
+L 2005 2645 
+Q 2144 2912 2256 3061 
+Q 2368 3211 2517 3328 
+L 2517 3456 
+L 320 3456 
+L 320 4160 
+L 3307 4160 
+L 3307 3424 
+L 1600 0 
+L 640 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Bold-19c"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19d" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(113.34375 0)"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- A bot closed it -->
+    <g style="fill: #1f2a30" transform="translate(245.809059 61.269565) scale(0.08 -0.08)">
+     <defs>
+      <path id="FamiljenGrotesk-Regular-e3" d="M 1989 -80 
+Q 1621 -80 1402 72 
+Q 1184 224 1099 416 
+L 971 416 
+L 971 0 
+L 459 0 
+L 459 4267 
+L 1035 4267 
+L 1035 2816 
+L 1163 2816 
+Q 1269 3024 1472 3152 
+Q 1675 3280 2000 3280 
+Q 2405 3280 2690 3072 
+Q 2976 2864 3128 2488 
+Q 3280 2112 3280 1600 
+Q 3280 1088 3128 712 
+Q 2976 336 2688 128 
+Q 2400 -80 1989 -80 
+z
+M 1888 400 
+Q 2277 400 2485 714 
+Q 2693 1029 2693 1600 
+Q 2693 2171 2485 2485 
+Q 2277 2800 1888 2800 
+Q 1488 2800 1253 2469 
+Q 1019 2139 1019 1600 
+Q 1019 1061 1253 730 
+Q 1488 400 1888 400 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Regular-123" d="M 693 0 
+Q 576 144 504 346 
+Q 432 549 432 955 
+L 432 4267 
+L 1008 4267 
+L 1008 1029 
+Q 1008 603 1101 389 
+Q 1195 176 1328 32 
+L 1328 0 
+L 693 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Regular-1"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(60 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-e3" transform="translate(80 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(135 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(187.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(216.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-e4" transform="translate(236.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(285.84375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(309.171875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(361.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(406.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(457.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(512.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(532.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(555.828125 0)"/>
+    </g>
+   </g>
+   <g id="text_5">
+    <!-- 591 -->
+    <g style="fill: #1f2a30" transform="translate(339.741689 26.592696) scale(0.14 -0.14)">
+     <defs>
+      <path id="FamiljenGrotesk-Bold-19b" d="M 1786 -64 
+Q 1376 -64 1093 50 
+Q 810 165 634 346 
+Q 458 528 373 733 
+Q 288 939 277 1120 
+L 1120 1120 
+Q 1136 1003 1213 885 
+Q 1290 768 1442 688 
+Q 1594 608 1813 608 
+Q 2170 608 2338 837 
+Q 2506 1067 2506 1424 
+Q 2506 1792 2319 2005 
+Q 2133 2219 1802 2219 
+Q 1616 2219 1488 2149 
+Q 1360 2080 1282 1986 
+Q 1205 1893 1168 1813 
+L 346 1813 
+L 597 4160 
+L 3072 4160 
+L 3072 3488 
+L 1274 3488 
+L 1157 2496 
+L 1285 2496 
+Q 1392 2651 1576 2739 
+Q 1760 2827 2053 2827 
+Q 2458 2827 2751 2653 
+Q 3045 2480 3207 2165 
+Q 3370 1851 3370 1435 
+Q 3370 987 3178 651 
+Q 2986 315 2631 125 
+Q 2277 -64 1786 -64 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-19f" d="M 885 0 
+L 885 32 
+Q 992 155 1240 451 
+Q 1488 747 1803 1147 
+Q 1995 1392 2099 1538 
+Q 2203 1685 2219 1707 
+L 2091 1707 
+Q 2005 1637 1856 1554 
+Q 1707 1472 1456 1472 
+Q 1115 1472 837 1632 
+Q 560 1792 397 2082 
+Q 235 2373 235 2773 
+Q 235 3189 416 3520 
+Q 597 3851 944 4043 
+Q 1291 4235 1787 4235 
+Q 2293 4235 2640 4037 
+Q 2987 3840 3168 3501 
+Q 3349 3163 3349 2741 
+Q 3349 2411 3248 2112 
+Q 3147 1813 2987 1544 
+Q 2827 1275 2651 1024 
+Q 2640 1013 2562 906 
+Q 2485 800 2370 640 
+Q 2256 480 2130 309 
+Q 2005 139 1893 0 
+L 885 0 
+z
+M 1776 2016 
+Q 2128 2016 2328 2237 
+Q 2528 2459 2528 2800 
+Q 2528 3013 2445 3192 
+Q 2363 3371 2195 3483 
+Q 2027 3595 1776 3595 
+Q 1440 3595 1245 3384 
+Q 1051 3173 1051 2805 
+Q 1051 2427 1251 2221 
+Q 1451 2016 1776 2016 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Bold-19b"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19f" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(113.34375 0)"/>
+    </g>
+   </g>
+   <g id="text_6">
+    <!-- Still open -->
+    <g style="fill: #1f2a30" transform="translate(336.232712 61.269565) scale(0.08 -0.08)">
+     <defs>
+      <path id="FamiljenGrotesk-Regular-93" d="M 1904 -80 
+Q 1499 -80 1192 32 
+Q 885 144 674 344 
+Q 464 544 349 810 
+Q 235 1077 213 1387 
+L 789 1387 
+Q 805 1141 933 914 
+Q 1061 688 1309 544 
+Q 1557 400 1931 400 
+Q 2336 400 2565 578 
+Q 2795 757 2795 1067 
+Q 2795 1376 2573 1541 
+Q 2352 1707 2016 1819 
+L 1616 1952 
+Q 1312 2053 1034 2189 
+Q 757 2325 581 2549 
+Q 405 2773 405 3136 
+Q 405 3488 576 3733 
+Q 747 3979 1051 4109 
+Q 1355 4240 1755 4240 
+Q 2240 4240 2554 4066 
+Q 2869 3893 3029 3610 
+Q 3189 3328 3211 2987 
+L 2635 2987 
+Q 2619 3184 2525 3360 
+Q 2432 3536 2240 3648 
+Q 2048 3760 1733 3760 
+Q 1392 3760 1186 3608 
+Q 981 3456 981 3189 
+Q 981 2891 1218 2731 
+Q 1456 2571 1787 2464 
+L 2192 2331 
+Q 2496 2235 2765 2096 
+Q 3035 1957 3203 1730 
+Q 3371 1504 3371 1125 
+Q 3371 549 2971 234 
+Q 2571 -80 1904 -80 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Regular-93"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(85.84375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(109.171875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(132.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(155.828125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(175.828125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-151" transform="translate(228.328125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(283.328125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(334.15625 0)"/>
+    </g>
+   </g>
+   <g id="text_7">
+    <!-- 372 -->
+    <g style="fill: #1f2a30" transform="translate(419.503449 25.392696) scale(0.11 -0.11)">
+     <defs>
+      <path id="FamiljenGrotesk-Bold-199" d="M 1802 -69 
+Q 1397 -69 1095 43 
+Q 794 155 594 347 
+Q 394 539 298 779 
+Q 202 1019 202 1280 
+L 1045 1280 
+Q 1072 1013 1256 808 
+Q 1440 603 1802 603 
+Q 2144 603 2314 784 
+Q 2485 965 2485 1221 
+Q 2485 1552 2218 1736 
+Q 1952 1920 1498 1920 
+L 1312 1920 
+L 1312 2507 
+L 1781 3008 
+Q 1877 3109 1975 3200 
+Q 2074 3291 2181 3360 
+L 2181 3488 
+L 437 3488 
+L 437 4160 
+L 3157 4160 
+L 3157 3456 
+L 2208 2523 
+L 2208 2395 
+Q 2736 2315 3042 2027 
+Q 3349 1739 3349 1237 
+Q 3349 843 3157 549 
+Q 2965 256 2618 93 
+Q 2272 -69 1802 -69 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-198" d="M 288 0 
+L 288 704 
+Q 730 1040 1061 1309 
+Q 1392 1579 1626 1803 
+Q 1978 2133 2157 2400 
+Q 2336 2667 2336 2960 
+Q 2336 3227 2184 3395 
+Q 2032 3563 1744 3563 
+Q 1418 3563 1253 3352 
+Q 1088 3141 1088 2795 
+L 288 2795 
+Q 288 3227 453 3552 
+Q 618 3877 946 4056 
+Q 1274 4235 1760 4235 
+Q 2448 4235 2824 3885 
+Q 3200 3536 3200 2965 
+Q 3200 2555 2986 2211 
+Q 2773 1867 2352 1488 
+Q 2170 1323 1949 1149 
+Q 1728 976 1509 832 
+L 1509 704 
+L 3338 704 
+L 3338 0 
+L 288 0 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Bold-199"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19d" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-198" transform="translate(113.34375 0)"/>
+    </g>
+   </g>
+   <g id="text_8">
+    <!-- Other closes -->
+    <g style="fill: #1f2a30" transform="translate(415.994471 61.269565) scale(0.08 -0.08)">
+     <defs>
+      <path id="FamiljenGrotesk-Regular-6b" d="M 2107 -75 
+Q 1472 -75 1053 189 
+Q 635 453 429 938 
+Q 224 1424 224 2080 
+Q 224 2741 429 3224 
+Q 635 3707 1053 3971 
+Q 1472 4235 2107 4235 
+Q 2747 4235 3163 3971 
+Q 3579 3707 3784 3224 
+Q 3989 2741 3989 2080 
+Q 3989 1424 3784 938 
+Q 3579 453 3163 189 
+Q 2747 -75 2107 -75 
+z
+M 2107 405 
+Q 2757 405 3069 845 
+Q 3381 1285 3381 2080 
+Q 3381 2875 3069 3315 
+Q 2757 3755 2107 3755 
+Q 1456 3755 1144 3315 
+Q 832 2875 832 2080 
+Q 832 1285 1144 845 
+Q 1456 405 2107 405 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Regular-6b"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(65.828125 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-10b" transform="translate(95 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(149.171875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(200 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(235 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-e4" transform="translate(255 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(304.171875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(327.5 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(380 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(425 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(475.828125 0)"/>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd4d6d94579">
+   <rect x="2.34" y="2.16" width="463.32" height="67.68"/>
+  </clipPath>
+ </defs>
+</svg>

@@ -1,0 +1,80 @@
+"""Turns results/*.json into LaTeX macros, so no result is ever typed by hand.  \\n{agent} prints 0.570.
+
+numbers() is also what checks/paper.py compares the finished PDF with, and what the page and the slides are filled from.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MINUS = "\u2212"
+
+
+def numbers():
+    one, two, late = (json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in ("first", "second", "after"))
+    rec = {k: json.loads((ROOT / "results" / f"{k}.recount.json").read_text()) for k in ("first", "second")}
+    n = {}
+    i = lambda v: f"{int(v):,}"
+    s = lambda v: f"{v:.3f}".replace("-", MINUS)
+    sign = lambda v: ("+" if v >= 0 else MINUS) + f"{abs(v):.3f}"
+    p = lambda v: f"{100 * v:.0f}%"
+    pts = lambda v: f"{100 * v:.1f}".replace("-", MINUS)
+    rng = lambda r, f=s: f"{f(r[0])} to {f(r[1])}"
+
+    for tag, d in (("", one), ("two.", two)):
+        f, m = d["flow"], d["rules"]["main"]
+        for k in ("reviewed", "proposals", "human", "auto_closed", "undecided", "no_reason", "withdrawn_now", "wrong_then_rereviewed", "removed_open"):
+            n[tag + k] = i(f[k])
+        n[tag + "other_closes"] = i(f["other_bot"] + f["reporter"] + f["gone"])
+        n[tag + "cases"], n[tag + "accepted"], n[tag + "rejected"], n[tag + "people"] = i(m["cases"]), i(m["accepted"]), i(m["rejected"]), i(m["people"])
+        n[tag + "agent"], n[tag + "agent.range"], n[tag + "agent.people"] = s(m["agent"]), rng(m["agent_range"]), rng(m["agent_range_people"])
+        b = m["both"]
+        n.update({tag + "both": i(b["cases"]), tag + "both.rejected": i(b["cases"] - b["accepted"]), tag + "both.agent": s(b["agent"]), tag + "both.second": s(b["second"]), tag + "lead": sign(b["lead"]),
+                  tag + "lead.plain": s(abs(b["lead"])), tag + "lead.range": rng(b["lead_range"], sign), tag + "lead.people": rng(b["lead_range_people"], sign),
+                  tag + "second.range": rng(b["second_range"])})
+        for k, t in (("below", "below"), ("at_or_above", "above"), ("top", "top")):
+            v = d["bar"][k]; n[f"{tag}{t}"], n[f"{tag}{t}.n"], n[f"{tag}{t}.k"], n[f"{tag}{t}.not"] = p(v["share"]), i(v["n"]), i(v["accepted"]), i(v["n"] - v["accepted"])
+        n[tag + "stated"], n[tag + "stated.above"], n[tag + "overall"] = p(d["stated"]["mean"]), p(d["stated"]["mean_at_or_above"]), p(d["stated"]["accepted"])
+        n[tag + "over"], n[tag + "over.range"] = pts(d["stated"]["over"]), rng(d["stated"]["over_range"], pts)
+        for v, x in d["verdicts"].items(): n[f"{tag}{v}"], n[f"{tag}{v}.n"] = p(x["share"]), i(x["n"])
+        for w, x in d["within"].items(): n[f"{tag}within.{w.split()[-1]}"] = s(x["score"])
+        r = rec["first" if tag == "" else "second"]
+        n[tag + "checked"], n[tag + "index"] = i(r["checked"]), i(r["proposals_in_index"])
+    n["gap"], n["gap.range"], n["gap.people"] = pts(one["bar"]["gap"]), rng(one["bar"]["gap_range"], pts), rng(one["bar"]["gap_range_people"], pts)
+    for rule in ("strict", "loose"):
+        x = one["rules"][rule]
+        n.update({f"{rule}.cases": i(x["cases"]), f"{rule}.accepted": i(x["accepted"]), f"{rule}.rejected": i(x["rejected"]), f"{rule}.share": p(x["accepted"] / x["cases"]), f"{rule}.agent": s(x["agent"]), f"{rule}.agent.range": rng(x["agent_range"]),
+                  f"{rule}.lead": sign(x["both"]["lead"]), f"{rule}.lead.range": rng(x["both"]["lead_range"], sign)})
+    for name, k in (("nocomment", "no agent comment"), ("noplain", "no plain click"), ("late", "verdict came after the close"),
+                    ("before", "before automatic closing"), ("after", "after automatic closing")):
+        x = one["checks"][k]
+        n.update({f"{name}.cases": i(x["cases"]), f"{name}.rejected": i(x["rejected"]), f"{name}.agent": s(x["agent"]), f"{name}.agent.range": rng(x["agent_range"]), f"{name}.second": s(x["both"]["second"]),
+                  f"{name}.lead": sign(x["both"]["lead"]), f"{name}.lead.range": rng(x["both"]["lead_range"], sign), f"{name}.share": p(x["accepted"] / x["cases"])})
+    kinds = [one["kinds"][k]["agent"] for k in one["kinds"]]
+    n["kinds.low"], n["kinds.high"] = s(min(kinds)), s(max(kinds))
+    n["plain"], n["otherreason"], n["removed"] = (i(one["rejected_as"][k]) for k in ("plain_click", "other_reason", "removed_or_wrong"))
+    for k, t in (("no bar", "none"), ("0.90 bar", "ninety"), ("0.95 bar", "ninetyfive"), ("confirmed", "conf"), ("confirmed and 0.95", "confninetyfive")):
+        v = one["act_alone"][k]; n[f"alone.{t}.n"], n[f"alone.{t}"], n[f"alone.{t}.not"] = i(v["n"]), p(v["share"]), i(v["n"] - v["accepted"])
+    for k, t in (("below", "below"), ("at_or_above", "above"), ("top", "top"), ("confirmed", "conf")): n[f"clear.{t}"] = p(late["bar_no_plain_click"][k]["share"])
+    months = one["months"]
+    for k, t in (("2026-07", "jul"), ("2026-10", "oct"), ("2026-12", "dec")): n[t], n[t + ".n"] = p(months[k]["share"]), i(months[k]["proposals"])
+    d = late["second_minus_first"]; n["jump"], n["jump.range"] = sign(d["difference"]), rng(d["range"], sign)
+    d = late["after_minus_before"]; n["drop"], n["drop.range"] = sign(d["difference"]), rng(d["range"], sign)
+    n["shuffle"] = f"{late['second_shuffle']['as_high'] * 1000:.1f} in 1,000"
+    d = late["agent_among_confirmed"]; n["amongconf"], n["amongconf.range"] = s(d["agent"]), rng(d["range"])
+    n["withbot"] = s(late["bot_closes_as_accepted"]["agent"])
+    n["leaveout.low"], n["leaveout.high"] = s(late["leave_one_person_out"]["low"]), s(late["leave_one_person_out"]["high"])
+    n["topfive"] = p(late["people"]["top_five_share"])
+    for k in ("5", "25", "100"): n["width." + k] = f"{late['half_width'][k]:.2f}"
+    n["commit"] = one["commit"][:12]
+    return n
+
+
+def tex(v):
+    return v.replace("%", r"\%")
+
+
+if __name__ == "__main__":
+    out = "".join(rf"\expandafter\def\csname num@{k}\endcsname{{{tex(v)}}}" + "\n" for k, v in sorted(numbers().items()))
+    (ROOT / "paper" / "numbers.tex").write_text("% Written by paper/fill.py from results/. Do not edit.\n" + out)
+    (ROOT / "gallery" / "numbers.json").write_text(json.dumps(numbers(), indent=1, ensure_ascii=False) + "\n")
+    print(len(numbers()), "numbers")
