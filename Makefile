@@ -2,11 +2,13 @@
 PY = .venv/bin/python
 TEX = $(or $(shell command -v lualatex),$(HOME)/Library/TinyTeX/bin/universal-darwin/lualatex)
 
-.PHONY: setup data numbers paper slides test check
+.PHONY: setup data text numbers paper slides test check
 setup:
 	uv venv .venv && uv pip install -p .venv -r requirements.txt
 data:
 	$(PY) analysis/ledger.py first && $(PY) analysis/ledger.py second
+text: data  # what the GPU part of the text test reads, needs gh
+	$(PY) analysis/text.py
 numbers: data
 	$(PY) analysis/run.py first && $(PY) analysis/run.py second && $(PY) analysis/after.py
 paper:

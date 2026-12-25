@@ -138,30 +138,30 @@ def second():
 
 def text():
     """The text test: every model and the agent's number on the same later cases, then the smaller projects, then what was said against what happened."""
-    t = R["after"]["text"]; rows = [("The agent's own number", None), ("Main model: meaning", "vectors"), ("Words", "words"), ("Language model, only asked", "asked"), ("Kind of reason alone", "reason")]
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=size(6.5, 2.0), width_ratios=[1.3, 1.3, 1.45]); fig.subplots_adjust(.215, .175, .995, .8, wspace=.1)
-    at = c.get_position(); c.set_position([at.x0 + .055, at.y0, at.width - .055, at.height])
+    t = R["after"]["text"]; rows = [("The agent's own number", None), ("Main model: meaning", "vectors"), ("Words", "words"), ("Language model, asked", "asked"), ("Kind of reason alone", "reason")]
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=size(6.5, 2.05)); fig.subplots_adjust(0, .175, 1, .8)
+    for ax, (left, wide) in zip((a, b, c), ((.2, .225), (.437, .225), (.735, .258))): ax.set_position([left, .175, wide, .625])
     y = -np.arange(len(rows), dtype=float)
-    for ax, g, name in ((a, t["test"], f"VS Code, {t['test']['cases']} later cases"), (b, t["second"], f"Smaller projects, {t['second']['cases']} cases")):
+    for ax, g, name in ((a, t["test"], f"VS Code, {t['test']['cases']} cases"), (b, t["second"], f"Smaller projects, {t['second']['cases']}")):
         for (_, k), v in zip(rows, y):
             score, r = (g["agent"], g["agent_range"]) if k is None else (g["models"][k]["score"], g["models"][k]["range"])
             ax.plot(r, [v] * 2, color=INK, lw=1.4, solid_capstyle="round")
-            ax.scatter(score, v, s=34 if k is None else 28, marker="o" if k is None else "s", color=INK if k is None else PAD, zorder=3, edgecolor=PAD if k is None else INK, linewidth=1 if k is None else 1.3)
-            ax.text(1.235, v, f"{score:.3f}", ha="right", va="center", fontsize=8, fontname=BOLD)
+            ax.scatter(score, v, s=34 if k is None else 24, marker="o" if k is None else "s", color=INK if k is None else PAD, zorder=3, edgecolor=PAD if k is None else INK, linewidth=1 if k is None else 1.2)
+            ax.text(1.3, v, f"{score:.3f}", ha="right", va="center", fontsize=8, fontname=BOLD)
         ax.axvline(.5, color=RED, lw=1, zorder=1); ax.axvline(.7, color=SOFT, lw=.8, ls=(0, (4, 3)), zorder=1)
-        ax.text(.5, .66, "coin flip", ha="center", fontsize=7, color=RED); ax.text(.71, .66, "fair", ha="center", fontsize=7, color=SOFT)
-        ax.set_xlim(.17, 1.25); ax.set_xticks([.3, .5, .7, .9]); ax.set_ylim(y[-1] - .55, .55); pad(ax, [.2, .3, .4, .6, .8, .9]); ax.spines["left"].set_visible(False)
-        ax.set_title(name, fontsize=8.5, fontname=BOLD, loc="left", pad=12); ax.tick_params(axis="y", length=0, labelcolor=INK)
+        ax.text(.5, .66, "coin flip", ha="center", fontsize=7.5, color=RED); ax.text(.72, .66, "fair", ha="center", fontsize=7.5, color=SOFT)
+        ax.set_xlim(.18, 1.32); ax.set_xticks([.3, .5, .7, .9]); ax.set_ylim(y[-1] - .55, .55); pad(ax, [.2, .4, .6, .8]); ax.spines["left"].set_visible(False)
+        ax.set_title(name, fontsize=8.5, fontname=BOLD, loc="left", pad=13); ax.tick_params(axis="y", length=0, labelcolor=INK)
     a.set_yticks(y, [r[0] for r in rows], fontsize=8.2); b.set_yticks([])
-    for g, off, col, face, m in ((t["calibration"]["agent"], -.09, INK, INK, "o"), (t["calibration"]["model"], .09, INK, PAD, "s")):
-        x = np.arange(len(g)) + off
-        c.plot(x, [k["mean"] for k in g], color=INK if m == "o" else SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
-        for q, k in zip(x, g): c.plot([q] * 2, k["range"], color=col, lw=1.1, zorder=3, solid_capstyle="round")
-        c.scatter(x, [k["share"] for k in g], s=24, marker=m, color=face, zorder=4, edgecolor=PAD if m == "o" else INK, linewidth=.9 if m == "o" else 1.2)
-    c.text(4.2, 1.0, "the agent said", fontsize=7, ha="right", va="bottom", color=INK); c.text(4.2, t["calibration"]["model"][-1]["mean"] - .012, "", fontsize=7)
-    c.set_xlim(-.4, 4.4); c.set_ylim(.57, 1.03); c.set_xticks([0, 4], ["least sure fifth", "most sure fifth"], fontsize=7.5); c.set_yticks([.6, .7, .8, .9, 1]); c.yaxis.set_major_formatter(pct)
-    c.tick_params(axis="x", length=0); [q.set_ha(h) for q, h in zip(c.get_xticklabels(), ("left", "right"))]; pad(c, None, [.6, .7, .8, .9, 1]); c.tick_params(axis="y", labelsize=7.5)
-    c.set_title("Said (dashed) and accepted", fontsize=8.5, fontname=BOLD, loc="left", pad=12); save(fig, "text")
+    for g, off, m in ((t["calibration"]["agent"], -.1, "o"), (t["calibration"]["model"], .1, "s")):
+        x, agent = np.arange(len(g)) + off, m == "o"
+        c.plot(np.arange(len(g)), [k["mean"] for k in g], color=INK if agent else SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
+        for q, k in zip(x, g): c.plot([q] * 2, k["range"], color=INK, lw=1.2, zorder=3, solid_capstyle="round")
+        c.scatter(x, [k["share"] for k in g], s=28 if agent else 22, marker=m, color=INK if agent else PAD, zorder=4, edgecolor=PAD if agent else INK, linewidth=1 if agent else 1.2)
+    c.text(1.9, t["calibration"]["agent"][2]["mean"] + .022, "what the agent said", fontsize=7.5, ha="center", color=INK)
+    c.set_xlim(-.4, 4.4); c.set_ylim(.58, 1.02); c.set_xticks([-.35, 4.35], ["least sure", "most sure"]); [q.set_ha(h) for q, h in zip(c.get_xticklabels(), ("left", "right"))]; c.set_yticks([.6, .7, .8, .9, 1]); c.yaxis.set_major_formatter(pct)
+    c.tick_params(axis="x", length=0); pad(c, None, [.6, .7, .8, .9, 1])
+    c.set_title("Said, and accepted", fontsize=8.5, fontname=BOLD, loc="left", pad=13); save(fig, "text")
 
 
 if __name__ == "__main__":

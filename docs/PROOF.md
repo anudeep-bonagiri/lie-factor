@@ -32,3 +32,29 @@ A reviewer recomputed everything from a fresh download on the same day. The head
 - **Plain clicks were counted too high.** Of the 195, 39 were closed by a merged fix. The other 156 may be idle clicks. Without those the number scores 0.548 and people agreed 89% of the time. The frozen check, with all 195 out, gave 0.549 and 91%.
 - **122 decisions are missing from the frozen count.** A person posted the agent's comment and a bot closed the issue again. With them: 1,873 cases, 0.567, and 84% against 79%. The second set has 10 more, and 0.876.
 - **People in the second set: 10, not 12.** The frozen run counted a person once per repository. 9 of the 10 also decided on VS Code.
+
+## 5. The text test, 2026-12-25
+Can a model that reads the same proposal do better than the agent's number? The plan ([AFTER_PLAN.md](AFTER_PLAN.md)) and then the code were committed before any model ran. `python analysis/text.py`, `text_gpu.py` on one rented A100 (at most 21.9 GB, 35 minutes, shared with other jobs), then `python analysis/after.py`.
+
+The text of each case is the record as it stood at the last commit before the decision. In none of them did the text change afterwards. 3 cases were dropped: 2 whose stored review is later than the decision, 1 with no earlier version. The last decision learned from is September 29 and the first test case was reviewed on October 1.
+
+| Test | Cases | Not accepted | Agent's number | Main model | Main model's lead | Word counts' lead |
+|---|---|---|---|---|---|---|
+| **VS Code, later cases** | 826 | 168 | 0.546 | 0.590 | +0.044 (-0.020 to +0.107) | +0.079 (+0.014 to +0.145) |
+| Same kind of reason only | 826 | 168 | 0.541 | 0.552 | +0.011 (-0.060 to +0.083) | +0.018 (-0.057 to +0.091) |
+| Plain clicks left out | 749 | 92 | 0.555 | 0.506 | -0.049 (-0.132 to +0.037) | -0.008 (-0.093 to +0.073) |
+| Strict definition | 826 | 374 | 0.524 | 0.596 | +0.072 (+0.016 to +0.129) | +0.038 (-0.019 to +0.096) |
+| Learned again each month | 1,124 | 210 | 0.562 | 0.615 | +0.053 (-0.014 to +0.120) | +0.077 (+0.013 to +0.140) |
+| Decided before the first automatic close | 187 | 18 | 0.494 | 0.696 | +0.202 (-0.005 to +0.407) | +0.243 (+0.063 to +0.421) |
+| Decided after it | 639 | 150 | 0.555 | 0.573 | +0.018 (-0.051 to +0.085) | +0.059 (-0.009 to +0.129) |
+| Second set | 115 | 5 | 0.865 | 0.542 | -0.323 (-0.663 to +0.014) | -0.370 (-0.725 to +0.044) |
+
+**By the rule in the plan: no better than the agent.** The main model's lead has a range that crosses 0, and resampling the people it is -0.075 to +0.134. The language model that was only asked scored 0.532 (0.485 to 0.581). The kind of reason alone scored 0.610 (0.570 to 0.650).
+
+What a reader should know:
+- The penalty picked for the main model was the strongest on the list, so it gives nearly every case the same chance. That is why its calibration curve is flat. I looked at the other four after the run, which was not in the plan: the score lies between 0.579 and 0.606.
+- The plan said every account name would be taken out. "copilot", "zsh" and "unknown" are accounts too, and were kept because in these texts they mean the product, the shell and the plain word. This was changed before any model ran.
+- Word counts would have passed the rule, and so would the kind of reason alone. The plan named the main model first, so neither decides.
+- VS Code release numbers stay in the texts, so a model can still guess roughly when a case was written.
+- The language model put 70% of its weight on yes or no on average, and the rest on other first words. Its score uses only the share between the two.
+- `checks/recount.mjs` reads the outcomes again and compares every pair for all four models on both sets: 15 values, 0 different.

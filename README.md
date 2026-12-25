@@ -22,6 +22,8 @@ I looked at VS Code first, so those numbers are a finding and not a test. The qu
 
 The 0.570 hides two periods. Until a bot began closing issues in late October the number scored 0.654. After that, 0.545. I knew this before the freeze.
 
+Could a model that reads the same proposals do better? It was not shown to. After learning from 703 earlier decisions it scored 0.590 on 826 later ones, where the agent's number scored 0.546. The 95% range of its lead is -0.020 to +0.107. The plan was committed before the run.
+
 On VS Code the share of proposals at 90% or more went from 40% in July to 93% in December. The same bar did not mean the same thing.
 
 ## Run it
@@ -35,6 +37,8 @@ make paper      # figures and PDF
 make slides     # slides as a PDF, printed with Chrome
 make check      # tests, the recount, every number in the paper, the page and the slides
 ```
+
+The text test needs a GPU once: `make text` writes the texts to `.raw/text/`, `analysis/text_gpu.py` runs on the GPU, and its two output files go back into `.raw/text/`. Without them `make numbers` keeps the saved result.
 
 `make check` counts everything a second time with a separate program (`checks/recount.mjs`) and compares the publisher's own index file. It also looks for any account name from the ledger in these files.
 
@@ -57,6 +61,7 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 ## Where things are
 
 - `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs. An AI assistant drafted them
+- `docs/AFTER_PLAN.md`: the plan for the text test, committed before it ran
 - `docs/PROOF.md`: the runs, with dates, and what a later review corrected
 - `analysis/`: the definitions as code, the statistics, one command per result file
 - `results/`: every count

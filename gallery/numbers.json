@@ -444,6 +444,8 @@
  "text.same": "348",
  "text.same.main": "82%",
  "text.same.agent": "84%",
+ "text.mass": "70%",
+ "text.memory": "21.9",
  "text2.low": "0.495",
  "text2.high": "0.644",
  "commit": "29d967627fb8"

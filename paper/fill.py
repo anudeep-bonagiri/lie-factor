@@ -92,6 +92,7 @@ def numbers():
     said = [g["mean"] for g in t["calibration"]["model"]]
     n["text.said"], n["text.accepted"], n["text.said.low"], n["text.said.high"] = p(sum(said) / len(said)), p(t["test"]["accepted"] / t["test"]["cases"]), p(min(said)), p(max(said))
     n["text.same"], n["text.same.main"], n["text.same.agent"] = i(t["same_number"]["kept"]), p(t["same_number"]["model"]["share"]), p(t["same_number"]["agent"]["share"])
+    n["text.mass"], n["text.memory"] = p(t["asked"]["mean_mass"]), f"{t['asked']['most_memory_gb']:.1f}"
     n["text2.low"], n["text2.high"] = s(min(m["score"] for m in t["second"]["models"].values())), s(max(m["score"] for m in t["second"]["models"].values()))
     n["commit"] = one["commit"][:12]
     return n
