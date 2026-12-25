@@ -17,6 +17,6 @@ for left, key, name in ((12, "2026-07", "July"), (100, "2026-12", "December")):
     ax.text(left, 62.5, f"of its requests in {name}\ngot over the bar", fontsize=18.5, va="center", linespacing=1.25)
     n = np.arange(100); x = left + 2 + (n % 20) * 3.4 + rng.normal(0, .16, 100); y = 47 - (n // 20) * 8.2 + rng.normal(0, .16, 100)
     ax.scatter(x[:over], y[:over], s=62, color=f.INK, lw=0, zorder=3); ax.scatter(x[over:], y[over:], s=46, facecolor=f.PAD, edgecolor=f.RED, lw=1.5, zorder=3)
-ax.text(12, 4.6, "Dots got over the bar. Red rings were held back. VS Code, 2026.", fontsize=13, color=f.SOFT, va="center")
+ax.text(12, 4.6, "Dots clear a 90% bar. Red rings would be held back. VS Code, 2026.", fontsize=13, color=f.SOFT, va="center")
 out = f.ROOT / "docs" / "media" / "ours-vs-theirs.png"
 fig.savefig(out, dpi=200, facecolor=f.PAD); plt.close(fig); print("wrote", out.name)

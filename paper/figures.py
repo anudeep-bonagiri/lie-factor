@@ -68,14 +68,14 @@ def marks():
     fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.9 if WEB else 5.0), height_ratios=[2.6 if WEB else 2.4, 1], sharex=True)
     fig.subplots_adjust(.13 if WEB else .105, .1 if WEB else .085, .995, .99, hspace=.06)
     stack(top, a["marks"], 4, 3.7)
-    hi = max(m["accepted"] for m in a["marks"]) // 4 + (27 if WEB else 21); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
+    hi = max(m["accepted"] for m in a["marks"]) // 4 + (27 if WEB else 25); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
     top.set_ylim(-lo, hi); top.set_yticks([]); top.spines["left"].set_visible(False); top.spines["bottom"].set_visible(False)
     top.tick_params(bottom=False); top.axhline(0, color=INK, lw=.8, zorder=2)
     pad(top, np.arange(.6, 1.0, .05), range(-10, hi, 10))
     b = one["bar"]
     for x, s, what, ha in ((.888, b["below"], "when it said less", "right"), (.902, b["at_or_above"], "at 90% or more", "left")):
         top.text(x, hi - 1.5, f"{s['share']:.0%}", fontsize=30, fontname=BOLD, ha=ha, va="top")
-        top.text(x, hi - (14.8 if WEB else 13.4), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
+        top.text(x, hi - (14.8 if WEB else 14.4), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
     top.axvline(.895, color=INK, lw=.8, ls=(0, (4, 3)), zorder=1)
     top.text(.615, 9.5, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -8.2, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
     x = np.array([.6, 1.0]); low.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
