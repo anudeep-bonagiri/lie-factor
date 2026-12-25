@@ -9,7 +9,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "paper"))
-import fill
+import commits, fill
 
 ALLOWED = {
     "90": "the bar being tested", "95": "the higher bar, and the usual 95% range", "0.9": "quoted from the team's post", "0.90": "the bar being tested", "0.95": "quoted from the team's post",
@@ -29,6 +29,7 @@ used = set(re.findall(r"\\n\{([^}]+)\}", body))
 say(used <= set(numbers), f"{len(used)} result numbers used, all known")
 plain = re.sub(r"\\n\{[^}]*\}", " ", body)
 plain = re.sub(r"\\(?:begin|end|label|ref|cite|includegraphics|vspace|fontsize|setlength|url|parbox|fcolorbox|texttt|selectfont|enspace)(?:\[[^\]]*\])*(?:\{[^{}]*\})*", " ", plain)
+plain = re.sub(r"(?<!\\)%.*|\\[a-z]+=\d+", " ", plain)  # comments and layout settings
 plain = re.sub(r"\d+(\.\d+)?(pt|in|em|ex)\b", " ", plain)
 NUM = re.compile(r"(?<![\w.])\d[\d,]*(?:\.\d+)?(?![\w])")
 typed = [x.rstrip(",") for x in NUM.findall(plain)]
@@ -51,6 +52,8 @@ say(not odd, f"{len(found)} numbers read from the PDF, all accounted for" + (f":
 flat = re.sub(r"\s+", " ", text)
 missing = sorted(k for k in used if k != "commit" and numbers[k] not in flat and not all(x in flat for x in numbers[k].split()))
 say(not missing, "every result used in the text is in the PDF, so the PDF is current" + (f": {missing}" if missing else ""))
+
+say(json.loads((ROOT / "paper" / "commits.json").read_text()) == commits.find(), "the commits quoted in the paper are the ones in this history")
 
 one, two = (json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in ("first", "second"))
 b, m = one["bar"], one["rules"]["main"]

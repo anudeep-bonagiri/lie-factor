@@ -10,7 +10,7 @@ The VS Code team publishes what its issue agent proposed, how sure the agent sai
 
 ## What came out
 
-| | VS Code | Eight smaller projects |
+| | VS Code | Smaller projects, same agent |
 |---|---|---|
 | Decisions by people | 1,751 | 115 |
 | Accepted when it said 90% or more | 83% | 97% |
@@ -18,7 +18,9 @@ The VS Code team publishes what its issue agent proposed, how sure the agent sai
 | Score of its number (0.5 is a coin flip, 1 is perfect) | 0.570 | 0.865 |
 | 95% range | 0.536 to 0.605 | 0.714 to 0.986 |
 
-I looked at VS Code first, so those numbers are a finding and not a test. The questions and the code were frozen before the eight smaller projects were opened, with a limit of 0.65. **My main result failed there.** Only 5 of the 115 decisions went against the agent, so that result is thin as well.
+I looked at VS Code first, so those numbers are a finding and not a test. The questions and the code were frozen before eight smaller projects were opened, with a limit of 0.65. Seven of them had decisions. **My main result failed there.** Only 5 of the 115 decisions went against the agent, so that result is thin as well.
+
+The 0.570 hides two periods. Until a bot began closing issues in late October the number scored 0.654. After that, 0.545. I knew this before the freeze.
 
 On VS Code the share of proposals at 90% or more went from 40% in July to 93% in December. The same bar did not mean the same thing.
 
@@ -47,15 +49,15 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 ## How often is it wrong?
 
 - A person doing something else is not proof that the agent was wrong. This measures agreement, not truth.
-- 195 of the 330 disagreements were recorded as a plain Close click on GitHub, which may mean nothing. Without them people agreed 91% of the time and the number scored 0.549.
+- Up to 156 of the 330 disagreements may be a plain Close click on GitHub, which may mean nothing. Without them people agreed 89% of the time and the number scored 0.548.
+- The frozen rule misses 122 decisions where a person posted the agent's comment and a bot closed the issue again. With them the score is 0.567.
 - A second AI did better than the number in the main version (0.625 against 0.529 on 1,094 cases). Under the strict definition the lead is gone.
-- Before the team's bot started closing issues, the number scored 0.654. After, 0.545.
-- One agent, one company, 45 people.
+- One agent, one company, 45 people. In the smaller projects, 10 people, 9 of them the same.
 
 ## Where things are
 
-- `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs
-- `docs/PROOF.md`: the runs, with dates
+- `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs. An AI assistant drafted them
+- `docs/PROOF.md`: the runs, with dates, and what a later review corrected
 - `analysis/`: the definitions as code, the statistics, one command per result file
 - `results/`: every count
 - `paper/`: LaTeX, figures, and a place for one drawing made by hand (`paper/hand/README.md`)

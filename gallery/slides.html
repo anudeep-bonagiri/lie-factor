@@ -18,18 +18,18 @@
 
 <section class="slide" id="s2"><div class="head"><a href="./">Sure of Itself</a><span>Data</span><span>2 of 8</span></div>
 <div class="in"><h2>One agent, and what people did next</h2>
-<div class="nums"><div><b data-n="reviewed">27,362</b>VS Code reports it read</div><div><b data-n="proposals">3,433</b>times it asked to close one</div><div class="on"><b data-n="cases">1,751</b><br>times a person decided</div></div>
+<div class="nums"><div><b data-n="reviewed">27,362</b>VS Code reports it read</div><div><b data-n="proposals">3,433</b>times its latest answer was to close</div><div class="on"><b data-n="cases">1,751</b><br>decisions I can score</div></div>
 <div class="chart"><img src="fig/flow.svg" alt="Of 3,433 requests, a person on the team decided 1,800, a bot closed 670, 591 are still open and 372 closed another way"></div>
-<p>Each record holds how sure it said it was, what a second AI said, and what the person did. <span data-n="no_reason">49</span> early records gave no reason, so <span data-n="human">1,800</span> becomes 1,751.</p></div></section>
+<p>Each record holds how sure it said it was, what a second AI said, and what the person did. People decided <span data-n="human">1,800</span>, and <span data-n="cases">1,751</span> give a reason I can score.</p></div></section>
 
 <section class="slide" id="s3"><div class="head"><a href="./">Sure of Itself</a><span>Method</span><span>3 of 8</span></div>
 <div class="in"><h2>I fixed the rules, then opened the test</h2>
-<ol class="steps"><li><b>First look</b>At VS Code, before any rule. So VS Code is not blind.</li><li><b>Kill test</b>Written, saved, then run. If the number scored over 0.65, I would stop.</li><li><b>Freeze</b>Questions, definitions and code, saved in one commit.</li><li class="last"><b>Second set</b>Eight other projects, opened only after the freeze.</li></ol>
-<div class="two" style="display:grid;gap:3em;margin-top:.8em"><p><b>Accepted</b> means the person used the agent's comment, or closed it for the same reason. I also ran a stricter and a looser version.</p><p><b>Counted twice.</b> A second program in another language got the same answer on all <span data-n="checked">69</span> counts and scores it checks.</p></div></div></section>
+<ol class="steps"><li><b>First look</b>At VS Code, before any rule. So VS Code is not blind.</li><li><b>Kill test</b>Written, saved, then run. If the number scored over 0.65, I would stop.</li><li><b>Freeze</b>Questions, definitions and code, saved in one commit.</li><li class="last"><b>Second set</b>Smaller projects with the same agent, opened only after the freeze.</li></ol>
+<div class="two" style="display:grid;gap:3em;margin-top:.8em"><p><b>Accepted</b> means the person used the agent's comment, or closed it for the same reason. I also ran a stricter and a looser version.</p><p><b>Counted twice.</b> A second program in another language got the same answer on all <span data-n="checked">90</span> counts and scores it checks.</p></div></div></section>
 
 <section class="slide" id="s4"><div class="head"><a href="./">Sure of Itself</a><span>Result 1</span><span>4 of 8</span></div>
 <div class="in wide"><div class="chart"><img src="fig/marks.svg" alt="1,751 decisions at the confidence the agent stated. 77% accepted under 90%, 83% at 90% or more"></div>
-<div><h2>Barely better than a coin flip</h2><p class="big" style="margin-top:.3em"><span data-n="agent">0.570</span><small>0.5 is a coin flip. 1 is perfect. The 95% range is <span data-n="agent.range">0.536 to 0.605</span>.</small></p></div></div></section>
+<div><h2>Barely better than a coin flip</h2><p class="big" style="margin-top:.3em"><span data-n="agent">0.570</span><small>0.5 is a coin flip. 1 is perfect.</small></p><p style="margin-top:1em">Until a bot began closing reports in October: <b data-n="before.agent">0.654</b>. After: <b data-n="after.agent">0.545</b>.</p></div></div></section>
 
 <section class="slide" id="s5"><div class="head"><a href="./">Sure of Itself</a><span>Result 2</span><span>5 of 8</span></div>
 <div class="in wide"><div class="bars" role="img" aria-label="Share of proposals at 90% or more, June to December: 27, 40, 53, 77, 88, 93 and 93 percent"></div>
@@ -37,11 +37,11 @@
 
 <section class="slide" id="s6"><div class="head"><a href="./">Sure of Itself</a><span>Result 3</span><span>6 of 8</span></div>
 <div class="in wide"><div data-sheet="115 5 15 8" data-label="110 dots and 5 red crosses"></div>
-<div><h2>Then my own result failed</h2><p class="big" style="margin-top:.3em"><span data-n="two.agent">0.865</span><small>My limit was 0.65. But only <span data-n="two.rejected">5</span> of <span data-n="two.cases">115</span> went the other way, so this is thin too.</small></p></div></div></section>
+<div><h2>Then my own result failed</h2><p class="big" style="margin-top:.3em"><span data-n="two.agent">0.865</span><small>My limit was 0.65, on <span data-n="two.repositories">seven</span> smaller projects. But only <span data-n="two.rejected">5</span> of <span data-n="two.cases">115</span> went the other way.</small></p></div></div></section>
 
 <section class="slide" id="s7"><div class="head"><a href="./">Sure of Itself</a><span>Limits</span><span>7 of 8</span></div>
 <div class="in wide"><div class="chart"><img src="fig/scores.svg" alt="The two main scores under eight checks and on the second set"></div>
-<div><h2 style="font-size:2.1em;margin-bottom:.8em">What this does not prove</h2><ul class="list"><li><b>That the agent was wrong</b>I measure whether people went along, not who was right. <span data-n="plain">195</span> of <span data-n="rejected">330</span> may be a plain click.</li><li><b>That a second AI fixes it</b>Its lead is <span data-n="lead">+0.096</span> in the main version, <span data-n="strict.lead">+0.001</span> in the strict one.</li><li><b>That your agent is the same</b>One team, one agent, <span data-n="people">45</span> people. Five made <span data-n="topfive">49%</span> of the decisions.</li></ul></div></div></section>
+<div><h2 style="font-size:2.1em;margin-bottom:.8em">What this does not prove</h2><ul class="list"><li><b>That the agent was wrong</b>I measure whether people went along, not who was right. Up to <span data-n="plain.idle">156</span> of <span data-n="rejected">330</span> may be a plain click.</li><li><b>That a second AI fixes it</b>Its lead is <span data-n="lead">+0.096</span> in the main version, <span data-n="strict.lead">+0.001</span> in the strict one.</li><li><b>That your agent is the same</b>One team, one agent, <span data-n="people">45</span> people. Five made <span data-n="topfive">49%</span> of the decisions.</li></ul></div></div></section>
 
 <section class="slide" id="s8"><div class="head"><a href="./">Sure of Itself</a><span>What to do instead</span><span>8 of 8</span></div>
 <div class="in two"><div><h2>Check its number against your own people</h2><p class="run">python analysis/your_log.py decisions.csv</p><p>Paper, code and every count: anudeepb.tech/hackathon/csai</p></div>

@@ -65,10 +65,10 @@ def stack(ax, marks, wide, size, step=.01):
 
 def marks():
     one, a = R["first"], R["after"]
-    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.0), height_ratios=[2.4, 1], sharex=True)
-    fig.subplots_adjust(.105, .1 if WEB else .085, .995, .99, hspace=.06)
+    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.9 if WEB else 5.0), height_ratios=[2.6 if WEB else 2.4, 1], sharex=True)
+    fig.subplots_adjust(.13 if WEB else .105, .1 if WEB else .085, .995, .99, hspace=.06)
     stack(top, a["marks"], 4, 3.7)
-    hi = max(m["accepted"] for m in a["marks"]) // 4 + (25 if WEB else 21); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
+    hi = max(m["accepted"] for m in a["marks"]) // 4 + (27 if WEB else 21); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
     top.set_ylim(-lo, hi); top.set_yticks([]); top.spines["left"].set_visible(False); top.spines["bottom"].set_visible(False)
     top.tick_params(bottom=False); top.axhline(0, color=INK, lw=.8, zorder=2)
     pad(top, np.arange(.6, 1.0, .05), range(-10, hi, 10))
@@ -94,7 +94,7 @@ def scores():
     rows = [("Main definition", one["rules"]["main"]), ("Strict: they posted its comment", one["rules"]["strict"]), ("Loose: closed for any reason", one["rules"]["loose"]),
             ("Closes without its comment", one["checks"]["no agent comment"]), ("Plain Close clicks left out", late["plain_click"]["without"]),
             ("Before the bot started closing", one["checks"]["before automatic closing"]), ("After the bot started closing", one["checks"]["after automatic closing"]),
-            ("Adding what a bot closed again", late["bot_reclosed"]), ("Second set, smaller projects", two["rules"]["main"])]
+            ("With what a bot closed again", late["bot_reclosed"]), ("Second set, smaller projects", two["rules"]["main"])]
     fig, (a, b) = plt.subplots(1, 2, figsize=size(6.5, 3.35), sharey=True, width_ratios=[1.25, 1]); fig.subplots_adjust(.305, .125, .99, .885, wspace=.08)
     y = -np.arange(len(rows), dtype=float); y[-1] -= .5
     for (name, s), v in zip(rows, y):

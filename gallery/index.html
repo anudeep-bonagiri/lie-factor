@@ -35,14 +35,15 @@
 <section>
   <div data-sheet="115 5 15 8" data-label="110 dots and 5 red crosses"></div>
   <div class="words"><h2>Then my own result failed</h2>
-  <p>I score the number from 0.5, a coin flip, to 1, perfect. On VS Code it got <b data-n="agent">0.570</b>. I froze my rules and opened eight smaller projects. There it got <b data-n="two.agent">0.865</b>, which broke the limit I had set.</p>
+  <p>I score the number from 0.5, a coin flip, to 1, perfect. On VS Code it got <b data-n="agent">0.570</b>. I froze my rules and opened smaller projects that use the same agent. There it got <b data-n="two.agent">0.865</b>, which broke the limit I had set.</p>
   <p>People did something else only <b data-n="two.rejected">5</b> times out of <b data-n="two.cases">115</b> there, so that is thin too. The number has to be checked where your agent works.</p></div>
 </section>
 
 <section class="end">
   <div><h2>What could be wrong here</h2>
-  <details><summary>Doing something else does not prove the agent wrong</summary><p>I measure whether people went along with it. They can be wrong too. Of the <span data-n="rejected">330</span> times they did not, <span data-n="plain">195</span> may only be a click on GitHub's plain Close button. Leave those out and people agreed <span data-n="noplain.share">91%</span> of the time. The agent's number then scored <span data-n="noplain.agent">0.549</span>.</p></details>
-  <details><summary>I looked at VS Code before I wrote the rules</summary><p>So those numbers are a first finding, not a test. The eight smaller projects were the test, and I had not opened them.</p></details>
+  <details><summary>Doing something else does not prove the agent wrong</summary><p>I measure whether people went along with it. They can be wrong too. Of the <span data-n="rejected">330</span> times they did not, up to <span data-n="plain.idle">156</span> may only be a click on GitHub's plain Close button. Leave those out and people agreed <span data-n="clear.share">89%</span> of the time. The agent's number then scored <span data-n="clear.agent">0.548</span>.</p></details>
+  <details><summary>The number was better at first</summary><p>Until late October it scored <span data-n="before.agent">0.654</span>. Then a bot began closing some reports by itself, and on what was left for people it scored <span data-n="after.agent">0.545</span>.</p></details>
+  <details><summary>I looked at VS Code before the rules were written</summary><p>So those numbers are a first finding, not a test. The smaller projects were the test, and I had not opened them. <span data-n="two.persons">10</span> people decided there, and <span data-n="two.persons.both">9</span> of them also decided on VS Code.</p></details>
   <details><summary>It is one agent and one company</summary><p><span data-n="people">45</span> people made the decisions, and five of them made <span data-n="topfive">49%</span>. Another agent could do better or worse. Score your own.</p></details></div>
   <div><h2>Read it, check it, run it</h2>
   <ul><li><a href="sure-of-itself.pdf" target="_blank" rel="noopener noreferrer">The paper (PDF)</a></li><li><a href="slides.html">The slides</a></li><li><a href="https://github.com/anudeep-bonagiri/lie-factor" target="_blank" rel="noopener noreferrer">Code and every count</a></li><li><a href="https://github.com/egamma/vscodesweeper-state" target="_blank" rel="noopener noreferrer">Where the data comes from</a></li></ul></div>
