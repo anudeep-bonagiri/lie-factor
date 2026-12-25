@@ -36,7 +36,7 @@ typed = [x.rstrip(",") for x in NUM.findall(plain)]
 odd = sorted({x for x in typed if x not in ALLOWED})
 say(not odd, f"{len(typed)} numbers typed by hand, all on the list" + (f": {odd}" if odd else ""))
 
-pdf = subprocess.run(["pdftotext", "-layout", str(ROOT / "paper" / "main.pdf"), "-"], capture_output=True, text=True, check=True).stdout
+pdf = subprocess.run(["pdftotext", "-layout", str(ROOT / "gallery" / "sure-of-itself.pdf"), "-"], capture_output=True, text=True, check=True).stdout
 text = re.split(r"\n\s*References\s*\n", pdf)[0]
 known = {x for v in numbers.values() for x in NUM.findall(v.replace("%", " "))} | set(ALLOWED)
 figures = {x.rstrip("%") for m in json.loads((ROOT / "results" / "first.json").read_text())["months"].values() for x in (f"{m['share']:.0%}", f"{m['proposals']:,}")}
