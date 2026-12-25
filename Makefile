@@ -10,7 +10,7 @@ data:
 numbers: data
 	$(PY) analysis/run.py first && $(PY) analysis/run.py second && $(PY) analysis/after.py
 paper:
-	$(PY) paper/fill.py && $(PY) paper/figures.py
+	$(PY) paper/commits.py && $(PY) paper/fill.py && $(PY) paper/figures.py && $(PY) paper/picture.py
 	cd paper && $(TEX) -interaction=nonstopmode -halt-on-error main.tex >/dev/null && $(TEX) -interaction=nonstopmode -halt-on-error main.tex >/dev/null && $(TEX) -interaction=nonstopmode -halt-on-error main.tex | grep -E 'Warning|Overfull|Output' || true
 	cp paper/main.pdf gallery/sure-of-itself.pdf
 slides:

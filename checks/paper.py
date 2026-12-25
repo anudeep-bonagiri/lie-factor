@@ -16,7 +16,7 @@ ALLOWED = {
     "0": "lowest value of a scale", "1": "highest value of a scale", "2": "score for a confirmed verdict", "0.5": "a coin flip", "0.65": "the frozen pass mark", "0.7": "edge of fair, cited", "0.8": "top of fair, cited",
     "100": "the frozen least number of cases, and the advice", "10,000": "number of resamples, stats.DRAWS", "1,000": "per thousand", "5": "row of the width estimate", "25": "row of the width estimate",
     "92": "cases in the team's own check, cited", "22": "cited, Kaddour et al.", "77": "cited, Kaddour et al.", "330214": "issue number", "133843": "issue number", "0.555": "the first look, whose script was not kept",
-    "24": "date", "2026": "date", "84": "start of an axis", "4": "step 4 of the list"}
+    "24": "date", "7": "date", "607": "the team's own count of dropped proposals, cited", "2026": "date", "84": "start of an axis", "4": "step 4 of the list"}
 bad = []
 say = lambda ok, what: (print(("ok   " if ok else "FAIL ") + what), None if ok else bad.append(what))
 numbers, src = fill.numbers(), (ROOT / "paper" / "main.tex").read_text()

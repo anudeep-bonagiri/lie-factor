@@ -16,6 +16,7 @@ for f in (ROOT / "fonts").glob("FamiljenGrotesk-*.ttf"):
 plt.rcParams.update({"font.family": "Familjen Grotesk", "font.size": 8.5, "text.color": INK, "axes.labelcolor": INK, "xtick.color": SOFT,
                      "ytick.color": SOFT, "axes.edgecolor": SOFT, "axes.linewidth": .6, "axes.facecolor": PAD, "pdf.fonttype": 42, "svg.hashsalt": "x",
                      "axes.spines.top": False, "axes.spines.right": False, "xtick.major.width": .6, "ytick.major.width": .6, "axes.unicode_minus": True})
+TILT = {False: 9.4, True: 9.9}  # the dashed line as drawn, in degrees
 WEB = False  # the slides use the same figures drawn smaller, so the lettering comes out larger
 size = lambda w, h: (w * .8, h * .86) if WEB else (w, h)
 BOLD = "Familjen Grotesk Bold"
@@ -64,7 +65,7 @@ def stack(ax, marks, wide, size, step=.01):
 
 def marks():
     one, a = R["first"], R["after"]
-    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.6), height_ratios=[2.5, 1], sharex=True)
+    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.0), height_ratios=[2.4, 1], sharex=True)
     fig.subplots_adjust(.105, .1 if WEB else .085, .995, .99, hspace=.06)
     stack(top, a["marks"], 4, 3.7)
     hi = max(m["accepted"] for m in a["marks"]) // 4 + (25 if WEB else 21); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
@@ -74,11 +75,11 @@ def marks():
     b = one["bar"]
     for x, s, what, ha in ((.888, b["below"], "when it said less", "right"), (.902, b["at_or_above"], "at 90% or more", "left")):
         top.text(x, hi - 1.5, f"{s['share']:.0%}", fontsize=30, fontname=BOLD, ha=ha, va="top")
-        top.text(x, hi - (14.8 if WEB else 11.6), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
+        top.text(x, hi - (14.8 if WEB else 13.4), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
     top.axvline(.895, color=INK, lw=.8, ls=(0, (4, 3)), zorder=1)
-    top.text(.615, 4.6, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -4.8, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
+    top.text(.615, 9.5, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -8.2, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
     x = np.array([.6, 1.0]); low.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
-    low.text(.63, .655, "if the number meant what it says", fontsize=8, color=SOFT, rotation=6.6, rotation_mode="anchor", va="bottom")
+    low.text(.622, .672, "if the number meant what it says", fontsize=8, color=SOFT, rotation=TILT[WEB], rotation_mode="anchor", va="bottom")
     B = one["bands"]
     for k in B:
         low.plot([k["mean"]] * 2, k["range"], color=INK, lw=1.4, zorder=3, solid_capstyle="round")
@@ -89,11 +90,11 @@ def marks():
 
 
 def scores():
-    one, two = R["first"], R["second"]
+    one, two, late = R["first"], R["second"], R["after"]
     rows = [("Main definition", one["rules"]["main"]), ("Strict: they posted its comment", one["rules"]["strict"]), ("Loose: closed for any reason", one["rules"]["loose"]),
-            ("Closes without its comment", one["checks"]["no agent comment"]), ("Plain Close clicks left out", one["checks"]["no plain click"]),
+            ("Closes without its comment", one["checks"]["no agent comment"]), ("Plain Close clicks left out", late["plain_click"]["without"]),
             ("Before the bot started closing", one["checks"]["before automatic closing"]), ("After the bot started closing", one["checks"]["after automatic closing"]),
-            ("Second AI ran after the close", one["checks"]["verdict came after the close"]), ("Eight smaller repositories", two["rules"]["main"])]
+            ("Adding what a bot closed again", late["bot_reclosed"]), ("Second set, smaller projects", two["rules"]["main"])]
     fig, (a, b) = plt.subplots(1, 2, figsize=size(6.5, 3.35), sharey=True, width_ratios=[1.25, 1]); fig.subplots_adjust(.305, .125, .99, .885, wspace=.08)
     y = -np.arange(len(rows), dtype=float); y[-1] -= .5
     for (name, s), v in zip(rows, y):

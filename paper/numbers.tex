@@ -4,9 +4,12 @@
 \expandafter\def\csname num@above.n\endcsname{1,260}
 \expandafter\def\csname num@above.not\endcsname{218}
 \expandafter\def\csname num@accepted\endcsname{1,421}
+\expandafter\def\csname num@after.above\endcsname{76\%}
 \expandafter\def\csname num@after.accepted\endcsname{549}
 \expandafter\def\csname num@after.agent\endcsname{0.545}
 \expandafter\def\csname num@after.agent.range\endcsname{0.497 to 0.591}
+\expandafter\def\csname num@after.below\endcsname{87\%}
+\expandafter\def\csname num@after.below.n\endcsname{68}
 \expandafter\def\csname num@after.both\endcsname{508}
 \expandafter\def\csname num@after.cases\endcsname{710}
 \expandafter\def\csname num@after.lead\endcsname{+0.103}
@@ -14,6 +17,26 @@
 \expandafter\def\csname num@after.rejected\endcsname{161}
 \expandafter\def\csname num@after.second\endcsname{0.649}
 \expandafter\def\csname num@after.share\endcsname{77\%}
+\expandafter\def\csname num@again.above\endcsname{84\%}
+\expandafter\def\csname num@again.added\endcsname{122}
+\expandafter\def\csname num@again.agent\endcsname{0.567}
+\expandafter\def\csname num@again.agent.range\endcsname{0.533 to 0.601}
+\expandafter\def\csname num@again.below\endcsname{79\%}
+\expandafter\def\csname num@again.cases\endcsname{1,873}
+\expandafter\def\csname num@again.lead\endcsname{+0.097}
+\expandafter\def\csname num@again.lead.range\endcsname{+0.043 to +0.152}
+\expandafter\def\csname num@again.share\endcsname{82\%}
+\expandafter\def\csname num@again.top\endcsname{87\%}
+\expandafter\def\csname num@again2.above\endcsname{98\%}
+\expandafter\def\csname num@again2.added\endcsname{10}
+\expandafter\def\csname num@again2.agent\endcsname{0.876}
+\expandafter\def\csname num@again2.agent.range\endcsname{0.732 to 0.984}
+\expandafter\def\csname num@again2.below\endcsname{50\%}
+\expandafter\def\csname num@again2.cases\endcsname{125}
+\expandafter\def\csname num@again2.lead\endcsname{+0.114}
+\expandafter\def\csname num@again2.lead.range\endcsname{−0.094 to +0.357}
+\expandafter\def\csname num@again2.share\endcsname{96\%}
+\expandafter\def\csname num@again2.top\endcsname{100\%}
 \expandafter\def\csname num@agent\endcsname{0.570}
 \expandafter\def\csname num@agent.people\endcsname{0.517 to 0.620}
 \expandafter\def\csname num@agent.range\endcsname{0.536 to 0.605}
@@ -35,9 +58,12 @@
 \expandafter\def\csname num@amongconf\endcsname{0.524}
 \expandafter\def\csname num@amongconf.range\endcsname{0.458 to 0.589}
 \expandafter\def\csname num@auto_closed\endcsname{670}
+\expandafter\def\csname num@before.above\endcsname{89\%}
 \expandafter\def\csname num@before.accepted\endcsname{872}
 \expandafter\def\csname num@before.agent\endcsname{0.654}
 \expandafter\def\csname num@before.agent.range\endcsname{0.606 to 0.701}
+\expandafter\def\csname num@before.below\endcsname{76\%}
+\expandafter\def\csname num@before.below.n\endcsname{423}
 \expandafter\def\csname num@before.both\endcsname{586}
 \expandafter\def\csname num@before.cases\endcsname{1,041}
 \expandafter\def\csname num@before.lead\endcsname{−0.018}
@@ -55,12 +81,21 @@
 \expandafter\def\csname num@both.rejected\endcsname{168}
 \expandafter\def\csname num@both.second\endcsname{0.625}
 \expandafter\def\csname num@cases\endcsname{1,751}
-\expandafter\def\csname num@checked\endcsname{69}
-\expandafter\def\csname num@clear.above\endcsname{92\%}
-\expandafter\def\csname num@clear.below\endcsname{90\%}
-\expandafter\def\csname num@clear.conf\endcsname{94\%}
-\expandafter\def\csname num@clear.top\endcsname{94\%}
+\expandafter\def\csname num@checked\endcsname{90}
+\expandafter\def\csname num@clear.above\endcsname{89\%}
+\expandafter\def\csname num@clear.agent\endcsname{0.548}
+\expandafter\def\csname num@clear.agent.range\endcsname{0.504 to 0.592}
+\expandafter\def\csname num@clear.below\endcsname{88\%}
+\expandafter\def\csname num@clear.cases\endcsname{1,594}
+\expandafter\def\csname num@clear.conf\endcsname{93\%}
+\expandafter\def\csname num@clear.lead\endcsname{+0.137}
+\expandafter\def\csname num@clear.lead.range\endcsname{+0.074 to +0.199}
+\expandafter\def\csname num@clear.share\endcsname{89\%}
+\expandafter\def\csname num@clear.top\endcsname{92\%}
 \expandafter\def\csname num@commit\endcsname{29d967627fb8}
+\expandafter\def\csname num@commit.freeze\endcsname{1da7d5b}
+\expandafter\def\csname num@commit.kill\endcsname{30dc95b}
+\expandafter\def\csname num@commit.second\endcsname{58d7d36}
 \expandafter\def\csname num@confirmed\endcsname{89\%}
 \expandafter\def\csname num@confirmed.n\endcsname{816}
 \expandafter\def\csname num@dec\endcsname{93\%}
@@ -72,22 +107,24 @@
 \expandafter\def\csname num@gap.range\endcsname{1.3 to 9.9}
 \expandafter\def\csname num@human\endcsname{1,800}
 \expandafter\def\csname num@index\endcsname{2,558}
+\expandafter\def\csname num@intime.above\endcsname{84\%}
+\expandafter\def\csname num@intime.agent\endcsname{0.534}
+\expandafter\def\csname num@intime.agent.range\endcsname{0.483 to 0.584}
+\expandafter\def\csname num@intime.below\endcsname{82\%}
+\expandafter\def\csname num@intime.cases\endcsname{847}
+\expandafter\def\csname num@intime.lead\endcsname{+0.088}
+\expandafter\def\csname num@intime.lead.range\endcsname{+0.025 to +0.150}
+\expandafter\def\csname num@intime.rejected\endcsname{141}
+\expandafter\def\csname num@intime.share\endcsname{83\%}
+\expandafter\def\csname num@intime.top\endcsname{85\%}
 \expandafter\def\csname num@jul\endcsname{40\%}
 \expandafter\def\csname num@jul.n\endcsname{563}
 \expandafter\def\csname num@jump\endcsname{+0.294}
+\expandafter\def\csname num@jump.before\endcsname{+0.210}
+\expandafter\def\csname num@jump.before.range\endcsname{+0.053 to +0.339}
 \expandafter\def\csname num@jump.range\endcsname{+0.140 to +0.420}
 \expandafter\def\csname num@kinds.high\endcsname{0.592}
 \expandafter\def\csname num@kinds.low\endcsname{0.534}
-\expandafter\def\csname num@late.accepted\endcsname{220}
-\expandafter\def\csname num@late.agent\endcsname{0.475}
-\expandafter\def\csname num@late.agent.range\endcsname{0.384 to 0.565}
-\expandafter\def\csname num@late.both\endcsname{245}
-\expandafter\def\csname num@late.cases\endcsname{245}
-\expandafter\def\csname num@late.lead\endcsname{+0.148}
-\expandafter\def\csname num@late.lead.range\endcsname{+0.014 to +0.285}
-\expandafter\def\csname num@late.rejected\endcsname{25}
-\expandafter\def\csname num@late.second\endcsname{0.623}
-\expandafter\def\csname num@late.share\endcsname{90\%}
 \expandafter\def\csname num@lead\endcsname{+0.096}
 \expandafter\def\csname num@lead.people\endcsname{+0.039 to +0.149}
 \expandafter\def\csname num@lead.plain\endcsname{0.096}
@@ -132,7 +169,11 @@
 \expandafter\def\csname num@overall\endcsname{81\%}
 \expandafter\def\csname num@people\endcsname{45}
 \expandafter\def\csname num@plain\endcsname{195}
+\expandafter\def\csname num@plain.fix\endcsname{39}
+\expandafter\def\csname num@plain.idle\endcsname{156}
 \expandafter\def\csname num@proposals\endcsname{3,433}
+\expandafter\def\csname num@rechecked\endcsname{245}
+\expandafter\def\csname num@rechecked.had\endcsname{243}
 \expandafter\def\csname num@refuted\endcsname{68\%}
 \expandafter\def\csname num@refuted.n\endcsname{194}
 \expandafter\def\csname num@rejected\endcsname{330}
@@ -174,7 +215,7 @@
 \expandafter\def\csname num@two.both.rejected\endcsname{2}
 \expandafter\def\csname num@two.both.second\endcsname{0.912}
 \expandafter\def\csname num@two.cases\endcsname{115}
-\expandafter\def\csname num@two.checked\endcsname{45}
+\expandafter\def\csname num@two.checked\endcsname{51}
 \expandafter\def\csname num@two.confirmed\endcsname{100\%}
 \expandafter\def\csname num@two.confirmed.n\endcsname{63}
 \expandafter\def\csname num@two.human\endcsname{115}
@@ -189,11 +230,14 @@
 \expandafter\def\csname num@two.over.range\endcsname{−4.3 to 3.0}
 \expandafter\def\csname num@two.overall\endcsname{96\%}
 \expandafter\def\csname num@two.people\endcsname{12}
+\expandafter\def\csname num@two.persons\endcsname{10}
+\expandafter\def\csname num@two.persons.both\endcsname{9}
 \expandafter\def\csname num@two.proposals\endcsname{547}
 \expandafter\def\csname num@two.refuted\endcsname{88\%}
 \expandafter\def\csname num@two.refuted.n\endcsname{16}
 \expandafter\def\csname num@two.rejected\endcsname{5}
 \expandafter\def\csname num@two.removed_open\endcsname{0}
+\expandafter\def\csname num@two.repositories\endcsname{seven}
 \expandafter\def\csname num@two.reviewed\endcsname{3,478}
 \expandafter\def\csname num@two.second.range\endcsname{0.869 to 0.951}
 \expandafter\def\csname num@two.stated\endcsname{95\%}

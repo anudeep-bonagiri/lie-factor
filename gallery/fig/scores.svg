@@ -1377,14 +1377,82 @@ z
     <g id="ytick_8">
      <g id="line2d_18"/>
      <g id="text_14">
-      <!-- Second AI ran after the close -->
-      <g style="fill: #1f2a30" transform="translate(8.690672 151.799428) scale(0.085 -0.085)">
+      <!-- Adding what a bot closed again -->
+      <g style="fill: #1f2a30" transform="translate(-1.721828 151.799428) scale(0.085 -0.085)">
+       <use xlink:href="#FamiljenGrotesk-Regular-1"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(58.328125 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(113.328125 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(168.328125 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(191.65625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-105" transform="translate(245.828125 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(300 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-17c" transform="translate(320 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-10b" transform="translate(395 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(449.171875 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(504.171875 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(533.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(553.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(608.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-e3" transform="translate(628.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(683.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(735.84375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(765.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-e4" transform="translate(785.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(834.1875 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(857.515625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(910.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(955.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(1005.84375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(1060.84375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(1080.84375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-105" transform="translate(1135.84375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(1190.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(1245.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(1268.34375 0)"/>
+      </g>
+     </g>
+    </g>
+    <g id="ytick_9">
+     <g id="line2d_19"/>
+     <g id="text_15">
+      <!-- Second set, smaller projects -->
+      <g style="fill: #1f2a30" transform="translate(10.746609 176.127872) scale(0.085 -0.085)">
        <defs>
-        <path id="FamiljenGrotesk-Regular-48" d="M 501 0 
-L 501 4160 
-L 1099 4160 
-L 1099 0 
-L 501 0 
+        <path id="FamiljenGrotesk-Regular-1ed" d="M 160 -800 
+L 160 -768 
+Q 277 -571 373 -387 
+Q 469 -203 544 -27 
+Q 427 5 341 93 
+Q 256 181 256 336 
+Q 256 496 354 594 
+Q 453 693 640 693 
+Q 827 693 925 581 
+Q 1024 469 1024 283 
+Q 1024 80 917 -184 
+Q 811 -448 608 -800 
+L 160 -800 
+z
+" transform="scale(0.015625)"/>
+        <path id="FamiljenGrotesk-Regular-11d" d="M 139 -1067 
+L 139 -1035 
+Q 272 -880 365 -650 
+Q 459 -421 459 -37 
+L 459 3200 
+L 1035 3200 
+L 1035 -112 
+Q 1035 -517 944 -720 
+Q 853 -923 741 -1067 
+L 139 -1067 
+z
+M 747 3648 
+Q 582 3648 488 3744 
+Q 395 3840 395 4000 
+Q 395 4160 488 4256 
+Q 582 4352 747 4352 
+Q 918 4352 1008 4256 
+Q 1099 4160 1099 4000 
+Q 1099 3840 1008 3744 
+Q 918 3648 747 3648 
 z
 " transform="scale(0.015625)"/>
        </defs>
@@ -1395,79 +1463,27 @@ z
        <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(209.171875 0)"/>
        <use xlink:href="#FamiljenGrotesk-Regular-ea" transform="translate(263.34375 0)"/>
        <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(318.34375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1" transform="translate(338.34375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-48" transform="translate(398.34375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(423.34375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(443.34375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(476.671875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-12b" transform="translate(531.671875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(585.84375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(605.84375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-104" transform="translate(660.84375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(690.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(719.1875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(770.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(805.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(825.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-10b" transform="translate(854.1875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(908.359375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(959.1875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-e4" transform="translate(979.1875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(1028.359375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(1051.6875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(1104.1875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(1149.1875 0)"/>
-      </g>
-     </g>
-    </g>
-    <g id="ytick_9">
-     <g id="line2d_19"/>
-     <g id="text_15">
-      <!-- Eight smaller repositories -->
-      <g style="fill: #1f2a30" transform="translate(20.168328 176.127872) scale(0.085 -0.085)">
-       <defs>
-        <path id="FamiljenGrotesk-Regular-29" d="M 480 0 
-L 480 4160 
-L 3147 4160 
-L 3147 3659 
-L 1077 3659 
-L 1077 2480 
-L 2709 2480 
-L 2709 2000 
-L 1077 2000 
-L 1077 501 
-L 3179 501 
-L 3179 0 
-L 480 0 
-z
-" transform="scale(0.015625)"/>
-       </defs>
-       <use xlink:href="#FamiljenGrotesk-Regular-29"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(54.171875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-105" transform="translate(77.5 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-10b" transform="translate(131.671875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(185.84375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(215.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(235.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-12a" transform="translate(280.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(361.6875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(416.6875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(440.015625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(463.34375 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(514.171875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(549.171875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(569.171875 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(602.5 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-151" transform="translate(653.328125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(708.328125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(760.828125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(805.828125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(829.15625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(858.328125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(910.828125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-10e" transform="translate(945.828125 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(969.15625 0)"/>
-       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(1019.984375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(338.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(383.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(434.171875 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1ed" transform="translate(463.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(483.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(503.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-12a" transform="translate(548.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-c8" transform="translate(630.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(685.015625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-123" transform="translate(708.34375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(731.671875 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(782.5 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-1e5" transform="translate(817.5 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-151" transform="translate(837.5 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-154" transform="translate(892.5 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-132" transform="translate(925.828125 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-11d" transform="translate(978.328125 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-ef" transform="translate(1001.65625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-e4" transform="translate(1052.484375 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-161" transform="translate(1101.65625 0)"/>
+       <use xlink:href="#FamiljenGrotesk-Regular-15a" transform="translate(1130.828125 0)"/>
       </g>
      </g>
     </g>
@@ -1503,8 +1519,8 @@ L 151.412594 82.567326
 " clip-path="url(#p1d17248bbc)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_26">
-    <path d="M 141.314279 98.786289 
-L 158.077359 98.786289 
+    <path d="M 142.10003 98.786289 
+L 157.151208 98.786289 
 " clip-path="url(#p1d17248bbc)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_27">
@@ -1518,8 +1534,8 @@ L 156.9533 131.224215
 " clip-path="url(#p1d17248bbc)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_29">
-    <path d="M 121.707087 147.443178 
-L 152.521247 147.443178 
+    <path d="M 146.953073 147.443178 
+L 158.648161 147.443178 
 " clip-path="url(#p1d17248bbc)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_30">
@@ -1781,58 +1797,17 @@ z
    </g>
    <g id="PathCollection_5">
     <g clip-path="url(#p1d17248bbc)">
-     <use xlink:href="#m9a35a8ad53" x="149.832587" y="98.786289" style="fill: #1f2a30; stroke: #eef3e7"/>
+     <use xlink:href="#m9a35a8ad53" x="149.602922" y="98.786289" style="fill: #1f2a30; stroke: #eef3e7"/>
     </g>
    </g>
    <g id="text_20">
-    <!-- 0.549 -->
+    <!-- 0.548 -->
     <g style="fill: #1f2a30" transform="translate(229.355137 101.986289) scale(0.08 -0.08)">
-     <defs>
-      <path id="FamiljenGrotesk-Bold-19f" d="M 885 0 
-L 885 32 
-Q 992 155 1240 451 
-Q 1488 747 1803 1147 
-Q 1995 1392 2099 1538 
-Q 2203 1685 2219 1707 
-L 2091 1707 
-Q 2005 1637 1856 1554 
-Q 1707 1472 1456 1472 
-Q 1115 1472 837 1632 
-Q 560 1792 397 2082 
-Q 235 2373 235 2773 
-Q 235 3189 416 3520 
-Q 597 3851 944 4043 
-Q 1291 4235 1787 4235 
-Q 2293 4235 2640 4037 
-Q 2987 3840 3168 3501 
-Q 3349 3163 3349 2741 
-Q 3349 2411 3248 2112 
-Q 3147 1813 2987 1544 
-Q 2827 1275 2651 1024 
-Q 2640 1013 2562 906 
-Q 2485 800 2370 640 
-Q 2256 480 2130 309 
-Q 2005 139 1893 0 
-L 885 0 
-z
-M 1776 2016 
-Q 2128 2016 2328 2237 
-Q 2528 2459 2528 2800 
-Q 2528 3013 2445 3192 
-Q 2363 3371 2195 3483 
-Q 2027 3595 1776 3595 
-Q 1440 3595 1245 3384 
-Q 1051 3173 1051 2805 
-Q 1051 2427 1251 2221 
-Q 1451 2016 1776 2016 
-z
-" transform="scale(0.015625)"/>
-     </defs>
      <use xlink:href="#FamiljenGrotesk-Bold-196"/>
      <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(56.671875 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-19b" transform="translate(81.671875 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-19a" transform="translate(138.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19f" transform="translate(195.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19e" transform="translate(195.015625 0)"/>
     </g>
    </g>
    <g id="PathCollection_6">
@@ -1908,17 +1883,17 @@ z
    </g>
    <g id="PathCollection_8">
     <g clip-path="url(#p1d17248bbc)">
-     <use xlink:href="#m9a35a8ad53" x="137.21357" y="147.443178" style="fill: #1f2a30; stroke: #eef3e7"/>
+     <use xlink:href="#m9a35a8ad53" x="152.753132" y="147.443178" style="fill: #1f2a30; stroke: #eef3e7"/>
     </g>
    </g>
    <g id="text_23">
-    <!-- 0.475 -->
+    <!-- 0.567 -->
     <g style="fill: #1f2a30" transform="translate(229.355137 150.643178) scale(0.08 -0.08)">
      <use xlink:href="#FamiljenGrotesk-Bold-196"/>
      <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(56.671875 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19a" transform="translate(81.671875 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19d" transform="translate(138.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19b" transform="translate(195.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19b" transform="translate(81.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19c" transform="translate(138.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19d" transform="translate(195.015625 0)"/>
     </g>
    </g>
    <g id="PathCollection_9">
@@ -2637,8 +2612,8 @@ L 311.289164 82.567326
 " clip-path="url(#p04ef2563a0)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_54">
-    <path d="M 289.955531 98.786289 
-L 308.174711 98.786289 
+    <path d="M 292.878858 98.786289 
+L 309.956399 98.786289 
 " clip-path="url(#p04ef2563a0)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_55">
@@ -2652,8 +2627,8 @@ L 305.756135 131.224215
 " clip-path="url(#p04ef2563a0)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_57">
-    <path d="M 284.725572 147.443178 
-L 321.677906 147.443178 
+    <path d="M 288.631369 147.443178 
+L 303.526883 147.443178 
 " clip-path="url(#p04ef2563a0)" style="fill: none; stroke: #1f2a30; stroke-width: 1.4; stroke-linecap: round"/>
    </g>
    <g id="line2d_58">
@@ -2701,6 +2676,45 @@ L 3413 1744
 L 2165 1744 
 L 2165 533 
 L 1461 533 
+z
+" transform="scale(0.015625)"/>
+      <path id="FamiljenGrotesk-Bold-19f" d="M 885 0 
+L 885 32 
+Q 992 155 1240 451 
+Q 1488 747 1803 1147 
+Q 1995 1392 2099 1538 
+Q 2203 1685 2219 1707 
+L 2091 1707 
+Q 2005 1637 1856 1554 
+Q 1707 1472 1456 1472 
+Q 1115 1472 837 1632 
+Q 560 1792 397 2082 
+Q 235 2373 235 2773 
+Q 235 3189 416 3520 
+Q 597 3851 944 4043 
+Q 1291 4235 1787 4235 
+Q 2293 4235 2640 4037 
+Q 2987 3840 3168 3501 
+Q 3349 3163 3349 2741 
+Q 3349 2411 3248 2112 
+Q 3147 1813 2987 1544 
+Q 2827 1275 2651 1024 
+Q 2640 1013 2562 906 
+Q 2485 800 2370 640 
+Q 2256 480 2130 309 
+Q 2005 139 1893 0 
+L 885 0 
+z
+M 1776 2016 
+Q 2128 2016 2328 2237 
+Q 2528 2459 2528 2800 
+Q 2528 3013 2445 3192 
+Q 2363 3371 2195 3483 
+Q 2027 3595 1776 3595 
+Q 1440 3595 1245 3384 
+Q 1051 3173 1051 2805 
+Q 1051 2427 1251 2221 
+Q 1451 2016 1776 2016 
 z
 " transform="scale(0.015625)"/>
      </defs>
@@ -2762,53 +2776,12 @@ z
    </g>
    <g id="PathCollection_14">
     <g clip-path="url(#p04ef2563a0)">
-     <use xlink:href="#m5b2e6c3c04" x="298.944691" y="98.786289" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
+     <use xlink:href="#m5b2e6c3c04" x="301.442661" y="98.786289" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
     </g>
    </g>
    <g id="text_35">
-    <!-- +0.118 -->
+    <!-- +0.137 -->
     <g style="fill: #1f2a30" transform="translate(344.625759 101.986289) scale(0.08 -0.08)">
-     <use xlink:href="#FamiljenGrotesk-Bold-252"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(56.671875 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(113.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(138.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(195.015625 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19e" transform="translate(251.6875 0)"/>
-    </g>
-   </g>
-   <g id="PathCollection_15">
-    <g clip-path="url(#p04ef2563a0)">
-     <use xlink:href="#m5b2e6c3c04" x="280.399345" y="115.005252" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
-    </g>
-   </g>
-   <g id="text_36">
-    <!-- −0.018 -->
-    <g style="fill: #1f2a30" transform="translate(344.625759 118.205252) scale(0.08 -0.08)">
-     <defs>
-      <path id="FamiljenGrotesk-Bold-253" d="M 213 1728 
-L 213 2432 
-L 3413 2432 
-L 3413 1728 
-L 213 1728 
-z
-" transform="scale(0.015625)"/>
-     </defs>
-     <use xlink:href="#FamiljenGrotesk-Bold-253"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(56.671875 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(113.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(138.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(195.015625 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19e" transform="translate(251.6875 0)"/>
-    </g>
-   </g>
-   <g id="PathCollection_16">
-    <g clip-path="url(#p04ef2563a0)">
-     <use xlink:href="#m5b2e6c3c04" x="296.821801" y="131.224215" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
-    </g>
-   </g>
-   <g id="text_37">
-    <!-- +0.103 -->
-    <g style="fill: #1f2a30" transform="translate(344.625759 134.424215) scale(0.08 -0.08)">
      <defs>
       <path id="FamiljenGrotesk-Bold-199" d="M 1802 -69 
 Q 1397 -69 1095 43 
@@ -2846,24 +2819,65 @@ z
      <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(56.671875 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(113.34375 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(138.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-199" transform="translate(195.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19d" transform="translate(251.6875 0)"/>
+    </g>
+   </g>
+   <g id="PathCollection_15">
+    <g clip-path="url(#p04ef2563a0)">
+     <use xlink:href="#m5b2e6c3c04" x="280.399345" y="115.005252" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
+    </g>
+   </g>
+   <g id="text_36">
+    <!-- −0.018 -->
+    <g style="fill: #1f2a30" transform="translate(344.625759 118.205252) scale(0.08 -0.08)">
+     <defs>
+      <path id="FamiljenGrotesk-Bold-253" d="M 213 1728 
+L 213 2432 
+L 3413 2432 
+L 3413 1728 
+L 213 1728 
+z
+" transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#FamiljenGrotesk-Bold-253"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(113.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(138.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(195.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19e" transform="translate(251.6875 0)"/>
+    </g>
+   </g>
+   <g id="PathCollection_16">
+    <g clip-path="url(#p04ef2563a0)">
+     <use xlink:href="#m5b2e6c3c04" x="296.821801" y="131.224215" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
+    </g>
+   </g>
+   <g id="text_37">
+    <!-- +0.103 -->
+    <g style="fill: #1f2a30" transform="translate(344.625759 134.424215) scale(0.08 -0.08)">
+     <use xlink:href="#FamiljenGrotesk-Bold-252"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(56.671875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(113.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(138.34375 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(195.015625 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-199" transform="translate(251.6875 0)"/>
     </g>
    </g>
    <g id="PathCollection_17">
     <g clip-path="url(#p04ef2563a0)">
-     <use xlink:href="#m5b2e6c3c04" x="302.952781" y="147.443178" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
+     <use xlink:href="#m5b2e6c3c04" x="296.109891" y="147.443178" style="fill: #eef3e7; stroke: #1f2a30; stroke-width: 1.3"/>
     </g>
    </g>
    <g id="text_38">
-    <!-- +0.148 -->
+    <!-- +0.097 -->
     <g style="fill: #1f2a30" transform="translate(344.625759 150.643178) scale(0.08 -0.08)">
      <use xlink:href="#FamiljenGrotesk-Bold-252"/>
      <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(56.671875 0)"/>
      <use xlink:href="#FamiljenGrotesk-Bold-1ec" transform="translate(113.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-197" transform="translate(138.34375 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19a" transform="translate(195.015625 0)"/>
-     <use xlink:href="#FamiljenGrotesk-Bold-19e" transform="translate(251.6875 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-196" transform="translate(138.34375 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19f" transform="translate(195.015625 0)"/>
+     <use xlink:href="#FamiljenGrotesk-Bold-19d" transform="translate(251.6875 0)"/>
     </g>
    </g>
    <g id="PathCollection_18">

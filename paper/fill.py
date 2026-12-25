@@ -44,7 +44,7 @@ def numbers():
         x = one["rules"][rule]
         n.update({f"{rule}.cases": i(x["cases"]), f"{rule}.accepted": i(x["accepted"]), f"{rule}.rejected": i(x["rejected"]), f"{rule}.share": p(x["accepted"] / x["cases"]), f"{rule}.agent": s(x["agent"]), f"{rule}.agent.range": rng(x["agent_range"]),
                   f"{rule}.lead": sign(x["both"]["lead"]), f"{rule}.lead.range": rng(x["both"]["lead_range"], sign)})
-    for name, k in (("nocomment", "no agent comment"), ("noplain", "no plain click"), ("late", "verdict came after the close"),
+    for name, k in (("nocomment", "no agent comment"), ("noplain", "no plain click"),
                     ("before", "before automatic closing"), ("after", "after automatic closing")):
         x = one["checks"][k]
         n.update({f"{name}.cases": i(x["cases"]), f"{name}.accepted": i(x["accepted"]), f"{name}.both": i(x["both"]["cases"]), f"{name}.rejected": i(x["rejected"]), f"{name}.agent": s(x["agent"]), f"{name}.agent.range": rng(x["agent_range"]), f"{name}.second": s(x["both"]["second"]),
@@ -54,7 +54,19 @@ def numbers():
     n["plain"], n["otherreason"], n["removed"] = (i(one["rejected_as"][k]) for k in ("plain_click", "other_reason", "removed_or_wrong"))
     for k, t in (("no bar", "none"), ("0.90 bar", "ninety"), ("0.95 bar", "ninetyfive"), ("confirmed", "conf"), ("confirmed and 0.95", "confninetyfive")):
         v = one["act_alone"][k]; n[f"alone.{t}.n"], n[f"alone.{t}"], n[f"alone.{t}.not"] = i(v["n"]), p(v["share"]), i(v["n"] - v["accepted"])
-    for k, t in (("below", "below"), ("at_or_above", "above"), ("top", "top"), ("confirmed", "conf")): n[f"clear.{t}"] = p(late["bar_no_plain_click"][k]["share"])
+    d = late["plain_click"]  # the corrected count: closes by a merged fix are not idle clicks
+    n["plain.idle"], n["plain.fix"], n["clear.conf"] = i(d["count"]), i(d["closed_by_a_fix"]), p(d["confirmed"]["share"])
+    for name, g in (("clear", d["without"]), ("again", late["bot_reclosed"]), ("again2", late["bot_reclosed_second"]), ("intime", late["verdict_before"])):
+        b = g["bar"]
+        n.update({f"{name}.cases": i(g["cases"]), f"{name}.share": p(g["accepted"] / g["cases"]), f"{name}.agent": s(g["agent"]), f"{name}.agent.range": rng(g["agent_range"]), f"{name}.lead": sign(g["both"]["lead"]), f"{name}.lead.range": rng(g["both"]["lead_range"], sign),
+                  f"{name}.below": p(b["below"]["share"]), f"{name}.above": p(b["at_or_above"]["share"]), f"{name}.top": p(b["top"]["share"])})
+    n["again.added"], n["again2.added"], n["intime.rejected"] = i(late["bot_reclosed"]["added"]), i(late["bot_reclosed_second"]["added"]), i(late["verdict_before"]["both"]["rejected"])
+    for k in ("before", "after"):
+        b = late["periods"][k]; n[f"{k}.below"], n[f"{k}.above"], n[f"{k}.below.n"] = p(b["below"]["share"]), p(b["at_or_above"]["share"]), i(b["below"]["n"])
+    d = late["second_minus_before"]; n["jump.before"], n["jump.before.range"] = sign(d["difference"]), rng(d["range"], sign)
+    d = late["second_people"]; n["two.persons"], n["two.persons.both"], n["two.repositories"] = i(d["count"]), i(d["also_in_first"]), ["none", "one", "two", "three", "four", "five", "six", "seven", "eight"][d["repositories"]]
+    h = json.loads((ROOT / "results" / "verdict_history.json").read_text()); n["rechecked"], n["rechecked.had"] = i(h["checked_again_after_the_close"]), i(h["had_a_verdict_before"])
+    for k, v in json.loads((ROOT / "paper" / "commits.json").read_text()).items(): n["commit." + k] = v
     months = one["months"]
     for k, t in (("2026-07", "jul"), ("2026-10", "oct"), ("2026-12", "dec")): n[t], n[t + ".n"] = p(months[k]["share"]), i(months[k]["proposals"])
     d = late["second_minus_first"]; n["jump"], n["jump.range"] = sign(d["difference"]), rng(d["range"], sign)
