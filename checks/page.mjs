@@ -30,7 +30,7 @@ for (const repo of [...first.repositories, ...second.repositories]) {
   for (const m of git(["cat-file", "--batch"], ids).matchAll(/^(?:owner|\w+By): "?([^"\n]+)"?$/gm)) for (const n of m[1].split(", ")) if (/^[A-Za-z\d][A-Za-z\d-]{2,}$/.test(n)) names.add(n.toLowerCase());
 }
 for (const w of ["unassigned", "reporter", "author", "other", "none"]) names.delete(w); // values of the field, not accounts
-for (const w of ["write", "curve", "str"]) names.delete(w); // accounts that are also words in this code and text
+for (const w of ["write", "curve", "str", "copilot", "zsh", "unknown"]) names.delete(w); // accounts that are also words in this code and text
 const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT }).toString().trim().split("\n").filter((f) => fs.statSync(ROOT + f, { throwIfNoEntry: false })?.isFile() && !/\.(ttf|woff|png|gif|jpg)$/.test(f)), hits = [];
 for (const f of files) {
   const text = (f.endsWith(".pdf") ? execFileSync("pdftotext", [ROOT + f, "-"]).toString() : read(f)).replaceAll(/[a-z]+\/(?=vscodesweeper|sweeper-sandbox)/g, "").toLowerCase();
