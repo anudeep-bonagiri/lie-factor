@@ -20,7 +20,7 @@ nav.head { position: sticky; top: 0; z-index: 2; }
 
 .first { min-height: calc(100svh - 50px); max-width: 1120px; margin: auto; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; align-items: center; }
 .first h1 { font-size: clamp(27px, 3.6vw, 46px); text-align: center; max-width: 17em; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 9vw, 130px); width: min(100%, 800px, 100svh); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 9vw, 130px); width: min(100%, 800px, max(320px, 135svh - 340px)); }
 .pair figcaption { display: flex; flex-direction: column; margin-bottom: 8px; }
 .pair b { font-size: clamp(54px, 8.4vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.035em; }
 .pair span { font-size: clamp(16px, 1.6vw, 20px); }
@@ -60,5 +60,6 @@ section p { max-width: 34em; } section p + p { margin-top: 12px; }
 details { max-width: 44em; border-top: 1px solid var(--heavy); } details:last-of-type { border-bottom: 1px solid var(--heavy); }
 summary { cursor: pointer; padding: 13px 0; font-weight: 600; } details p { padding-bottom: 16px; }
 footer { max-width: 1120px; margin: auto; padding: 20px 20px 48px; font-size: 16px; color: var(--soft); }
+@media (max-width: 359px) { .pencil { font-size: 15px !important; } .pencil svg { width: 44px; } .pencil span { padding: 0 12px 0 8px; } }
 @media (max-width: 480px) { .head > * { padding: 10px 14px; } .pencil { font-size: 17px; } section { padding: 56px 20px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

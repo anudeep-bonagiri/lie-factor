@@ -13,7 +13,7 @@ YES, NO = {"1", "true", "yes", "y"}, {"0", "false", "no", "n"}
 
 def read(path):
     rows, skipped = [], 0
-    with open(path, newline="", encoding="utf-8-sig") as f:
+    with open(path, newline="", encoding="utf-8-sig", errors="replace") as f:
         for r in csv.DictReader(f):
             r = {(k or "").strip().lower(): (v or "").strip() for k, v in r.items() if isinstance(v, str) or v is None}
             try:
@@ -35,7 +35,7 @@ def report(rows, bar=.9):
     if refused < 100:
         lines.append(f"Too few refused to trust the score below. Wait for about 100. You have {refused}.")
     if 0 < refused < len(ok):
-        lo, hi_ = resample(lambda i: auc(conf[i], ok[i]), len(ok), draws=2000)
+        lo, hi_ = resample(lambda i: auc(conf[i], ok[i]), len(ok), draws=2000 if len(ok) < 20_000 else 200)
         lines.append(f"Score {auc(conf, ok):.3f} (95% range {lo:.3f} to {hi_:.3f}). 0.5 is a coin flip, 0.7 is fair.")
     for name, m in ((f"{bar:.2f} or more", hi), (f"under {bar:.2f}", ~hi)):
         if m.any():
@@ -48,7 +48,10 @@ def report(rows, bar=.9):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(); p.add_argument("csv"); p.add_argument("--bar", type=float, default=.9); a = p.parse_args()
-    rows, skipped = read(a.csv)
+    try:
+        rows, skipped = read(a.csv)
+    except (OSError, csv.Error) as e:
+        sys.exit(f"Could not read {a.csv}: {e}")
     if not rows:
-        sys.exit("No usable rows. The header needs: confidence, accepted, and date if you have it.")
+        sys.exit("No usable rows. The header needs confidence (from 0 to 1) and accepted (1 or 0), and date if you have it.")
     print("\n".join(report(rows, a.bar) + ([f"{skipped} rows could not be read and were left out."] if skipped else [])))
