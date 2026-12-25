@@ -78,6 +78,21 @@ def numbers():
     n["leaveout.low"], n["leaveout.high"] = s(late["leave_one_person_out"]["low"]), s(late["leave_one_person_out"]["high"])
     n["topfive"] = p(late["people"]["top_five_share"])
     for k in ("5", "25", "100"): n["width." + k] = f"{late['half_width'][k]:.2f}"
+    t = late["text"]  # the text test of docs/AFTER_PLAN.md
+    short = {"vectors": "main", "words": "words", "asked": "asked", "reason": "reason"}
+    for tag, g in (("text.", t["test"]), ("text2.", t["second"]), ("textkind.", t["checks"]["same kind of reason"]), ("textplain.", t["checks"]["plain clicks out"]),
+                   ("textstrict.", t["checks"]["strict"]), ("textmonth.", t["checks"]["month by month"]), ("textearly.", t["checks"]["before automatic closing"]), ("textlate.", t["checks"]["after automatic closing"])):
+        n[tag + "cases"], n[tag + "rejected"], n[tag + "agent"], n[tag + "agent.range"] = i(g["cases"]), i(g["rejected"]), s(g["agent"]), rng(g["agent_range"])
+        for k, m in g["models"].items():
+            k = tag + short[k]
+            n[k], n[k + ".range"], n[k + ".lead"], n[k + ".lead.range"] = s(m["score"]), rng(m["range"]), sign(m["lead"]), rng(m["lead_range"], sign)
+            if "lead_range_people" in m: n[k + ".lead.people"] = rng(m["lead_range_people"], sign)
+    n["text.learn"], n["text.learn.rejected"], n["text.left_out"] = i(t["learn"]["cases"]), i(t["learn"]["rejected"]), i(t["left_out"])
+    n["text.penalty.low"], n["text.penalty.high"] = s(min(t["any_penalty"])), s(max(t["any_penalty"]))
+    said = [g["mean"] for g in t["calibration"]["model"]]
+    n["text.said"], n["text.accepted"], n["text.said.low"], n["text.said.high"] = p(sum(said) / len(said)), p(t["test"]["accepted"] / t["test"]["cases"]), p(min(said)), p(max(said))
+    n["text.same"], n["text.same.main"], n["text.same.agent"] = i(t["same_number"]["kept"]), p(t["same_number"]["model"]["share"]), p(t["same_number"]["agent"]["share"])
+    n["text2.low"], n["text2.high"] = s(min(m["score"] for m in t["second"]["models"].values())), s(max(m["score"] for m in t["second"]["models"].values()))
     n["commit"] = one["commit"][:12]
     return n
 

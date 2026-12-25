@@ -92,6 +92,16 @@ if (which === "second") {
   same("automatic closes", prop.filter((r) => r.autoClosedAt).length, L.second_auto_closes); same("people", new Set(m.map(who)).size, L.second_people.count); same("repositories with decisions", new Set(m.map((r) => r.repo)).size, L.second_people.repositories);
   const v = records("microsoft/vscode").filter((r) => r.triageAction === "propose-close" && human(r) && why(r)), known = new Set(v.map(who)); same("people in both sets", new Set(m.map(who).filter((w) => known.has(w))).size, L.second_people.also_in_first);
 }
+// The text test: outcomes and the agent's number read again here, the models' scores as they were saved. Only where those are on this computer.
+const saved = `${ROOT}.raw/text/scores.json`; let text = 0;
+if (fs.existsSync(saved)) {
+  const S = new Map(JSON.parse(fs.readFileSync(saved)).map((x) => [x.id, x])), T = JSON.parse(fs.readFileSync(`${ROOT}results/after.json`)).text, was = checked;
+  const x = m.filter((r) => S.has(`${r.repo.split("/")[1]}-${r.number}`)), his = which === "first" ? T.test : T.second;
+  if (which === "first") same("text test, all reviewed after the cut", x.every((r) => r.reviewedAt >= T.cut), true);
+  same("text test cases", x.length, his.cases); same("text test accepted", x.filter(good.main).length, his.accepted); same("text test agent", pairs(x, conf, good.main), his.agent);
+  for (const [name, t] of Object.entries(his.models)) same("text test " + name, pairs(x, (r) => S.get(`${r.repo.split("/")[1]}-${r.number}`)[name], good.main), t.score);
+  text = checked - was; checked = was; // counted apart, so the number in the paper is the same with and without a GPU
+}
 for (const [k, x] of Object.entries(Object.groupBy(m, why))) if (theirs.kinds[k].agent !== undefined) same("kind " + k, pairs(x, conf, good.main), theirs.kinds[k].agent);
 
 // Third source: the index file the team publishes for its own tools.
@@ -110,4 +120,4 @@ for (const repo of theirs.repositories) {
 if (moved > inIndex * .005) { bad++; console.log("index and ledger disagree on", moved, "of", inIndex); }
 const report = { set: which, checked, different: bad, proposals_in_index: inIndex, index_rows_that_differ: moved };
 fs.writeFileSync(`${ROOT}results/${which}.recount.json`, JSON.stringify(report, null, 1) + "\n");
-console.log(report); process.exit(bad ? 1 : 0);
+console.log(report, `and ${text} of the text test`); process.exit(bad ? 1 : 0);

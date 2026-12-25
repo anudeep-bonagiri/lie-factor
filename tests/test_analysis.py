@@ -92,3 +92,29 @@ def test_your_log_reads_messy_files(tmp_path):
     (tmp_path / "bad.csv").write_text("a,b\n1,2\n"); assert your_log.read(tmp_path / "bad.csv") == ([], 1)
     (tmp_path / "empty.csv").write_text(""); assert your_log.read(tmp_path / "empty.csv") == ([], 0)
     assert len(your_log.report([(.9, True, "")] * 5)) == 3  # nobody ever refused: no score, no crash
+
+
+def test_text_test_reads_nothing_it_should_not():
+    import text
+    record = ('---\nnumber: 7\nconfidence: 0.93\ncloseReason: duplicate\nclosedBy: some-person\nreviewedAt: "2026-10-01"\n---\n\n# Issue #7 — It breaks\n\n## Summary\n\nSame as '
+              'https://github.com/microsoft/vscode/issues/123456 says some-person and @other-one on 2026-09-30, me@mail.com, /Users/joe/x, abc1234def.\n\n## Proposed action\n\n'
+              '- **Item type:** bug\n- **Confidence:** 0.93\n- **Proposed comment:**\n\n  > Thanks\n\n## Evidence\n\n- **x:** see #4567\n\n---\nReviewed by a tool')
+    got = text.clean(record, text.account_names([record]))
+    assert "It breaks" in got and "Item type" in got and "Thanks" in got and "duplicate" in got
+    for gone in ("0.93", "onfidence", "some-person", "other-one", "2026", "mail.com", "joe", "123456", "4567", "abc1234def", "Reviewed by"):
+        assert gone not in got, gone
+
+
+def test_text_test_compares_on_the_same_cases():
+    import text_models
+    rng = np.random.default_rng(4); ok = rng.random(300) < .7; good = ok + rng.normal(0, 1, 300); noise = rng.normal(0, 1, 300)
+    c = text_models.compare(dict(good=good, noise=noise), noise, ok)
+    assert abs(c["models"]["good"]["lead"] - (auc(good, ok) - auc(noise, ok))) < 1e-12 and c["models"]["good"]["lead_range"][0] > 0
+    assert c["models"]["noise"]["lead"] == 0 and c["rejected"] == int((~ok).sum())
+
+
+def test_text_test_finds_nothing_in_noise():
+    import text_models
+    rng = np.random.default_rng(5); X = rng.normal(0, 1, (400, 20)); ok = rng.random(400) < .7; order = np.arange(400).astype(str)
+    f, _ = text_models.fit("vectors", X, None, ok, np.arange(300), order)
+    assert .3 < auc(f(np.arange(300, 400)), ok[300:]) < .7

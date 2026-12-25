@@ -3,7 +3,7 @@ analysis/after.py calls result(). It needs .raw/text/cases.jsonl (analysis/text.
 import json
 import numpy as np
 import ledger
-from run import BANDS, share
+from run import share
 from stats import auc, resample, within
 
 HOME = ledger.ROOT / ".raw" / "text"
@@ -62,7 +62,11 @@ def compare(scores, conf, ok, who=None, key=None):
 
 
 def groups(p, ok, n=5):
-    return [dict(mean=float(p[g].mean()), **share(ok[g])) for g in np.array_split(np.argsort(p, kind="stable"), n)]
+    """Five groups from least to most sure, as equal as ties allow: cases with the same score stay together."""
+    _, at, many = np.unique(p, return_inverse=True, return_counts=True)
+    middle = (np.cumsum(many) - many / 2)[at]
+    g = np.minimum((n * middle / len(p)).astype(int), n - 1)
+    return [dict(mean=float(p[g == k].mean()), **share(ok[g == k])) for k in range(n) if (g == k).any()]
 
 
 def result(first_auto_close):
@@ -96,9 +100,12 @@ def result(first_auto_close):
                left_out=int((first & known["main"] & (reviewed < CUT) & (decided >= CUT)).sum()), text=json.loads((HOME / "counts.json").read_text()),
                asked={k: v for k, v in said.items() if k not in ("yes", "seconds")}, test=compare(s, conf[t], ok[t], who[t]))
 
+    # Not in the plan, added after the run: does the main model's score hang on the penalty that was picked?
+    out["any_penalty"] = [auc(logistic(c).fit(V[rows], ok[rows]).predict_proba(V[t])[:, 1], ok[t]) for c in PENALTIES]
+
     p = s["vectors"]
     out["calibration"] = dict(model=groups(p, ok[t]), model_over=float(p.mean() - ok[t].mean()), agent_over=float(conf[t].mean() - ok[t].mean()),
-                              agent=[dict(mean=float(conf[t][m].mean()), **share(ok[t][m])) for a, b in BANDS if (m := (conf[t] >= a) & (conf[t] < b)).any()])
+                              agent=groups(conf[t], ok[t]))
     many = int((conf[t] >= .95).sum())
     def same_number(i):
         c, q, o = conf[t][i], p[i], ok[t][i]; n = int((c >= .95).sum())
@@ -123,5 +130,6 @@ def result(first_auto_close):
     two = np.flatnonzero(~first & known["main"])
     out["second"] = compare(scored(models, two), conf[two], ok[two], who[two])
     out["second"]["reviewed_after_the_cut"] = dict(cases=int((reviewed[two] >= CUT).sum()), rejected=int(((reviewed[two] >= CUT) & ~ok[two]).sum()))
-    (HOME / "scores.json").write_text(json.dumps([dict(id=cases[j]["id"], **{n: float(x[k]) for n, x in s.items()}) for k, j in enumerate(t)]))
+    everyone = np.concatenate([t, two])
+    (HOME / "scores.json").write_text(json.dumps([dict(id=cases[j]["id"], **{n: float(x[k]) for n, x in scored(models, everyone).items()}) for k, j in enumerate(everyone)]))
     return out

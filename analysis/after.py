@@ -1,7 +1,7 @@
 """Numbers added after the second set was opened. The paper marks each one as such.  python analysis/after.py -> results/after.json"""
 import json
 import numpy as np
-import ledger, rules
+import ledger, rules, text_models
 from run import plain_click, share
 from stats import DRAWS, SEED, auc, resample
 
@@ -112,5 +112,13 @@ out["curve"] = [dict(bar=b / 100, kept=int((conf >= b / 100 - 1e-9).sum()), shar
                      accepted=float(ok[conf >= b / 100 - 1e-9].mean())) for b in range(62, 100)]
 out["marks"] = [dict(confidence=float(v), accepted=int(ok[conf == v].sum()), rejected=int((~ok[conf == v]).sum())) for v in np.unique(conf)]
 out["marks_second"] = [dict(confidence=float(v), accepted=int(ok2[conf2 == v].sum()), rejected=int((~ok2[conf2 == v]).sum())) for v in np.unique(conf2)]
-(ledger.ROOT / "results" / "after.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
-print(json.dumps({k: v for k, v in out.items() if k not in ("curve", "marks")}, indent=1, default=float))
+
+# The text test of docs/AFTER_PLAN.md. Its inputs come from a GPU and stay in .raw/, so without them the saved result is kept.
+SAVED = ledger.ROOT / "results" / "after.json"
+if text_models.ready():
+    out["text"] = text_models.result(start)
+else:
+    out["text"] = json.loads(SAVED.read_text())["text"]
+    print("text test: inputs not here, kept the saved result (see analysis/text.py and analysis/text_gpu.py)")
+SAVED.write_text(json.dumps(out, indent=1, default=float) + "\n")
+print(json.dumps({k: v for k, v in out.items() if k not in ("curve", "marks", "text")}, indent=1, default=float))

@@ -5,7 +5,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 MESSAGES = {"kill": "Write the kill test before running it", "freeze": "Freeze the questions, definitions and code before opening the second set",
-            "second": "Open the second set: the agent's number scores 0.865 there, so Q1 fails on it"}
+            "second": "Open the second set: the agent's number scores 0.865 there, so Q1 fails on it",
+            "text": "Write the plan for the text test before running it"}
 
 
 def find():
@@ -16,7 +17,7 @@ def find():
         if len(hits) != 1:
             sys.exit(f"{len(hits)} commits are called: {message}")
         out[key], at[key] = log[hits[0]][0][:7], hits[0]
-    if not at["kill"] < at["freeze"] < at["second"]:
+    if not at["kill"] < at["freeze"] < at["second"] < at["text"]:
         sys.exit("The commits are not in the order the paper describes.")
     return out
 
