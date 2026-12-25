@@ -42,7 +42,7 @@ AI agents now do real work, and one published rule is to let them act alone when
 \section{Introduction}
 An AI agent can now propose more work than people can check. So teams look for a rule that says which actions need a person, and the easiest signal to reach for is the agent's own confidence. One published guide puts ``90\%+'' confidence and low risk in its auto-approve tier, and lists typical bars for customer service, financial services and healthcare \cite{selfmd}. Amazon Web Services describes a system that compares ``stated confidence against historical accuracy'' as one of eight signals \cite{aws}. When the Visual Studio Code team showed an issue-closing agent to its engineers, the first question was about the score: many proposals were at 0.9 or higher, so ``Why not close all of those automatically?'' \cite{blog}.
 
-If the number is good, the rule frees people for harder work. If it is not, the rule lets mistakes through with a stamp of certainty on them. In an issue tracker the cost is a report that somebody wrote with care. The team feared that people whose reports are wrongly closed would not complain, and would simply stop reporting \cite{blog}. In a bank or a clinic the cost is higher.
+If the number is good, the rule frees people for harder work. If it is not, the rule lets mistakes through with a stamp of certainty on them. In an issue tracker the cost is a report that somebody wrote with care. The team feared that people whose reports are wrongly closed would not complain, and would simply stop reporting \cite{blog}. In a bank or a clinic the cost would be higher.
 
 This paper asks one question with real decisions: \textbf{does the confidence an agent states tell you which of its proposals people will accept?} It makes three contributions.
 \begin{enumerate}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
@@ -63,7 +63,7 @@ The VS Code Sweeper is an AI agent that reads issues in Microsoft's public track
 I use one fixed version of that ledger, commit \texttt{\n{commit}}. The \textbf{first set} is \texttt{microsoft/vscode}, with \n{reviewed} reviewed issues and \n{proposals} proposals to close (Figure~\ref{fig:flow}). The \textbf{second set} pools eight smaller repositories from the same ledger, with \n{two.reviewed} reviewed issues and \n{two.proposals} proposals.
 
 \begin{figure}[h]\includegraphics[width=\textwidth]{fig/flow.pdf}
-\caption{Where the \n{proposals} proposals in the first set went. Only the dark part is used to judge the agent. The bot closed only proposals that the second AI had confirmed. ``Other closes'' are by another bot, by the person who reported the issue, or by an account that no longer exists.}\label{fig:flow}\end{figure}
+\caption{Where the \n{proposals} proposals in the first set went. Only the dark part is used to judge the agent. The bot may close only what the second AI has confirmed \cite{blog}, and \n{bot.confirmed} of its \n{auto_closed} closes still carry that verdict in the ledger.$^\dagger$ ``Other closes'' are by another bot, by the person who reported the issue, or by an account that no longer exists.}\label{fig:flow}\end{figure}
 
 \subsection{What counts as a decision, and as accepted}
 A proposal is \textbf{human-decided} when a team member closed the issue, or removed the proposal and left the issue open. Closes by a bot, by the reporter or by a deleted account are left out. That leaves \n{human} cases. A decision is \textbf{reversed} when a maintainer removed the proposal, judged the close wrong, or the issue is open again. The ledger does not say outright whether a person agreed, so I define it three ways (Table~\ref{tab:def}).
@@ -81,7 +81,7 @@ Main is used unless I say otherwise. It leaves out \n{no_reason} early records i
 \textbf{An example.} The agent said it was 95\% sure that issue 330214 duplicated issue 133843, and the second AI confirmed it. A maintainer removed the proposal. Both are about commenting out code in CSS, but one asks for line comments and the other asks for block comments to be fixed. This counts as not accepted.
 
 \subsection{Measures}
-The score is the area under the ROC curve: the chance that a random accepted proposal carries a higher number than a random one that was not accepted, with ties counting half \cite{hanley}. A coin flip gives 0.5. One guide for diagnostic tests calls 0.7 to 0.8 fair, and anything lower poor or worse \cite{corbacioglu}. The second AI is scored the same way, with refuted, unverifiable and confirmed as 0, 1 and 2, and always against the agent on the same cases. Ranges are the middle 95\% of 10,000 resamples of the cases. Because one person's decisions are alike, I also resample the \n{people} people instead of the cases. Shares in the text and figures carry Wilson ranges in the results file.
+The score is the area under the ROC curve: the chance that a random accepted proposal carries a higher number than a random one that was not accepted, with ties counting half \cite{hanley}. A coin flip gives 0.5. One guide for diagnostic tests calls 0.7 to 0.8 fair, and anything lower poor or worse \cite{corbacioglu}. The second AI is scored the same way, with refuted, unverifiable and confirmed as 0, 1 and 2, and always against the agent on the same cases. Ranges are the middle 95\% of 10,000 resamples of the cases. Because one person's decisions are alike, I also resample the \n{people} people instead of the cases. Shares carry Wilson ranges in the results file. The two main questions are the agent's score and the second AI's lead. Everything else describes, and I make no correction for the number of checks.
 
 \subsection{Order of work, and what was not blind}
 A claim is stronger when the test is fixed before the data is seen \cite{nosek}. The order here was:
@@ -159,7 +159,7 @@ A bar on confidence is also not the only choice. The team lets its bot act only 
 
 \textbf{A person choosing another reason does not prove the agent was wrong.} Nor does going along prove it was right: when the team checked confident proposals closely, at least one in five was wrong \cite{blog}. I measure agreement with people, not truth.
 
-\textbf{Many of the disagreements may be a habit.} Of the \n{rejected} cases not accepted, \n{plain} were closed as ``completed'' without the agent's comment. That is what GitHub's plain Close button records, so the person may have agreed and not picked a reason. Without them people agreed far more often (\n{noplain.share}), and the agent's score was \n{noplain.agent} (\n{noplain.agent.range}). Another \n{otherreason} were closed for a clearly different reason, and \n{removed} were removed or judged wrong. A few of the removals only passed the issue to someone else.
+\textbf{Many of the disagreements may be a habit.} Of the \n{rejected} cases not accepted, \n{plain} were closed as ``completed'' without the agent's comment. That is GitHub's default when nobody picks a reason \cite{github}, so the person may have agreed and just pressed Close. Without them people agreed far more often (\n{noplain.share}), and the agent's score was \n{noplain.agent} (\n{noplain.agent.range}). Another \n{otherreason} were closed for a clearly different reason, and \n{removed} were removed or judged wrong. A few of the removals only passed the issue to someone else.
 
 \textbf{People may have been led.} They could see the second verdict, and perhaps the confidence. If the number swayed them, its true value is lower than I report.
 
@@ -197,5 +197,6 @@ On \n{cases} real decisions in one large project, an AI agent's stated confidenc
 \bibitem{hanley} J. A. Hanley, B. J. McNeil. The meaning and use of the area under a receiver operating characteristic (ROC) curve. Radiology 143, 1982. \url{https://doi.org/10.1148/radiology.143.1.7063747}
 \bibitem{corbacioglu} Ş. K. Çorbacıoğlu, G. Aksel. Receiver operating characteristic curve analysis in diagnostic accuracy studies. Turkish Journal of Emergency Medicine 23, 2023. \url{https://doi.org/10.4103/tjem.tjem_182_23}
 \bibitem{nosek} B. A. Nosek, C. R. Ebersole, A. C. DeHaven, D. T. Mellor. The preregistration revolution. PNAS 115, 2018. \url{https://doi.org/10.1073/pnas.1708274114}
+\bibitem{github} GitHub. The new GitHub Issues, May 19th update. GitHub changelog, May 19, 2022. \url{https://github.blog/changelog/2022-05-19-the-new-github-issues-may-19th-update/}
 \end{thebibliography}
 \end{document}

@@ -68,6 +68,7 @@ if (which === "first") { // the numbers added later
   }
   same("agent among confirmed", pairs(yes, conf, good.main), L.agent_among_confirmed.agent);
   const bot = prop.filter((r) => r.autoClosedAt); same("bot closes as accepted", pairs([...m, ...bot], conf, (r) => r.autoClosedAt ? true : good.main(r)), L.bot_closes_as_accepted.agent);
+  same("bot closes still confirmed", bot.filter((r) => second(r) === 2).length, L.bot_closes_as_accepted.still_confirmed);
   const starts = bot.map((r) => r.autoClosedAt).sort()[0], when = (r) => r.closedAt ?? r.dismissedAt;
   same("before", pairs(m.filter((r) => when(r) < starts), conf, good.main), theirs.checks["before automatic closing"].agent); same("after", pairs(m.filter((r) => when(r) >= starts), conf, good.main), theirs.checks["after automatic closing"].agent);
   const late = m.filter((r) => r.verifiedAt && r.closedAt && r.verifiedAt > r.closedAt); same("late verdicts", pairs(late, second, good.main), theirs.checks["verdict came after the close"].both.second);

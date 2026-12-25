@@ -24,4 +24,4 @@ Before that I knew the names of the eight repositories and what the team's post 
 115 human-decided cases in 8 repositories, 110 accepted. The agent's number scored 0.865 (0.714 to 0.986). The frozen limit was 0.65, so **Q1 failed**. The second AI led by +0.128 (-0.105 to +0.399): same direction, not settled.
 
 ## 3. Recount
-`node checks/recount.mjs first` and `second`: 68 and 45 counts and scores, 0 different. The publisher's index: 2,558 and 526 proposals, 0 different.
+`node checks/recount.mjs first` and `second`: 69 and 45 counts and scores, 0 different. The publisher's index: 2,558 and 526 proposals, 0 different.

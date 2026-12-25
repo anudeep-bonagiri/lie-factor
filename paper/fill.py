@@ -61,6 +61,7 @@ def numbers():
     d = late["after_minus_before"]; n["drop"], n["drop.range"] = sign(d["difference"]), rng(d["range"], sign)
     n["shuffle"] = f"{late['second_shuffle']['as_high'] * 1000:.1f} in 1,000"
     d = late["agent_among_confirmed"]; n["amongconf"], n["amongconf.range"] = s(d["agent"]), rng(d["range"])
+    n["bot.confirmed"] = i(late["bot_closes_as_accepted"]["still_confirmed"])
     n["withbot"] = s(late["bot_closes_as_accepted"]["agent"])
     n["leaveout.low"], n["leaveout.high"] = s(late["leave_one_person_out"]["low"]), s(late["leave_one_person_out"]["high"])
     n["topfive"] = p(late["people"]["top_five_share"])

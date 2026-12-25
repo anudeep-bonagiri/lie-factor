@@ -49,10 +49,10 @@ c, o = arrays(clear)
 out["bar_no_plain_click"] = dict(below=share(o[c < .9]), at_or_above=share(o[c >= .9]), top=share(o[c >= .95]),
                                  confirmed=share(np.array([x for r, x in zip(clear, o) if r.get("verifyVerdict") == "confirmed"])))
 
-# The bot closed only cases the second reviewer confirmed. Count every one as accepted and see what moves.
+# The bot closes only what the second reviewer confirmed (three records were judged again later and changed). Count every one as accepted and see what moves.
 bot = [r for r in all_first if rules.proposal(r) and "autoClosedAt" in r]
 cb = np.concatenate([conf, [r["confidence"] for r in bot]]); ob = np.concatenate([ok, np.ones(len(bot), bool)])
-out["bot_closes_as_accepted"] = dict(cases=len(ob), added=len(bot), agent=auc(cb, ob))
+out["bot_closes_as_accepted"] = dict(cases=len(ob), added=len(bot), still_confirmed=sum(r.get("verifyVerdict") == "confirmed" for r in bot), agent=auc(cb, ob))
 
 who = np.array([r["person"] for r in first])
 drop = [auc(conf[who != p], ok[who != p]) for p in np.unique(who)]

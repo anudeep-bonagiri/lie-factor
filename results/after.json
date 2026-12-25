@@ -67,6 +67,7 @@
  "bot_closes_as_accepted": {
   "cases": 2421,
   "added": 670,
+  "still_confirmed": 667,
   "agent": 0.5939843195223397
  },
  "leave_one_person_out": {
