@@ -74,7 +74,7 @@ def marks():
     b = one["bar"]
     for x, s, what, ha in ((.888, b["below"], "when it said less", "right"), (.902, b["at_or_above"], "at 90% or more", "left")):
         top.text(x, hi - 1.5, f"{s['share']:.0%}", fontsize=30, fontname=BOLD, ha=ha, va="top")
-        top.text(x, hi - (13.4 if WEB else 11.6), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
+        top.text(x, hi - (14.8 if WEB else 11.6), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
     top.axvline(.895, color=INK, lw=.8, ls=(0, (4, 3)), zorder=1)
     top.text(.615, 4.6, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -4.8, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
     x = np.array([.6, 1.0]); low.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
