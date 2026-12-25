@@ -31,7 +31,7 @@ for (const repo of [...first.repositories, ...second.repositories]) {
 }
 for (const w of ["unassigned", "reporter", "author", "other", "none"]) names.delete(w); // values of the field, not accounts
 for (const w of ["write", "curve", "str"]) names.delete(w); // accounts that are also words in this code and text
-const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT }).toString().trim().split("\n").filter((f) => fs.existsSync(ROOT + f) && !/\.(ttf|woff|png|gif|jpg)$/.test(f)), hits = [];
+const files = execFileSync("git", ["ls-files", "--cached", "--others", "--exclude-standard"], { cwd: ROOT }).toString().trim().split("\n").filter((f) => fs.statSync(ROOT + f, { throwIfNoEntry: false })?.isFile() && !/\.(ttf|woff|png|gif|jpg)$/.test(f)), hits = [];
 for (const f of files) {
   const text = (f.endsWith(".pdf") ? execFileSync("pdftotext", [ROOT + f, "-"]).toString() : read(f)).replaceAll(/[a-z]+\/(?=vscodesweeper|sweeper-sandbox)/g, "").toLowerCase();
   for (const w of new Set(text.match(/[a-z\d][a-z\d-]{2,}/g) ?? [])) if (names.has(w)) hits.push(`${f}: ${w}`);
