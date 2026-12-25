@@ -89,7 +89,7 @@ A claim is stronger when the test is fixed before the data is seen \cite{nosek}.
 \item \textbf{A first look at \texttt{microsoft/vscode} came before any rule was written.} It used a smaller index file and a script that was not kept, and it found an agent score of 0.555. So nothing about the first set is blind, and I treat all of it as exploratory.
 \item I wrote the definitions and a kill test and committed them (\texttt{30dc95b}). The project would stop if the agent's number scored above 0.65 under any definition, or if the second AI's lead vanished under all three. It passed. The lead held under one of the three.
 \item I explored the first set, then committed the questions, the definitions and the code (\texttt{1da7d5b}).
-\item Only then did I download the second set. The commit times are from my own machine, so a reader has to take this order on trust.
+\item Only then did I download the second set. Until then I knew the names of those repositories and what the team's post says about them, nothing more. The commit times are from my own machine, so a reader has to take this order on trust.
 \end{enumerate}
 The frozen rule for the second set was: with at least 100 human-decided cases, the main result holds if the agent's number scores 0.65 or less, and fails above that. Results added after step 4 are marked $\dagger$.
 
@@ -133,7 +133,7 @@ People could see the second AI's verdict when they decided, which may have pushe
 Comparing only cases from the same review month gives \n{within.month} for the agent, the same kind of reason \n{within.kind}, and the same person \n{within.person}. Leaving out any one person moves it between \n{leaveout.low} and \n{leaveout.high}.$^\dagger$ Counting all \n{auto_closed} bot closes as accepted gives \n{withbot}.$^\dagger$
 
 \begin{figure}[t]\includegraphics[width=\textwidth]{fig/scores.pdf}
-\caption{The two main scores under each check, with 95\% ranges. The bottom row is the second set, opened after the rules were frozen. The left panel uses every case. The right panel uses the cases that have a second verdict.}\label{fig:scores}\end{figure}
+\caption{The two main scores under each check, with 95\% ranges. The bottom row is the second set, opened after the rules were frozen. The left panel uses every case. The right panel compares both on the cases that have a second verdict.}\label{fig:scores}\end{figure}
 
 \subsection{The second set: my main result failed}
 The second set has \n{two.cases} human-decided cases, enough by the rule I had fixed. The agent's number scored \n{two.agent} (\n{two.agent.range}). That is far above the 0.65 limit, so \textbf{the main result did not hold}. The gap between the two sets is \n{jump} (\n{jump.range}).$^\dagger$ The second AI led by \n{two.lead} (\n{two.lead.range}), which is the same direction but not settled. The agent was not overconfident there either: it said \n{two.stated} on average and people accepted \n{two.overall}.

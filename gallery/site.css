@@ -1,0 +1,64 @@
+@font-face { font-family: Familjen; src: url(fonts/familjen.woff) format("woff"); font-weight: 400 700; font-display: swap; }
+:root { --pad: #e8efde; --line: #d3dfc6; --heavy: #bfcfb0; --ink: #1f2a30; --soft: #4d5b60; --red: #bf3626; --cell: 20px; }
+* { box-sizing: border-box; margin: 0; }
+html { -webkit-text-size-adjust: 100%; background: var(--pad); }
+body { font: 400 18px/1.5 Familjen, system-ui, sans-serif; color: var(--ink); overflow-x: hidden;
+  background: linear-gradient(var(--heavy) 1px, transparent 1px) 0 0 / 100% calc(var(--cell) * 5), linear-gradient(90deg, var(--heavy) 1px, transparent 1px) 0 0 / calc(var(--cell) * 5) 100%,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--cell), linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--cell) 100%, var(--pad); }
+h1, h2 { font-weight: 550; line-height: 1.12; letter-spacing: -.012em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 3px; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ink { fill: var(--ink); } .red { fill: none; stroke: var(--red); stroke-width: 2.3; stroke-linecap: round; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+/* The ruled boxes along the top of a computation pad */
+nav.head { position: sticky; top: 0; z-index: 2; }
+.head { display: flex; border-bottom: 1.5px solid var(--ink); background: var(--pad); }
+.head > * { padding: 12px 18px; border-left: 1.5px solid var(--ink); font-size: 16px; text-decoration: none; min-height: 48px; display: flex; align-items: center; }
+.head > :first-child { flex: 1; border: 0; font-weight: 650; padding-left: 20px; }
+.head a:hover { background: #dbe6cd; }
+
+.first { min-height: calc(100svh - 50px); max-width: 1120px; margin: auto; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; align-items: center; }
+.first h1 { font-size: clamp(27px, 3.6vw, 46px); text-align: center; max-width: 17em; }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 9vw, 130px); width: min(100%, 800px, 100svh); }
+.pair figcaption { display: flex; flex-direction: column; margin-bottom: 8px; }
+.pair b { font-size: clamp(54px, 8.4vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.035em; }
+.pair span { font-size: clamp(16px, 1.6vw, 20px); }
+.key { text-wrap: balance; font-size: 16px; color: var(--soft); text-align: center; }
+.key i { font-style: normal; color: var(--red); }
+#mark .ring { fill: none; stroke: var(--red); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 130; stroke-dashoffset: 130; }
+#mark.on .ring { stroke-dashoffset: 0; transition: stroke-dashoffset .45s ease-out; }
+
+/* The button is the red pencil */
+.pencil { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; display: flex; height: 54px; font: 600 18px/1 Familjen, sans-serif; color: #fff; filter: drop-shadow(0 5px 4px rgb(31 42 48 / .22)); transform: rotate(-1.2deg); transition: transform .16s ease-out; }
+.pencil svg { width: 56px; height: 54px; flex: none; }
+.pencil span { display: flex; align-items: center; padding: 0 22px 0 14px; white-space: nowrap; background: linear-gradient(#d5503f 0 24%, var(--red) 24% 76%, #9c281a 76%); }
+.pencil::after { content: ""; width: 15px; background: linear-gradient(#36454d 0 24%, var(--ink) 24% 76%, #11191d 76%); border-radius: 0 5px 5px 0; }
+.pencil:active { transform: rotate(-1.2deg) translateX(-6px); }
+@media (hover: hover) { .pencil:hover { transform: rotate(-1.2deg) translateX(-4px); } }
+
+/* One case, on a slip of white paper laid over the sheet */
+dialog { border: 0; padding: 26px 26px 22px; margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 2px 3px rgb(31 42 48 / .25), 0 18px 40px rgb(31 42 48 / .28); rotate: .5deg; }
+dialog::backdrop { background: rgb(31 42 48 / .24); }
+@media (min-width: 860px) { dialog { margin-right: max(40px, calc(50vw - 460px)); } }
+dialog h2 { font-size: 25px; margin-bottom: 14px; }
+dialog dl { display: grid; gap: 12px; } dialog dt { color: var(--soft); font-size: 16px; } dialog dd { margin: 0; font-size: 19px; line-height: 1.35; } dialog dd.no { color: var(--red); font-weight: 600; }
+dialog p { font-size: 16px; color: var(--soft); margin: 14px 0; border-top: 1px solid var(--heavy); padding-top: 12px; }
+.row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+.row a, .row button { min-height: 44px; display: inline-flex; align-items: center; font: 600 17px/1.2 Familjen, sans-serif; }
+.row button { appearance: none; background: var(--ink); color: #fff; border: 0; padding: 0 20px; cursor: pointer; }
+
+section { max-width: 1120px; margin: auto; padding: 72px 20px; display: grid; gap: 28px clamp(28px, 6vw, 84px); align-items: center; border-top: 1.5px solid var(--ink); }
+section h2 { font-size: clamp(27px, 3vw, 38px); margin-bottom: 14px; }
+section p { max-width: 34em; } section p + p { margin-top: 12px; }
+@media (min-width: 860px) { section { grid-template-columns: 5fr 6fr; } section .words { order: -1; } }
+.bars { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; align-items: end; height: 300px; }
+.bars div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; text-align: center; font-size: 16px; }
+.bars b { font-size: clamp(17px, 2.2vw, 25px); font-weight: 600; } .bars i { display: block; background: var(--ink); margin: 4px 0 6px; }
+.end { grid-template-columns: 1fr !important; }
+.end ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 28px; } .end li a { min-height: 44px; display: inline-flex; align-items: center; font-weight: 600; }
+details { max-width: 44em; border-top: 1px solid var(--heavy); } details:last-of-type { border-bottom: 1px solid var(--heavy); }
+summary { cursor: pointer; padding: 13px 0; font-weight: 600; } details p { padding-bottom: 16px; }
+footer { max-width: 1120px; margin: auto; padding: 20px 20px 48px; font-size: 16px; color: var(--soft); }
+@media (max-width: 480px) { .head > * { padding: 10px 14px; } .pencil { font-size: 17px; } section { padding: 56px 20px; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

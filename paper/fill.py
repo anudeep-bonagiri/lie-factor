@@ -47,7 +47,7 @@ def numbers():
     for name, k in (("nocomment", "no agent comment"), ("noplain", "no plain click"), ("late", "verdict came after the close"),
                     ("before", "before automatic closing"), ("after", "after automatic closing")):
         x = one["checks"][k]
-        n.update({f"{name}.cases": i(x["cases"]), f"{name}.rejected": i(x["rejected"]), f"{name}.agent": s(x["agent"]), f"{name}.agent.range": rng(x["agent_range"]), f"{name}.second": s(x["both"]["second"]),
+        n.update({f"{name}.cases": i(x["cases"]), f"{name}.accepted": i(x["accepted"]), f"{name}.both": i(x["both"]["cases"]), f"{name}.rejected": i(x["rejected"]), f"{name}.agent": s(x["agent"]), f"{name}.agent.range": rng(x["agent_range"]), f"{name}.second": s(x["both"]["second"]),
                   f"{name}.lead": sign(x["both"]["lead"]), f"{name}.lead.range": rng(x["both"]["lead_range"], sign), f"{name}.share": p(x["accepted"] / x["cases"])})
     kinds = [one["kinds"][k]["agent"] for k in one["kinds"]]
     n["kinds.low"], n["kinds.high"] = s(min(kinds)), s(max(kinds))

@@ -1,0 +1,31 @@
+/* One slide is a sheet of the pad. Every size is in em, and em follows the width of the deck. */
+:root { --cell: 1.25cqw; }
+body { background: #1f2a30; }
+.deck { container-type: inline-size; width: min(100vw, calc(100svh * 16 / 9)); margin: auto; }
+section.slide { height: 56.25cqw; grid-template-columns: minmax(0, 1fr); align-items: stretch; font-size: 1.76cqw; line-height: 1.4; display: grid; grid-template-rows: auto 1fr; overflow: hidden; max-width: none; padding: 0; border: 0; gap: 0; scroll-snap-align: center;
+  background: linear-gradient(var(--heavy) 1px, transparent 1px) 0 0 / 100% calc(var(--cell) * 5), linear-gradient(90deg, var(--heavy) 1px, transparent 1px) 0 0 / calc(var(--cell) * 5) 100%,
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 100% var(--cell), linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / var(--cell) 100%, var(--pad); }
+@media (min-width: 700px) { html { scroll-snap-type: y mandatory; } section.slide { margin: max(0px, calc((100svh - 100vw * 9 / 16) / 2)) 0; } }
+.slide .head > * { font-size: 1em; min-height: 0; padding: .55em 1.2em; } .slide .head > :first-child { padding-left: 3em; }
+.in { min-height: 0; padding: 1.6em 3em 1.8em; display: grid; gap: 1.6em 3em; align-content: center; align-items: center; }
+.two { grid-template-columns: 1fr 1fr; } .wide { grid-template-columns: 1.62fr 1fr; }
+.slide h2 { font-size: 2.75em; margin: 0; line-height: 1.08; letter-spacing: -.02em; }
+.slide p { max-width: none; } .slide p + p { margin-top: .8em; }
+.big { font-size: 7.6em; font-weight: 600; line-height: .92; letter-spacing: -.045em; } .big small { font-size: .21em; letter-spacing: 0; font-weight: 400; display: block; line-height: 1.35; margin-top: .5em; }
+.slip { background: #fff; padding: 1.7em 1.9em; box-shadow: 0 .1em .2em rgb(31 42 48 / .22), 0 .9em 2em rgb(31 42 48 / .2); rotate: .6deg; }
+.slip dl { display: grid; grid-template-columns: auto 1fr; gap: .5em 1.4em; margin-top: .9em; } .slip dt { color: var(--soft); } .slip dd { margin: 0; font-weight: 600; } .slip .no { color: var(--red); }
+.slip h3 { font-size: 1.35em; font-weight: 600; line-height: 1.2; } .slip p { color: var(--soft); margin-top: 1em; }
+.nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1em 2em; } .nums b { display: block; font-size: 3em; font-weight: 600; line-height: 1; letter-spacing: -.03em; } .nums .on b { border-bottom: .09em solid var(--red); display: inline-block; }
+.steps { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); border-top: .16em solid var(--ink); } .steps li { padding: 1.1em 1.6em 0 0; position: relative; } .steps li::before { content: ""; position: absolute; top: -.62em; left: 0; width: 1.05em; height: 1.05em; border-radius: 50%; background: var(--ink); } .steps li.last::before { background: var(--red); }
+.steps b { display: block; font-size: 1.3em; font-weight: 600; line-height: 1.2; margin-bottom: .35em; }
+.list { list-style: none; padding: 0; display: grid; gap: 1.1em; } .list b { font-weight: 650; display: block; font-size: 1.16em; line-height: 1.25; }
+.slide .bars { height: 19em; gap: 1.1em; font-size: 1em; grid-template-columns: repeat(7, 1fr); } .slide .bars div { font-size: 1.05em; } .slide .bars b { font-size: 1.7em; }
+.run { font: 500 1.05em/1.5 ui-monospace, Menlo, monospace; background: var(--ink); color: #fff; padding: .9em 1.2em; margin-top: 1.2em; overflow-wrap: anywhere; }
+.go { position: fixed; right: 14px; bottom: 14px; display: flex; gap: 8px; opacity: 0; transition: opacity .2s; } body:hover .go.awake, .go:focus-within { opacity: 1; } .go button { width: 48px; height: 48px; border: 0; background: #fff; color: var(--ink); font: 600 20px Familjen; cursor: pointer; }
+@media (max-width: 699px) {
+  :root { --cell: 20px; } body { background: var(--pad); } section.slide { height: auto; font-size: 17px; border-bottom: 1.5px solid var(--ink); } .in { grid-template-columns: 1fr; padding: 34px 20px 46px; gap: 24px; } .slide .head > :first-child { padding-left: 20px; }
+  .slide h2 { font-size: 29px; } .big { font-size: 76px; } .big small { font-size: 17px; } .nums { grid-template-columns: 1fr; } .nums b { font-size: 40px; } .steps { grid-template-columns: 1fr; border: 0; gap: 18px; } .steps li { padding: 0 0 0 28px; } .steps li::before { top: 4px; } .slide .bars { height: 240px; gap: 6px; } .slide .bars b { font-size: 16px; } .slide .bars div { font-size: 14px; } .go { display: none; } .two { grid-template-columns: 1fr; }
+}
+.chart img { display: block; width: 100%; }
+@page { size: 1600px 900px; margin: 0; }
+@media print { html, body { background: none; } .deck { width: 1600px; } section.slide { margin: 0 !important; break-after: page; height: 900px; } .slide:last-child { break-after: auto; } .go { display: none; } * { -webkit-print-color-adjust: exact; print-color-adjust: exact; } }

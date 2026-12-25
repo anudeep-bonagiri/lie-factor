@@ -13,8 +13,11 @@ paper:
 	$(PY) paper/fill.py && $(PY) paper/figures.py
 	cd paper && $(TEX) -interaction=nonstopmode -halt-on-error main.tex >/dev/null && $(TEX) -interaction=nonstopmode -halt-on-error main.tex >/dev/null && $(TEX) -interaction=nonstopmode -halt-on-error main.tex | grep -E 'Warning|Overfull|Output' || true
 	cp paper/main.pdf gallery/sure-of-itself.pdf
+slides:
+	$(PY) paper/slides_pdf.py
 test:
 	$(PY) -m pytest -q tests
 check: test
 	node checks/recount.mjs first && node checks/recount.mjs second
 	$(PY) checks/paper.py
+	node checks/page.mjs

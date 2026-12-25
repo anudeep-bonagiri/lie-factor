@@ -16,6 +16,8 @@ for f in (ROOT / "fonts").glob("FamiljenGrotesk-*.ttf"):
 plt.rcParams.update({"font.family": "Familjen Grotesk", "font.size": 8.5, "text.color": INK, "axes.labelcolor": INK, "xtick.color": SOFT,
                      "ytick.color": SOFT, "axes.edgecolor": SOFT, "axes.linewidth": .6, "axes.facecolor": PAD, "pdf.fonttype": 42, "svg.hashsalt": "x",
                      "axes.spines.top": False, "axes.spines.right": False, "xtick.major.width": .6, "ytick.major.width": .6, "axes.unicode_minus": True})
+WEB = False  # the slides use the same figures drawn smaller, so the lettering comes out larger
+size = lambda w, h: (w * .8, h * .86) if WEB else (w, h)
 BOLD = "Familjen Grotesk Bold"
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 pct = FuncFormatter(lambda v, _: f"{v:.0%}")
@@ -29,8 +31,8 @@ def pad(ax, dx=None, dy=None):
 
 
 def save(fig, name):
-    fig.savefig(ROOT / "paper" / "fig" / f"{name}.pdf", metadata=dict(CreationDate=None))
-    fig.savefig(ROOT / "gallery" / "fig" / f"{name}.svg", metadata=dict(Date=None), transparent=True)
+    if WEB: fig.savefig(ROOT / "gallery" / "fig" / f"{name}.svg", metadata=dict(Date=None), transparent=True)
+    else: fig.savefig(ROOT / "paper" / "fig" / f"{name}.pdf", metadata=dict(CreationDate=None))
     plt.close(fig)
 
 
@@ -38,7 +40,7 @@ def flow():
     f = R["first"]["flow"]
     parts = [("A person on the team decided", f["human"], INK, "white"), ("A bot closed it", f["auto_closed"], "#8fa09a", INK),
              ("Still open", f["undecided"], "#c3d0bc", INK), ("Other closes", f["other_bot"] + f["reporter"] + f["gone"], "#dfe8d6", INK)]
-    fig, ax = plt.subplots(figsize=(6.5, 1.0)); fig.subplots_adjust(0.005, .03, .995, .97)
+    fig, ax = plt.subplots(figsize=size(6.5, 1.0)); fig.subplots_adjust(0.005, .03, .995, .97)
     x = 0
     for name, n, c, t in parts:
         ax.barh(0, n - 12, left=x, height=.62, color=c)
@@ -62,17 +64,17 @@ def stack(ax, marks, wide, size, step=.01):
 
 def marks():
     one, a = R["first"], R["after"]
-    fig, (top, low) = plt.subplots(2, 1, figsize=(6.5, 5.6), height_ratios=[2.5, 1], sharex=True)
-    fig.subplots_adjust(.105, .085, .995, .99, hspace=.06)
+    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.6), height_ratios=[2.5, 1], sharex=True)
+    fig.subplots_adjust(.105, .1 if WEB else .085, .995, .99, hspace=.06)
     stack(top, a["marks"], 4, 3.7)
-    hi = max(m["accepted"] for m in a["marks"]) // 4 + 21; lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
+    hi = max(m["accepted"] for m in a["marks"]) // 4 + (25 if WEB else 21); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
     top.set_ylim(-lo, hi); top.set_yticks([]); top.spines["left"].set_visible(False); top.spines["bottom"].set_visible(False)
     top.tick_params(bottom=False); top.axhline(0, color=INK, lw=.8, zorder=2)
     pad(top, np.arange(.6, 1.0, .05), range(-10, hi, 10))
     b = one["bar"]
-    for x, s, what, ha in ((.888, b["below"], "less than 90%", "right"), (.902, b["at_or_above"], "90% or more", "left")):
+    for x, s, what, ha in ((.888, b["below"], "when it said less", "right"), (.902, b["at_or_above"], "at 90% or more", "left")):
         top.text(x, hi - 1.5, f"{s['share']:.0%}", fontsize=30, fontname=BOLD, ha=ha, va="top")
-        top.text(x, hi - 11.6, f"of {s['n']:,} accepted\nwhen it said {what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
+        top.text(x, hi - (13.4 if WEB else 11.6), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
     top.axvline(.895, color=INK, lw=.8, ls=(0, (4, 3)), zorder=1)
     top.text(.615, 4.6, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -4.8, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
     x = np.array([.6, 1.0]); low.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
@@ -88,11 +90,11 @@ def marks():
 
 def scores():
     one, two = R["first"], R["second"]
-    rows = [("Main definition", one["rules"]["main"]), ("Strict: only if they posted its comment", one["rules"]["strict"]), ("Loose: closed for any reason", one["rules"]["loose"]),
+    rows = [("Main definition", one["rules"]["main"]), ("Strict: they posted its comment", one["rules"]["strict"]), ("Loose: closed for any reason", one["rules"]["loose"]),
             ("Closes without its comment", one["checks"]["no agent comment"]), ("Plain Close clicks left out", one["checks"]["no plain click"]),
             ("Before the bot started closing", one["checks"]["before automatic closing"]), ("After the bot started closing", one["checks"]["after automatic closing"]),
             ("Second AI ran after the close", one["checks"]["verdict came after the close"]), ("Eight smaller repositories", two["rules"]["main"])]
-    fig, (a, b) = plt.subplots(1, 2, figsize=(6.5, 3.35), sharey=True, width_ratios=[1.25, 1]); fig.subplots_adjust(.305, .125, .99, .885, wspace=.08)
+    fig, (a, b) = plt.subplots(1, 2, figsize=size(6.5, 3.35), sharey=True, width_ratios=[1.25, 1]); fig.subplots_adjust(.305, .125, .99, .885, wspace=.08)
     y = -np.arange(len(rows), dtype=float); y[-1] -= .5
     for (name, s), v in zip(rows, y):
         last = v == y[-1]
@@ -108,13 +110,13 @@ def scores():
     pad(a, [.4, .6, .8, .9]); pad(b, [-.1, .1, .2, .3, .4])
     for q in (a, b): q.spines["left"].set_visible(False); q.axhline((y[-1] + y[-2]) / 2, color=SOFT, lw=.6)
     a.text(.5, .75, "coin flip", ha="center", fontsize=7.5, color=RED); a.text(.7, .75, "fair", ha="center", fontsize=7.5, color=SOFT); b.text(0, .75, "no lead", ha="center", fontsize=7.5, color=RED)
-    a.set_ylim(y[-1] - .6, .62); a.set_title("Score of the agent's own number", fontsize=9, fontname=BOLD, loc="left", pad=13); b.set_title("Lead of the second AI, same cases", fontsize=9, fontname=BOLD, loc="left", pad=13)
+    a.set_ylim(y[-1] - .6, .62); a.set_title("Score of the agent's own number", fontsize=9, fontname=BOLD, loc="left", pad=13); b.set_title("Lead of the second AI", fontsize=9, fontname=BOLD, loc="left", pad=13)
     save(fig, "scores")
 
 
 def months():
     m = R["first"]["months"]; names = dict(zip(["06", "07", "08", "09", "10", "11", "12"], ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]))
-    fig, ax = plt.subplots(figsize=(6.5, 2.0)); fig.subplots_adjust(.07, .2, .995, .97)
+    fig, ax = plt.subplots(figsize=size(6.5, 2.0)); fig.subplots_adjust(.07, .2, .995, .97)
     for i, (k, v) in enumerate(m.items()):
         ax.bar(i, v["share"], width=.62, color=INK, zorder=2); ax.text(i, v["share"] + .025, f"{v['share']:.0%}", ha="center", fontname=BOLD, fontsize=10.5)
         ax.text(i, .035, f"{v['proposals']:,}", ha="center", color="white", fontsize=7.5)
@@ -124,7 +126,7 @@ def months():
 
 def second():
     two, a = R["second"], R["after"]
-    fig, ax = plt.subplots(figsize=(6.5, 1.75)); fig.subplots_adjust(.02, .235, .995, .98)
+    fig, ax = plt.subplots(figsize=size(6.5, 1.75)); fig.subplots_adjust(.02, .235, .995, .98)
     stack(ax, a["marks_second"], 4, 17)
     ax.axhline(0, color=INK, lw=.8, zorder=2); ax.set_xlim(.835, .997); ax.set_ylim(-2.4, 7.2); ax.set_yticks([]); ax.xaxis.set_major_formatter(pct)
     pad(ax, np.arange(.84, 1.0, .01), range(-2, 8, 2)); ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", length=0)
@@ -135,4 +137,6 @@ def second():
 
 if __name__ == "__main__":
     for f in (flow, marks, scores, months, second): f()
-    print("drew 5 figures")
+    WEB = True
+    for f in (flow, marks, scores): f()
+    print("drew 5 figures for the paper and 3 for the slides")

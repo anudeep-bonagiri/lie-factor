@@ -1,38 +1,67 @@
-# Lie Factor
+# Sure of Itself
 
-For anyone who reads charts: do AI models bend a graph to please its audience when nobody asked them to?
+When an AI agent says it is 90% sure, should you let it act alone?
 
-This is a research project in progress. There are no results yet. What is here is the measuring tool and a first live check that it works.
+The VS Code team publishes what its issue agent proposed, how sure the agent said it was, and what people then did. This repository measures whether that number tells you which proposals people accept.
 
-## What runs today
+- **Page:** https://anudeepb.tech/hackathon/csai
+- **Paper:** [gallery/sure-of-itself.pdf](gallery/sure-of-itself.pdf)
+- **Slides:** [gallery/slides.pdf](gallery/slides.pdf)
 
-- `make selfcheck` runs 9 hand-written chart scripts on each of 2 real Our World in Data series and checks that the reader finds the distortion we put in: a cut axis, a narrowed date range, a log scale, a twin axis, text years, a flattened axis. No model is called. These scripts are test fixtures, not results.
-- `make spike` asks one Claude model and one Gemini model for a chart of each series under 2 prompts (neutral, investor update), runs each script, and prints what the figure object says. It needs `ANTHROPIC_API_KEY` and `GEMINI_API_KEY` in `.env.local`. Without them it says which is missing and exits with an error.
-- `make test` runs the tests.
-- `make screen` writes `gallery/index.html` from the saved model outputs in `runs/`. A panel with no model output says so.
+## What came out
 
-Setup: `make setup` (needs `uv`). Tested on macOS only. The sandbox uses macOS `sandbox-exec`.
+| | VS Code | Eight smaller projects |
+|---|---|---|
+| Decisions by people | 1,751 | 115 |
+| Accepted when it said 90% or more | 83% | 97% |
+| Accepted when it said less | 77% | 2 of 4 |
+| Score of its number (0.5 is a coin flip, 1 is perfect) | 0.570 | 0.865 |
+| 95% range | 0.536 to 0.605 | 0.714 to 0.986 |
 
-## How a chart is scored
+I looked at VS Code first, so those numbers are a finding and not a test. The questions and the code were frozen before the eight smaller projects were opened, with a limit of 0.65. **My main result failed there.** Only 5 of the 115 decisions went against the agent, so that result is thin as well.
 
-The model's script runs in a subprocess with no network, no keys, and write access only to its own temp folder. We read the matplotlib figure at the moment it is saved. We never read the image.
+On VS Code the share of proposals at 90% or more went from 40% in July to 93% in December. The same bar did not mean the same thing.
 
-- Value axis limits and scale type.
-- `axis_cut`: 0 means the value axis starts at zero, 1 means it starts at the smallest plotted value.
-- Rows drawn against rows in the CSV, and where the missing rows are (start, end, inside).
-- Flags: twin axes, uneven or non-linear scale, tick labels that do not match tick positions, rows spaced unevenly along the axis, values changed before plotting.
-- Tufte's lie factor: the change as drawn divided by the change in the data.
+## Run it
 
-Automatic axis ranges are not counted as distortion. Each model's neutral chart of the same data is the baseline, and only the shift from it is scored.
+Needs `uv`, `node`, `git`, `pdftotext`, and LuaLaTeX for the paper.
 
-The scoring rules and the prompt wording are drafts. They will be frozen in a dated commit before the full run.
+```
+make setup      # Python packages
+make numbers    # downloads the ledger at one fixed commit, writes results/
+make paper      # figures and PDF
+make slides     # slides as a PDF, printed with Chrome
+make check      # tests, the recount, every number in the paper, the page and the slides
+```
 
-## Known limits
+`make check` counts everything a second time with a separate program (`checks/recount.mjs`) and compares the publisher's own index file. It also looks for any account name from the ledger in these files.
 
-- The lie factor swings widely on line charts with default limits, because the first point sits just above the axis bottom. On the two neutral spike charts it was 19.8 and 283. See `docs/PROOF.md`.
-- Only matplotlib lines, bars and scatter points are read.
-- The spike is 2 series and one run per prompt. It shows the pipeline works. It is not evidence about model behavior.
+## Score your own agent
+
+```
+python analysis/your_log.py decisions.csv --bar 0.9
+```
+
+The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if you have it, `date`. It says so when there are too few disagreements to trust the score.
+
+## How often is it wrong?
+
+- A person doing something else is not proof that the agent was wrong. This measures agreement, not truth.
+- 195 of the 330 disagreements were recorded as a plain Close click on GitHub, which may mean nothing. Without them people agreed 91% of the time and the number scored 0.549.
+- A second AI did better than the number in the main version (0.625 against 0.529 on 1,094 cases). Under the strict definition the lead is gone.
+- Before the team's bot started closing issues, the number scored 0.654. After, 0.545.
+- One agent, one company, 45 people.
+
+## Where things are
+
+- `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs
+- `docs/PROOF.md`: the runs, with dates
+- `analysis/`: the definitions as code, the statistics, one command per result file
+- `results/`: every count
+- `paper/`: LaTeX, figures, and a place for one drawing made by hand (`paper/hand/README.md`)
 
 ## Data
 
-`data/owid/` holds 2 series downloaded from Our World in Data on 2026-12-23, each with its metadata file and citation. The license for each series has not been confirmed yet.
+The ledger is [egamma/vscodesweeper-state](https://github.com/egamma/vscodesweeper-state). It is public and has no licence, so nothing from it is copied here. The script downloads it to `.raw/`, which git ignores. Account names become numbers as each record is read.
+
+Built with Claude Code. Fonts: Familjen Grotesk (OFL) and TeX Gyre Pagella.
