@@ -62,17 +62,35 @@ for (const [mo, t] of Object.entries(theirs.months)) { const x = prop.filter((r)
 
 if (which === "first") { // the numbers added later
   const L = JSON.parse(fs.readFileSync(`${ROOT}results/after.json`)), plain = (r) => r.stateReason === "completed" && !comment(r) && why(r) !== "fixed" && !undone(r);
-  const clear = m.filter((r) => !plain(r)), one = (x) => [x.length, x.filter(good.main).length], yes = m.filter((r) => second(r) === 2);
-  for (const [k, f] of [["below", (r) => conf(r) < .9], ["at_or_above", (r) => conf(r) >= .9], ["top", (r) => conf(r) >= .95], ["confirmed", (r) => second(r) === 2]]) {
-    const [n, a] = one(clear.filter(f)), t = L.bar_no_plain_click[k]; same("no plain click " + k, n, t.n); same("no plain click accepted " + k, a, t.accepted);
-  }
+  const fix = (r) => r.closedByPr || r.closedByCommit, idle = (r) => plain(r) && !fix(r), yes = m.filter((r) => second(r) === 2), P = L.plain_click;
+  same("plain clicks without a fix", m.filter((r) => idle(r) && !good.main(r)).length, P.count); same("closed by a fix", m.filter((r) => plain(r) && fix(r) && !good.main(r)).length, P.closed_by_a_fix);
+  const group = (name, x, ok, t) => { // cases, score and both sides of the bar
+    const b = x.filter((r) => second(r) !== undefined), hi = x.filter((r) => conf(r) >= .9), lo = x.filter((r) => conf(r) < .9);
+    same(name + " cases", x.length, t.cases); same(name + " accepted", x.filter(ok).length, t.accepted); same(name + " agent", pairs(x, conf, ok), t.agent);
+    same(name + " lead", pairs(b, second, ok) - pairs(b, conf, ok), t.both.lead);
+    same(name + " above", hi.filter(ok).length / hi.length, t.bar.at_or_above.share); same(name + " below", lo.filter(ok).length / lo.length, t.bar.below.share);
+  };
+  group("no plain click", m.filter((r) => !idle(r)), good.main, P.without);
+  const posted = (x) => x.filter((r) => r.currentState === "closed" && r.closerRole === "bot" && !r.autoClosedAt && comment(r)), either = (r) => r.closerRole === "bot" ? !undone(r) : good.main(r);
+  same("bot closed again", posted(prop).length, L.bot_reclosed.added); group("with those", [...m, ...posted(prop)], either, L.bot_reclosed);
+  const when = (r) => r.closedAt ?? r.dismissedAt, inTime = m.filter((r) => r.verifiedAt && r.verifiedAt <= when(r));
+  group("verdict before the decision", inTime, good.main, L.verdict_before);
   same("agent among confirmed", pairs(yes, conf, good.main), L.agent_among_confirmed.agent);
   const bot = prop.filter((r) => r.autoClosedAt); same("bot closes as accepted", pairs([...m, ...bot], conf, (r) => r.autoClosedAt ? true : good.main(r)), L.bot_closes_as_accepted.agent);
   same("bot closes still confirmed", bot.filter((r) => second(r) === 2).length, L.bot_closes_as_accepted.still_confirmed);
-  const starts = bot.map((r) => r.autoClosedAt).sort()[0], when = (r) => r.closedAt ?? r.dismissedAt;
+  const starts = bot.map((r) => r.autoClosedAt).sort()[0];
+  for (const [k, x] of [["before", m.filter((r) => when(r) < starts)], ["after", m.filter((r) => when(r) >= starts)]]) for (const [side, f] of [["below", (r) => conf(r) < .9], ["at_or_above", (r) => conf(r) >= .9]]) {
+    const y = x.filter(f); same(`${k} ${side}`, y.length, L.periods[k][side].n); same(`${k} ${side} accepted`, y.filter(good.main).length, L.periods[k][side].accepted);
+  }
   same("before", pairs(m.filter((r) => when(r) < starts), conf, good.main), theirs.checks["before automatic closing"].agent); same("after", pairs(m.filter((r) => when(r) >= starts), conf, good.main), theirs.checks["after automatic closing"].agent);
   const late = m.filter((r) => r.verifiedAt && r.closedAt && r.verifiedAt > r.closedAt); same("late verdicts", pairs(late, second, good.main), theirs.checks["verdict came after the close"].both.second);
   same("plain clicks", m.filter((r) => plain(r) && !good.main(r)).length, theirs.rejected_as.plain_click);
+}
+if (which === "second") {
+  const L = JSON.parse(fs.readFileSync(`${ROOT}results/after.json`)), more = prop.filter((r) => r.currentState === "closed" && r.closerRole === "bot" && !r.autoClosedAt && comment(r)), who = (r) => r.currentState === "closed" ? r.closedBy : r.dismissedBy;
+  same("bot closed again", more.length, L.bot_reclosed_second.added); same("with those", pairs([...m, ...more], conf, (r) => r.closerRole === "bot" ? !undone(r) : good.main(r)), L.bot_reclosed_second.agent);
+  same("automatic closes", prop.filter((r) => r.autoClosedAt).length, L.second_auto_closes); same("people", new Set(m.map(who)).size, L.second_people.count); same("repositories with decisions", new Set(m.map((r) => r.repo)).size, L.second_people.repositories);
+  const v = records("microsoft/vscode").filter((r) => r.triageAction === "propose-close" && human(r) && why(r)), known = new Set(v.map(who)); same("people in both sets", new Set(m.map(who).filter((w) => known.has(w))).size, L.second_people.also_in_first);
 }
 for (const [k, x] of Object.entries(Object.groupBy(m, why))) if (theirs.kinds[k].agent !== undefined) same("kind " + k, pairs(x, conf, good.main), theirs.kinds[k].agent);
 

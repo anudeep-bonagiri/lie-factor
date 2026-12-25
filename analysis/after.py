@@ -6,13 +6,32 @@ from run import plain_click, share
 from stats import DRAWS, SEED, auc, resample
 
 
+PEOPLE = {}
+
+
 def cases(repos):
-    rows = [r for repo in repos for r in ledger.load(repo)]
+    rows = [r for repo in repos for r in ledger.load(repo, PEOPLE)]
     return rows, [r for r in rows if rules.accepted(r, "main") is not None]
 
 
 def arrays(rows):
     return np.array([r["confidence"] for r in rows]), np.array([rules.accepted(r, "main") for r in rows], bool)
+
+
+def bar(conf, ok):
+    return dict(below=share(ok[conf < .9]), at_or_above=share(ok[conf >= .9]), top=share(ok[conf >= .95]))
+
+
+def measure(rows, ok=None):
+    """The two main scores and the 90% bar for any group of cases."""
+    conf = np.array([r["confidence"] for r in rows])
+    ok = np.array([rules.accepted(r, "main") for r in rows], bool) if ok is None else np.array(ok, bool)
+    has = np.array([rules.second_score(r) is not None for r in rows], bool)
+    c, o = conf[has], ok[has]
+    s = np.array([rules.second_score(r) for r in rows if rules.second_score(r) is not None], float)
+    r = resample(lambda i: auc(s[i], o[i]) - auc(c[i], o[i]), len(o))
+    return dict(cases=len(ok), accepted=int(ok.sum()), rejected=int((~ok).sum()), agent=auc(conf, ok), agent_range=resample(lambda i: auc(conf[i], ok[i]), len(ok)),
+                bar=bar(conf, ok), both=dict(cases=len(o), rejected=int((~o).sum()), agent=auc(c, o), second=auc(s, o), lead=auc(s, o) - auc(c, o), lead_range=r))
 
 
 def difference(a, b):
@@ -44,10 +63,31 @@ confirmed = [r for r in first if r.get("verifyVerdict") == "confirmed"]
 c, o = arrays(confirmed)
 out["agent_among_confirmed"] = dict(cases=len(o), agent=auc(c, o), range=resample(lambda i: auc(c[i], o[i]), len(o)))
 
-clear = [r for r in first if not plain_click(r)]
-c, o = arrays(clear)
-out["bar_no_plain_click"] = dict(below=share(o[c < .9]), at_or_above=share(o[c >= .9]), top=share(o[c >= .95]),
-                                 confirmed=share(np.array([x for r, x in zip(clear, o) if r.get("verifyVerdict") == "confirmed"])))
+# A close made by merging a fix is also recorded as "completed", and it is no idle click. The frozen check counted those in.
+by_fix = lambda r: "closedByPr" in r or "closedByCommit" in r
+idle = [r for r in first if plain_click(r) and not rules.accepted(r, "main") and not by_fix(r)]
+clear = [r for r in first if not (plain_click(r) and not by_fix(r))]
+out["plain_click"] = dict(count=len(idle), closed_by_a_fix=sum(plain_click(r) and by_fix(r) and not rules.accepted(r, "main") for r in first), without=measure(clear),
+                          confirmed=share(np.array([rules.accepted(r, "main") for r in clear if r.get("verifyVerdict") == "confirmed"])))
+
+# A team member posted the agent's comment, then a bot closed the issue again. The frozen rule reads those as closed by a bot.
+for name, everything, counted in (("bot_reclosed", all_first, first), ("bot_reclosed_second", all_second, second)):
+    more = [r for r in everything if rules.proposal(r) and r.get("closerRole") == "bot" and "autoClosedAt" not in r and rules.used_comment(r)]
+    ok_all = [rules.accepted(r, "main") for r in counted] + [not rules.reversed_(r) for r in more]
+    out[name] = dict(added=len(more), **measure(counted + more, ok_all))
+
+# Two periods, split at the first automatic close.
+early, later = [r for r in first if when(r) < start], [r for r in first if when(r) >= start]
+out["periods"] = dict(before=bar(*arrays(early)), after=bar(*arrays(later)))
+out["second_minus_before"] = difference(early, second)
+out["second_auto_closes"] = sum("autoClosedAt" in r for r in all_second)
+
+# The ledger keeps the date of the latest check, which can be a re-check after the person decided. Keep only verdicts dated before.
+out["verdict_before"] = dict(rechecked=sum("verifiedAt" in r and r["verifiedAt"] > when(r) for r in first),
+                             **measure([r for r in first if "verifiedAt" in r and r["verifiedAt"] <= when(r)]))
+
+seen_first, seen_second = {r["person"] for r in first}, {r["person"] for r in second}
+out["second_people"] = dict(count=len(seen_second), also_in_first=len(seen_first & seen_second), repositories=len({r["repo"] for r in second}))
 
 # The bot closes only what the second reviewer confirmed (three records were judged again later and changed). Count every one as accepted and see what moves.
 bot = [r for r in all_first if rules.proposal(r) and "autoClosedAt" in r]

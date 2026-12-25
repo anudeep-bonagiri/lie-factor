@@ -20,7 +20,8 @@ SECOND = ["microsoft/monaco-editor", "microsoft/vscode-eslint", "microsoft/vscod
 KEEP = """number triageAction previousTriageAction closeReason proposedLabel confidence reviewedAt itemCreatedAt engine
 currentState stateReason closedAt closerRole closedLabels proposedCommentUsed autoClosedAt autoObjectedAt
 dismissedAt dismissedKind closeVerdict priorCloseVerdict reopenedAt fixedSha
-verifyVerdict verifiedAt verifyEngine verifyCanonicalKind refutedBefore canonical closedDuplicateOf""".split()
+verifyVerdict verifiedAt verifyEngine verifyCanonicalKind refutedBefore canonical closedDuplicateOf
+closedByPr closedByCommit""".split()
 
 
 def git(*args, data=None):
@@ -58,10 +59,11 @@ def front_matter(text):
     return out
 
 
-def load(repo):
-    """Every record of one repository, with only the fields the analysis uses and no account names."""
+def load(repo, people=None):
+    """Every record of one repository, with only the fields the analysis uses and no account names.
+    Pass one dictionary to several calls to give a person the same number in every repository."""
     blob = git("cat-file", "--batch", data="\n".join(objects(repo)).encode() + b"\n")
-    rows, people, at = [], {}, 0
+    rows, people, at = [], {} if people is None else people, 0
     while at < len(blob):
         end = blob.index(b"\n", at)
         size = int(blob[at:end].split()[2])
