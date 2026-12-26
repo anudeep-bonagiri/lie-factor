@@ -113,6 +113,38 @@ out["curve"] = [dict(bar=b / 100, kept=int((conf >= b / 100 - 1e-9).sum()), shar
 out["marks"] = [dict(confidence=float(v), accepted=int(ok[conf == v].sum()), rejected=int((~ok[conf == v]).sum())) for v in np.unique(conf)]
 out["marks_second"] = [dict(confidence=float(v), accepted=int(ok2[conf2 == v].sum()), rejected=int((~ok2[conf2 == v]).sum())) for v in np.unique(conf2)]
 
+# Every record names the version of the prompt that made it. How many proposals sat at 90% or more under each version, and within each kind of reason?
+def versions(rows):
+    by = {}
+    for r in sorted((r for r in rows if rules.proposal(r)), key=lambda r: r["reviewedAt"]):
+        by.setdefault(r["policyHash"], []).append(r)
+    top = lambda x: dict(proposals=len(x), at_or_above_90=sum(r["confidence"] >= .9 for r in x), share=float(np.mean([r["confidence"] >= .9 for r in x])))
+    return [dict(version=v, first=x[0]["reviewedAt"][:10], last=x[-1]["reviewedAt"][:10], **top(x),
+                 kinds={k: top(y) for k in ("duplicate", "fixed", "judgement") if (y := [r for r in x if rules.reason(r) == k])}) for v, x in by.items()]
+
+
+prompts = versions(all_first)
+big = [v for v in prompts if v["proposals"] >= 30]  # a share of fewer than 30 says little
+last = prompts[-1]["version"]
+newest, older = ([r for r in first if when(r) >= start and (r["policyHash"] == last) == new] for new in (True, False))
+out["prompts"] = dict(versions=len(prompts), at_least_30=len(big), low=min(big, key=lambda v: v["share"]), high=max(big, key=lambda v: v["share"]),
+                      after_bot={k: dict(cases=len(x), rejected=int((~arrays(x)[1]).sum()), agent=auc(*arrays(x)), range=resample(lambda i, a=arrays(x): auc(a[0][i], a[1][i]), len(x)))
+                                 for k, x in (("newest", newest), ("older", older))},
+                      after_bot_difference=difference(older, newest), all=prompts)
+out["engines"] = {e: sum(rules.proposal(r) and r.get("engine") == e for r in all_first) for e in ("copilot", "codex")}
+in_december = [r["confidence"] >= .9 for r in all_first if r["reviewedAt"].startswith("2026-12")]
+out["december_every_answer"] = dict(answers=len(in_december), share=float(np.mean(in_december)))
+
+# The 90% bar is one choice of several. The same gap at others, with the people resampled.
+def gap_at(b):
+    hi = conf >= b - 1e-9
+    f = lambda i: ok[i][hi[i]].mean() - ok[i][~hi[i]].mean() if 0 < hi[i].sum() < len(i) else np.nan
+    return dict(bar=b, below=int((~hi).sum()), share_at_or_above=float(hi.mean()), gap=float(f(np.arange(len(ok)))), range_people=resample(f, len(ok), who))
+
+
+who = np.array([r["person"] for r in first])
+out["gap_by_bar"] = [gap_at(b) for b in (.80, .85, .90, .95)]
+
 # The text test of docs/AFTER_PLAN.md. Its inputs come from a GPU and stay in .raw/, so without them the saved result is kept.
 SAVED = ledger.ROOT / "results" / "after.json"
 if text_models.ready():
@@ -121,4 +153,4 @@ else:
     out["text"] = json.loads(SAVED.read_text())["text"]
     print("text test: inputs not here, kept the saved result (see analysis/text.py and analysis/text_gpu.py)")
 SAVED.write_text(json.dumps(out, indent=1, default=float) + "\n")
-print(json.dumps({k: v for k, v in out.items() if k not in ("curve", "marks", "text")}, indent=1, default=float))
+print(json.dumps({k: v for k, v in out.items() if k not in ("curve", "marks", "text", "prompts")}, indent=1, default=float))

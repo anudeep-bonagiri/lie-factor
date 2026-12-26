@@ -767,6 +767,809 @@
    "rejected": 0
   }
  ],
+ "prompts": {
+  "versions": 29,
+  "at_least_30": 17,
+  "low": {
+   "version": "3d6943c3a15c721c",
+   "first": "2026-08-25",
+   "last": "2026-08-31",
+   "proposals": 38,
+   "at_or_above_90": 4,
+   "share": 0.10526315789473684,
+   "kinds": {
+    "duplicate": {
+     "proposals": 10,
+     "at_or_above_90": 2,
+     "share": 0.2
+    },
+    "fixed": {
+     "proposals": 3,
+     "at_or_above_90": 2,
+     "share": 0.6666666666666666
+    },
+    "judgement": {
+     "proposals": 25,
+     "at_or_above_90": 0,
+     "share": 0.0
+    }
+   }
+  },
+  "high": {
+   "version": "e8f657b9f60e3480",
+   "first": "2026-09-19",
+   "last": "2026-09-20",
+   "proposals": 127,
+   "at_or_above_90": 122,
+   "share": 0.9606299212598425,
+   "kinds": {
+    "duplicate": {
+     "proposals": 59,
+     "at_or_above_90": 58,
+     "share": 0.9830508474576272
+    },
+    "fixed": {
+     "proposals": 43,
+     "at_or_above_90": 42,
+     "share": 0.9767441860465116
+    },
+    "judgement": {
+     "proposals": 25,
+     "at_or_above_90": 22,
+     "share": 0.88
+    }
+   }
+  },
+  "after_bot": {
+   "newest": {
+    "cases": 209,
+    "rejected": 41,
+    "agent": 0.6232578397212544,
+    "range": [
+     0.5257690632473045,
+     0.7185259437033307
+    ]
+   },
+   "older": {
+    "cases": 501,
+    "rejected": 120,
+    "agent": 0.5044181977252843,
+    "range": [
+     0.4489094204341867,
+     0.5593846019915168
+    ]
+   }
+  },
+  "after_bot_difference": {
+   "difference": 0.11883964199597008,
+   "range": [
+    0.009294436188469304,
+    0.23159134271524598
+   ]
+  },
+  "all": [
+   {
+    "version": "17b7468985688190",
+    "first": "2026-06-26",
+    "last": "2026-06-26",
+    "proposals": 44,
+    "at_or_above_90": 12,
+    "share": 0.2727272727272727,
+    "kinds": {
+     "duplicate": {
+      "proposals": 1,
+      "at_or_above_90": 1,
+      "share": 1.0
+     },
+     "judgement": {
+      "proposals": 15,
+      "at_or_above_90": 3,
+      "share": 0.2
+     }
+    }
+   },
+   {
+    "version": "d1432e2897292b89",
+    "first": "2026-07-01",
+    "last": "2026-07-01",
+    "proposals": 9,
+    "at_or_above_90": 4,
+    "share": 0.4444444444444444,
+    "kinds": {
+     "judgement": {
+      "proposals": 1,
+      "at_or_above_90": 0,
+      "share": 0.0
+     }
+    }
+   },
+   {
+    "version": "69078e126d62e9e5",
+    "first": "2026-07-03",
+    "last": "2026-07-04",
+    "proposals": 10,
+    "at_or_above_90": 4,
+    "share": 0.4,
+    "kinds": {
+     "judgement": {
+      "proposals": 2,
+      "at_or_above_90": 1,
+      "share": 0.5
+     }
+    }
+   },
+   {
+    "version": "5ec37a1f28b7de7b",
+    "first": "2026-07-07",
+    "last": "2026-07-08",
+    "proposals": 54,
+    "at_or_above_90": 10,
+    "share": 0.18518518518518517,
+    "kinds": {
+     "duplicate": {
+      "proposals": 7,
+      "at_or_above_90": 1,
+      "share": 0.14285714285714285
+     },
+     "judgement": {
+      "proposals": 38,
+      "at_or_above_90": 3,
+      "share": 0.07894736842105263
+     }
+    }
+   },
+   {
+    "version": "ebd3763732abe97d",
+    "first": "2026-07-17",
+    "last": "2026-07-22",
+    "proposals": 265,
+    "at_or_above_90": 101,
+    "share": 0.38113207547169814,
+    "kinds": {
+     "duplicate": {
+      "proposals": 83,
+      "at_or_above_90": 17,
+      "share": 0.20481927710843373
+     },
+     "fixed": {
+      "proposals": 100,
+      "at_or_above_90": 53,
+      "share": 0.53
+     },
+     "judgement": {
+      "proposals": 82,
+      "at_or_above_90": 31,
+      "share": 0.3780487804878049
+     }
+    }
+   },
+   {
+    "version": "fbfc49289c4c8368",
+    "first": "2026-07-22",
+    "last": "2026-07-22",
+    "proposals": 8,
+    "at_or_above_90": 1,
+    "share": 0.125,
+    "kinds": {
+     "fixed": {
+      "proposals": 2,
+      "at_or_above_90": 0,
+      "share": 0.0
+     },
+     "judgement": {
+      "proposals": 6,
+      "at_or_above_90": 1,
+      "share": 0.16666666666666666
+     }
+    }
+   },
+   {
+    "version": "db5a8350dd262817",
+    "first": "2026-07-23",
+    "last": "2026-07-23",
+    "proposals": 11,
+    "at_or_above_90": 5,
+    "share": 0.45454545454545453,
+    "kinds": {
+     "duplicate": {
+      "proposals": 3,
+      "at_or_above_90": 2,
+      "share": 0.6666666666666666
+     },
+     "fixed": {
+      "proposals": 6,
+      "at_or_above_90": 3,
+      "share": 0.5
+     },
+     "judgement": {
+      "proposals": 2,
+      "at_or_above_90": 0,
+      "share": 0.0
+     }
+    }
+   },
+   {
+    "version": "a68119f215da75e1",
+    "first": "2026-07-24",
+    "last": "2026-07-25",
+    "proposals": 11,
+    "at_or_above_90": 1,
+    "share": 0.09090909090909091,
+    "kinds": {
+     "duplicate": {
+      "proposals": 3,
+      "at_or_above_90": 0,
+      "share": 0.0
+     },
+     "fixed": {
+      "proposals": 7,
+      "at_or_above_90": 1,
+      "share": 0.14285714285714285
+     },
+     "judgement": {
+      "proposals": 1,
+      "at_or_above_90": 0,
+      "share": 0.0
+     }
+    }
+   },
+   {
+    "version": "ef2efec6827348f6",
+    "first": "2026-07-25",
+    "last": "2026-07-25",
+    "proposals": 27,
+    "at_or_above_90": 16,
+    "share": 0.5925925925925926,
+    "kinds": {
+     "duplicate": {
+      "proposals": 15,
+      "at_or_above_90": 8,
+      "share": 0.5333333333333333
+     },
+     "fixed": {
+      "proposals": 8,
+      "at_or_above_90": 5,
+      "share": 0.625
+     },
+     "judgement": {
+      "proposals": 4,
+      "at_or_above_90": 3,
+      "share": 0.75
+     }
+    }
+   },
+   {
+    "version": "26158a1d7dfd26ac",
+    "first": "2026-07-25",
+    "last": "2026-07-29",
+    "proposals": 114,
+    "at_or_above_90": 48,
+    "share": 0.42105263157894735,
+    "kinds": {
+     "duplicate": {
+      "proposals": 48,
+      "at_or_above_90": 17,
+      "share": 0.3541666666666667
+     },
+     "fixed": {
+      "proposals": 29,
+      "at_or_above_90": 17,
+      "share": 0.5862068965517241
+     },
+     "judgement": {
+      "proposals": 37,
+      "at_or_above_90": 14,
+      "share": 0.3783783783783784
+     }
+    }
+   },
+   {
+    "version": "ff6556e82b018d01",
+    "first": "2026-07-29",
+    "last": "2026-08-01",
+    "proposals": 92,
+    "at_or_above_90": 74,
+    "share": 0.8043478260869565,
+    "kinds": {
+     "duplicate": {
+      "proposals": 31,
+      "at_or_above_90": 31,
+      "share": 1.0
+     },
+     "fixed": {
+      "proposals": 34,
+      "at_or_above_90": 22,
+      "share": 0.6470588235294118
+     },
+     "judgement": {
+      "proposals": 26,
+      "at_or_above_90": 20,
+      "share": 0.7692307692307693
+     }
+    }
+   },
+   {
+    "version": "70e952cc2fb28823",
+    "first": "2026-08-02",
+    "last": "2026-08-07",
+    "proposals": 43,
+    "at_or_above_90": 15,
+    "share": 0.3488372093023256,
+    "kinds": {
+     "duplicate": {
+      "proposals": 14,
+      "at_or_above_90": 3,
+      "share": 0.21428571428571427
+     },
+     "fixed": {
+      "proposals": 13,
+      "at_or_above_90": 7,
+      "share": 0.5384615384615384
+     },
+     "judgement": {
+      "proposals": 16,
+      "at_or_above_90": 5,
+      "share": 0.3125
+     }
+    }
+   },
+   {
+    "version": "01897759af890e7f",
+    "first": "2026-08-07",
+    "last": "2026-08-09",
+    "proposals": 19,
+    "at_or_above_90": 15,
+    "share": 0.7894736842105263,
+    "kinds": {
+     "duplicate": {
+      "proposals": 7,
+      "at_or_above_90": 4,
+      "share": 0.5714285714285714
+     },
+     "judgement": {
+      "proposals": 12,
+      "at_or_above_90": 11,
+      "share": 0.9166666666666666
+     }
+    }
+   },
+   {
+    "version": "f13d7795d7aa28b9",
+    "first": "2026-08-10",
+    "last": "2026-08-14",
+    "proposals": 27,
+    "at_or_above_90": 5,
+    "share": 0.18518518518518517,
+    "kinds": {
+     "duplicate": {
+      "proposals": 7,
+      "at_or_above_90": 0,
+      "share": 0.0
+     },
+     "fixed": {
+      "proposals": 5,
+      "at_or_above_90": 3,
+      "share": 0.6
+     },
+     "judgement": {
+      "proposals": 15,
+      "at_or_above_90": 2,
+      "share": 0.13333333333333333
+     }
+    }
+   },
+   {
+    "version": "4721e56ad78fdd17",
+    "first": "2026-08-15",
+    "last": "2026-08-24",
+    "proposals": 61,
+    "at_or_above_90": 33,
+    "share": 0.5409836065573771,
+    "kinds": {
+     "duplicate": {
+      "proposals": 36,
+      "at_or_above_90": 26,
+      "share": 0.7222222222222222
+     },
+     "fixed": {
+      "proposals": 9,
+      "at_or_above_90": 7,
+      "share": 0.7777777777777778
+     },
+     "judgement": {
+      "proposals": 16,
+      "at_or_above_90": 0,
+      "share": 0.0
+     }
+    }
+   },
+   {
+    "version": "3d6943c3a15c721c",
+    "first": "2026-08-25",
+    "last": "2026-08-31",
+    "proposals": 38,
+    "at_or_above_90": 4,
+    "share": 0.10526315789473684,
+    "kinds": {
+     "duplicate": {
+      "proposals": 10,
+      "at_or_above_90": 2,
+      "share": 0.2
+     },
+     "fixed": {
+      "proposals": 3,
+      "at_or_above_90": 2,
+      "share": 0.6666666666666666
+     },
+     "judgement": {
+      "proposals": 25,
+      "at_or_above_90": 0,
+      "share": 0.0
+     }
+    }
+   },
+   {
+    "version": "5fa429198b8c8ed6",
+    "first": "2026-08-31",
+    "last": "2026-09-17",
+    "proposals": 76,
+    "at_or_above_90": 35,
+    "share": 0.4605263157894737,
+    "kinds": {
+     "duplicate": {
+      "proposals": 21,
+      "at_or_above_90": 5,
+      "share": 0.23809523809523808
+     },
+     "fixed": {
+      "proposals": 4,
+      "at_or_above_90": 1,
+      "share": 0.25
+     },
+     "judgement": {
+      "proposals": 51,
+      "at_or_above_90": 29,
+      "share": 0.5686274509803921
+     }
+    }
+   },
+   {
+    "version": "f83c7dd550736dc9",
+    "first": "2026-09-18",
+    "last": "2026-09-19",
+    "proposals": 12,
+    "at_or_above_90": 10,
+    "share": 0.8333333333333334,
+    "kinds": {
+     "duplicate": {
+      "proposals": 6,
+      "at_or_above_90": 6,
+      "share": 1.0
+     },
+     "fixed": {
+      "proposals": 1,
+      "at_or_above_90": 1,
+      "share": 1.0
+     },
+     "judgement": {
+      "proposals": 5,
+      "at_or_above_90": 3,
+      "share": 0.6
+     }
+    }
+   },
+   {
+    "version": "fd90e4d8a068f279",
+    "first": "2026-09-19",
+    "last": "2026-09-19",
+    "proposals": 17,
+    "at_or_above_90": 7,
+    "share": 0.4117647058823529,
+    "kinds": {
+     "duplicate": {
+      "proposals": 7,
+      "at_or_above_90": 3,
+      "share": 0.42857142857142855
+     },
+     "fixed": {
+      "proposals": 3,
+      "at_or_above_90": 2,
+      "share": 0.6666666666666666
+     },
+     "judgement": {
+      "proposals": 7,
+      "at_or_above_90": 2,
+      "share": 0.2857142857142857
+     }
+    }
+   },
+   {
+    "version": "45300d6f6cd721ff",
+    "first": "2026-09-19",
+    "last": "2026-09-19",
+    "proposals": 1,
+    "at_or_above_90": 1,
+    "share": 1.0,
+    "kinds": {
+     "judgement": {
+      "proposals": 1,
+      "at_or_above_90": 1,
+      "share": 1.0
+     }
+    }
+   },
+   {
+    "version": "e8f657b9f60e3480",
+    "first": "2026-09-19",
+    "last": "2026-09-20",
+    "proposals": 127,
+    "at_or_above_90": 122,
+    "share": 0.9606299212598425,
+    "kinds": {
+     "duplicate": {
+      "proposals": 59,
+      "at_or_above_90": 58,
+      "share": 0.9830508474576272
+     },
+     "fixed": {
+      "proposals": 43,
+      "at_or_above_90": 42,
+      "share": 0.9767441860465116
+     },
+     "judgement": {
+      "proposals": 25,
+      "at_or_above_90": 22,
+      "share": 0.88
+     }
+    }
+   },
+   {
+    "version": "d13126680f5ee38a",
+    "first": "2026-09-20",
+    "last": "2026-09-25",
+    "proposals": 51,
+    "at_or_above_90": 29,
+    "share": 0.5686274509803921,
+    "kinds": {
+     "duplicate": {
+      "proposals": 17,
+      "at_or_above_90": 10,
+      "share": 0.5882352941176471
+     },
+     "fixed": {
+      "proposals": 13,
+      "at_or_above_90": 9,
+      "share": 0.6923076923076923
+     },
+     "judgement": {
+      "proposals": 21,
+      "at_or_above_90": 10,
+      "share": 0.47619047619047616
+     }
+    }
+   },
+   {
+    "version": "278656bf1e7c0255",
+    "first": "2026-09-25",
+    "last": "2026-09-26",
+    "proposals": 101,
+    "at_or_above_90": 92,
+    "share": 0.9108910891089109,
+    "kinds": {
+     "duplicate": {
+      "proposals": 66,
+      "at_or_above_90": 61,
+      "share": 0.9242424242424242
+     },
+     "fixed": {
+      "proposals": 11,
+      "at_or_above_90": 11,
+      "share": 1.0
+     },
+     "judgement": {
+      "proposals": 24,
+      "at_or_above_90": 20,
+      "share": 0.8333333333333334
+     }
+    }
+   },
+   {
+    "version": "001442b0be0ac0bb",
+    "first": "2026-09-26",
+    "last": "2026-10-07",
+    "proposals": 294,
+    "at_or_above_90": 250,
+    "share": 0.8503401360544217,
+    "kinds": {
+     "duplicate": {
+      "proposals": 110,
+      "at_or_above_90": 95,
+      "share": 0.8636363636363636
+     },
+     "fixed": {
+      "proposals": 115,
+      "at_or_above_90": 106,
+      "share": 0.9217391304347826
+     },
+     "judgement": {
+      "proposals": 69,
+      "at_or_above_90": 49,
+      "share": 0.7101449275362319
+     }
+    }
+   },
+   {
+    "version": "50fd4b33ae613f68",
+    "first": "2026-10-08",
+    "last": "2026-10-12",
+    "proposals": 432,
+    "at_or_above_90": 373,
+    "share": 0.8634259259259259,
+    "kinds": {
+     "duplicate": {
+      "proposals": 275,
+      "at_or_above_90": 238,
+      "share": 0.8654545454545455
+     },
+     "fixed": {
+      "proposals": 101,
+      "at_or_above_90": 88,
+      "share": 0.8712871287128713
+     },
+     "judgement": {
+      "proposals": 56,
+      "at_or_above_90": 47,
+      "share": 0.8392857142857143
+     }
+    }
+   },
+   {
+    "version": "3b261de7f3b26a87",
+    "first": "2026-10-12",
+    "last": "2026-10-12",
+    "proposals": 3,
+    "at_or_above_90": 3,
+    "share": 1.0,
+    "kinds": {
+     "duplicate": {
+      "proposals": 2,
+      "at_or_above_90": 2,
+      "share": 1.0
+     },
+     "fixed": {
+      "proposals": 1,
+      "at_or_above_90": 1,
+      "share": 1.0
+     }
+    }
+   },
+   {
+    "version": "0b48efe4475296d7",
+    "first": "2026-10-12",
+    "last": "2026-10-27",
+    "proposals": 744,
+    "at_or_above_90": 660,
+    "share": 0.8870967741935484,
+    "kinds": {
+     "duplicate": {
+      "proposals": 464,
+      "at_or_above_90": 414,
+      "share": 0.8922413793103449
+     },
+     "fixed": {
+      "proposals": 200,
+      "at_or_above_90": 183,
+      "share": 0.915
+     },
+     "judgement": {
+      "proposals": 80,
+      "at_or_above_90": 63,
+      "share": 0.7875
+     }
+    }
+   },
+   {
+    "version": "f470db6e10aa1f66",
+    "first": "2026-10-28",
+    "last": "2026-11-16",
+    "proposals": 228,
+    "at_or_above_90": 211,
+    "share": 0.9254385964912281,
+    "kinds": {
+     "duplicate": {
+      "proposals": 164,
+      "at_or_above_90": 150,
+      "share": 0.9146341463414634
+     },
+     "fixed": {
+      "proposals": 24,
+      "at_or_above_90": 22,
+      "share": 0.9166666666666666
+     },
+     "judgement": {
+      "proposals": 40,
+      "at_or_above_90": 39,
+      "share": 0.975
+     }
+    }
+   },
+   {
+    "version": "67456d7eedf82239",
+    "first": "2026-11-16",
+    "last": "2026-12-24",
+    "proposals": 514,
+    "at_or_above_90": 479,
+    "share": 0.9319066147859922,
+    "kinds": {
+     "duplicate": {
+      "proposals": 270,
+      "at_or_above_90": 249,
+      "share": 0.9222222222222223
+     },
+     "fixed": {
+      "proposals": 85,
+      "at_or_above_90": 78,
+      "share": 0.9176470588235294
+     },
+     "judgement": {
+      "proposals": 159,
+      "at_or_above_90": 152,
+      "share": 0.9559748427672956
+     }
+    }
+   }
+  ]
+ },
+ "engines": {
+  "copilot": 3378,
+  "codex": 55
+ },
+ "december_every_answer": {
+  "answers": 2925,
+  "share": 0.41196581196581195
+ },
+ "gap_by_bar": [
+  {
+   "bar": 0.8,
+   "below": 96,
+   "share_at_or_above": 0.9451741861793261,
+   "gap": 0.21939828801611283,
+   "range_people": [
+    0.11214634222055149,
+    0.33858158654998105
+   ]
+  },
+  {
+   "bar": 0.85,
+   "below": 202,
+   "share_at_or_above": 0.8846373500856654,
+   "gap": 0.12272369909683034,
+   "range_people": [
+    0.04139028578549262,
+    0.22567910141327546
+   ]
+  },
+  {
+   "bar": 0.9,
+   "below": 491,
+   "share_at_or_above": 0.7195888063963449,
+   "gap": 0.05509003329777251,
+   "range_people": [
+    -0.0024828700790888655,
+    0.11817764534090923
+   ]
+  },
+  {
+   "bar": 0.95,
+   "below": 1185,
+   "share_at_or_above": 0.32324386065105654,
+   "gap": 0.06962770795127549,
+   "range_people": [
+    0.026948695226148334,
+    0.10959073247022554
+   ]
+  }
+ ],
  "text": {
   "cut": "2026-10-01",
   "learn": {

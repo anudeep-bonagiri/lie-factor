@@ -92,6 +92,19 @@ if (which === "second") {
   same("automatic closes", prop.filter((r) => r.autoClosedAt).length, L.second_auto_closes); same("people", new Set(m.map(who)).size, L.second_people.count); same("repositories with decisions", new Set(m.map((r) => r.repo)).size, L.second_people.repositories);
   const v = records("microsoft/vscode").filter((r) => r.triageAction === "propose-close" && human(r) && why(r)), known = new Set(v.map(who)); same("people in both sets", new Set(m.map(who).filter((w) => known.has(w))).size, L.second_people.also_in_first);
 }
+// The prompt versions and the other bars, counted apart as well: added on 2026-12-26, after the paper gave its number of checks.
+let prompts = 0;
+if (which === "first") {
+  const L = JSON.parse(fs.readFileSync(`${ROOT}results/after.json`)), was = checked, by = Object.groupBy(prop, (r) => r.policyHash), over = (x) => x.filter((r) => conf(r) >= .9).length;
+  same("prompt versions", Object.keys(by).length, L.prompts.versions);
+  for (const v of L.prompts.all) { const x = by[v.version] ?? []; same(v.version, x.length, v.proposals); same(v.version + " 0.90", over(x), v.at_or_above_90); }
+  const bigger = Object.values(by).filter((x) => x.length >= 30).map((x) => over(x) / x.length); same("lowest share", Math.min(...bigger), L.prompts.low.share); same("highest share", Math.max(...bigger), L.prompts.high.share);
+  const when = (r) => r.closedAt ?? r.dismissedAt, starts = prop.filter((r) => r.autoClosedAt).map((r) => r.autoClosedAt).sort()[0], last = prop.toSorted((a, b) => (a.reviewedAt < b.reviewedAt ? -1 : 1)).at(-1).policyHash;
+  for (const [k, f] of [["newest", (r) => r.policyHash === last], ["older", (r) => r.policyHash !== last]]) { const x = m.filter((r) => when(r) >= starts && f(r)); same(k + " prompt", x.length, L.prompts.after_bot[k].cases); same(k + " prompt agent", pairs(x, conf, good.main), L.prompts.after_bot[k].agent); }
+  for (const g of L.gap_by_bar) { const hi = m.filter((r) => conf(r) >= g.bar), lo = m.filter((r) => conf(r) < g.bar), s = (x) => x.filter(good.main).length / x.length; same("bar " + g.bar, lo.length, g.below); same("gap at " + g.bar, s(hi) - s(lo), g.gap); }
+  const d = rows.filter((r) => r.reviewedAt.startsWith("2026-12")); same("every answer in December", over(d) / d.length, L.december_every_answer.share);
+  prompts = checked - was; checked = was;
+}
 // The text test: outcomes and the agent's number read again here, the models' scores as they were saved. Only where those are on this computer.
 const saved = `${ROOT}.raw/text/scores.json`; let text = 0;
 if (fs.existsSync(saved)) {
@@ -118,6 +131,6 @@ for (const repo of theirs.repositories) {
   }
 }
 if (moved > inIndex * .005) { bad++; console.log("index and ledger disagree on", moved, "of", inIndex); }
-const report = { set: which, checked, different: bad, proposals_in_index: inIndex, index_rows_that_differ: moved };
+const report = { set: which, checked, different: bad, proposals_in_index: inIndex, index_rows_that_differ: moved, ...(prompts ? { prompts_and_other_bars: prompts } : {}) }; // the last one is apart, so the count of checks in the paper and the video stays what it was
 fs.writeFileSync(`${ROOT}results/${which}.recount.json`, JSON.stringify(report, null, 1) + "\n");
-console.log(report, `and ${text} of the text test`); process.exit(bad ? 1 : 0);
+console.log(report, `and ${text} of the text test` + (prompts ? `, ${prompts} of the prompt versions and other bars` : "")); process.exit(bad ? 1 : 0);

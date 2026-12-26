@@ -94,6 +94,21 @@ def numbers():
     n["text.same"], n["text.same.main"], n["text.same.agent"] = i(t["same_number"]["kept"]), p(t["same_number"]["model"]["share"]), p(t["same_number"]["agent"]["share"])
     n["text.mass"], n["text.memory"] = p(t["asked"]["mean_mass"]), f"{t['asked']['most_memory_gb']:.1f}"
     n["text2.low"], n["text2.high"] = s(min(m["score"] for m in t["second"]["models"].values())), s(max(m["score"] for m in t["second"]["models"].values()))
+    d = late["prompts"]  # the versions of the prompt, and the bar at other heights
+    n["prompts"], n["prompts.big"] = i(d["versions"]), i(d["at_least_30"])
+    for k in ("low", "high"):
+        n[f"prompt.{k}"], n[f"prompt.{k}.n"] = p(d[k]["share"]), i(d[k]["proposals"])
+        for kind, v in d[k]["kinds"].items(): n[f"prompt.{k}.{kind}"], n[f"prompt.{k}.{kind}.n"] = p(v["share"]), i(v["proposals"])
+    for k in ("newest", "older"):
+        v = d["after_bot"][k]; n[f"prompt.{k}"], n[f"prompt.{k}.range"], n[f"prompt.{k}.cases"], n[f"prompt.{k}.rejected"] = s(v["agent"]), rng(v["range"]), i(v["cases"]), i(v["rejected"])
+    n["prompt.lead"], n["prompt.lead.range"] = sign(d["after_bot_difference"]["difference"]), rng(d["after_bot_difference"]["range"], sign)
+    h = json.loads((ROOT / "results" / "prompt_history.json").read_text())
+    n["prompt.used"], n["prompt.public"], n["prompt.wordings"], n["prompt.proposals"] = i(h["versions_used_since"]), i(h["of_those_published"]), i(h["wordings_of_the_confidence_rule"]), i(h["proposals_under_them"])
+    for g in late["gap_by_bar"]:
+        k = f"gap{100 * g['bar']:.0f}"; n[k], n[k + ".people"], n[k + ".below"], n[k + ".share"] = pts(g["gap"]), rng(g["range_people"], pts), i(g["below"]), p(g["share_at_or_above"])
+    n["engine.copilot"], n["engine.codex"] = i(late["engines"]["copilot"]), i(late["engines"]["codex"])
+    n["dec.every"], n["dec.every.n"] = p(late["december_every_answer"]["share"]), i(late["december_every_answer"]["answers"])
+    shares = [v["share"] for m, v in two["months"].items() if m >= "2026-08"]; n["two.month.low"], n["two.month.high"] = p(min(shares)), p(max(shares))
     n["commit"] = one["commit"][:12]
     n.update(calibration(i, s, sign, p, pts, rng))
     return n
