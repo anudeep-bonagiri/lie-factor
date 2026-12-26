@@ -11,7 +11,7 @@ for (const file of ["index.html", "slides.html"]) {
   const sheets = [...html.matchAll(/data-sheet="(\d+) (\d+)/g)].map((m) => m[1] + "/" + m[2]), want = { "100/17": Math.round(100 * (1 - first.bar.at_or_above.share)) === 17, "100/23": Math.round(100 * (1 - first.bar.below.share)) === 23, "115/5": second.rules.main.cases === 115 && second.rules.main.rejected === 5 };
   say(sheets.length && sheets.every((s) => want[s]), `${file}: the crosses add up (${sheets.join(", ")})`);
 }
-const said = new Set(Object.values(N).join(" ").replaceAll("\u2212", "-").match(/\d[\d,]*(?:\.\d+)?%?/g)), agreed = new Set(["90%", "95%", "0.5", "0.65", "0.9"]);
+const said = new Set(Object.values(N).join(" ").replaceAll("\u2212", "-").match(/\d[\d,]*(?:\.\d+)?%?/g)), agreed = new Set(["90%", "95%", "0.5", "0.65", "0.9", "0.95"]); // the bars, a coin flip, the frozen limit, and the two scores in the team's own sentence
 for (const file of ["README.md", "docs/PROOF.md"]) {
   const got = read(file).replace(/`[^`]*`|\$\d+/g, " ").match(/(?<![\w.:])(?:\d+\.\d+|\d+%|\d{1,3},\d{3}|\d{3})(?![\w])%?/g) ?? [], odd = [...new Set(got)].filter((x) => !said.has(x) && !agreed.has(x));
   say(got.length > 10 && !odd.length, `${file}: ${got.length} results quoted, all true` + (odd.length ? ": " + odd.join(", ") : ""));

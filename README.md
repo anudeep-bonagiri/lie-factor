@@ -4,6 +4,10 @@ When an AI agent says it is 90% sure, should you let it act alone?
 
 The VS Code team publishes what its issue agent proposed, how sure the agent said it was, and what people then did. This repository measures whether that number tells you which proposals people accept.
 
+![The same 90% bar: 40% of the agent's proposals clear it in July, 93% in December](docs/media/ours-vs-theirs.png)
+
+The first doubt was the team's own. They checked about 90 confident proposals and wrote that ["Proposals at 0.95 were wrong as often as proposals at 0.9"](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper). What is new here: a count over their whole public ledger, rules frozen before a second set was opened, and a test of whether the text of a proposal says more than the number does.
+
 - **Page:** https://anudeepb.tech/hackathon/csai
 - **Paper:** [gallery/sure-of-itself.pdf](gallery/sure-of-itself.pdf)
 - **Slides:** [gallery/slides.pdf](gallery/slides.pdf)
@@ -25,6 +29,19 @@ The 0.570 hides two periods. Until a bot began closing issues in late October th
 Could a model that reads the same proposals do better? It was not shown to. After learning from 703 earlier decisions it scored 0.590 on 826 later ones, where the agent's number scored 0.546. The 95% range of its lead is -0.020 to +0.107. The plan was committed before the run.
 
 On VS Code the share of proposals at 90% or more went from 40% in July to 93% in December. The same bar did not mean the same thing.
+
+## Which file does what
+
+| Tool | Job | File |
+|---|---|---|
+| Python | downloads the ledger at one fixed commit and reads it | [analysis/ledger.py](analysis/ledger.py) |
+| Python | decides what counts as a human decision, and as accepted | [analysis/rules.py](analysis/rules.py) |
+| NumPy | area under the ROC curve, and the resamples behind each range | [analysis/stats.py](analysis/stats.py) |
+| Node.js | counts everything again from the written definitions | [checks/recount.mjs](checks/recount.mjs) |
+| PyTorch, Transformers | run Qwen3-Embedding-8B and Qwen3-32B over the proposals | [analysis/text_gpu.py](analysis/text_gpu.py) |
+| scikit-learn | learns from earlier decisions and scores later ones | [analysis/text_models.py](analysis/text_models.py) |
+| matplotlib | draws the charts from the results files | [paper/figures.py](paper/figures.py) |
+| LaTeX | the paper, with every result filled in by a script | [paper/fill.py](paper/fill.py) |
 
 ## Run it
 
@@ -60,7 +77,7 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 
 ## Where things are
 
-- `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs. An AI assistant drafted them
+- `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs. The last section of the paper says how they were made
 - `docs/AFTER_PLAN.md`: the plan for the text test, committed before it ran
 - `docs/PROOF.md`: the runs, with dates, and what a later review corrected
 - `analysis/`: the definitions as code, the statistics, one command per result file
@@ -71,4 +88,4 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 
 The ledger is [egamma/vscodesweeper-state](https://github.com/egamma/vscodesweeper-state). It is public and has no licence, so nothing from it is copied here. The script downloads it to `.raw/`, which git ignores. Account names become numbers as each record is read.
 
-Built with Claude Code. Fonts: Familjen Grotesk (OFL) and TeX Gyre Pagella.
+Fonts: Familjen Grotesk (OFL) and TeX Gyre Pagella.
