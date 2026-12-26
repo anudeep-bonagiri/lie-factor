@@ -38,14 +38,14 @@ On VS Code the share of proposals at 90% or more went from 40% in July to 93% in
 | Python | decides what counts as a human decision, and as accepted | [analysis/rules.py](analysis/rules.py) |
 | NumPy | area under the ROC curve, and the resamples behind each range | [analysis/stats.py](analysis/stats.py) |
 | Node.js | counts everything again from the written definitions | [checks/recount.mjs](checks/recount.mjs) |
-| PyTorch, Transformers | run Qwen3-Embedding-8B and Qwen3-32B over the proposals | [analysis/text_gpu.py](analysis/text_gpu.py) |
+| PyTorch, Transformers | run Qwen3-Embedding-8B and Qwen3-32B (in 4 bits) over the proposals | [analysis/text_gpu.py](analysis/text_gpu.py) |
 | scikit-learn | learns from earlier decisions and scores later ones | [analysis/text_models.py](analysis/text_models.py) |
 | matplotlib | draws the charts from the results files | [paper/figures.py](paper/figures.py) |
 | LaTeX | the paper, with every result filled in by a script | [paper/fill.py](paper/fill.py) |
 
 ## Run it
 
-Needs `uv`, `node`, `git`, `pdftotext`, and LuaLaTeX for the paper.
+Needs `uv`, `node`, `git`, `pdftotext`, LuaLaTeX for the paper, Google Chrome for `make slides`, and the GitHub CLI `gh` for `make text`.
 
 ```
 make setup      # Python packages
@@ -89,3 +89,9 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 The ledger is [egamma/vscodesweeper-state](https://github.com/egamma/vscodesweeper-state). It is public and has no licence, so nothing from it is copied here. The script downloads it to `.raw/`, which git ignores. Account names become numbers as each record is read.
 
 Fonts: Familjen Grotesk (OFL) and TeX Gyre Pagella.
+
+## Licence
+
+MIT, see [LICENSE](LICENSE). It covers the code and text in this repository. It does not cover the ledger, which belongs to its publisher and has no licence.
+
+The repository is called lie-factor after an earlier idea, a chart study that this work replaced on December 24, 2026.
