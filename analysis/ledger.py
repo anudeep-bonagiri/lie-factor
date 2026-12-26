@@ -20,7 +20,7 @@ SECOND = ["microsoft/monaco-editor", "microsoft/vscode-eslint", "microsoft/vscod
 KEEP = """number triageAction previousTriageAction closeReason proposedLabel confidence reviewedAt itemCreatedAt engine
 currentState stateReason closedAt closerRole closedLabels proposedCommentUsed autoClosedAt autoObjectedAt
 dismissedAt dismissedKind closeVerdict priorCloseVerdict reopenedAt fixedSha
-verifyVerdict verifiedAt verifyEngine verifyCanonicalKind refutedBefore canonical closedDuplicateOf
+verifyVerdict verifiedAt verifyEngine verifyCanonicalKind verifyCanonical verifyCanonicalRepo refutedBefore canonical closedDuplicateOf closedDuplicateOfRepo
 closedByPr closedByCommit""".split()
 
 
