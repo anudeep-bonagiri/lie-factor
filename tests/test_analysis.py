@@ -94,6 +94,27 @@ def test_your_log_reads_messy_files(tmp_path):
     assert len(your_log.report([(.9, True, "")] * 5)) == 3  # nobody ever refused: no score, no crash
 
 
+def test_your_log_warns_when_either_side_is_small(tmp_path):
+    import your_log
+    few_yes = [(.99, True, "")] * 3 + [(.8, False, "")] * 150
+    assert "Too few accepted" in "\n".join(your_log.report(few_yes)) and "You have 3" in "\n".join(your_log.report(few_yes))
+    few_no = [(.99, True, "")] * 150 + [(.8, False, "")] * 3
+    assert "Too few refused" in "\n".join(your_log.report(few_no)) and "Too few accepted" not in "\n".join(your_log.report(few_no))
+    enough = [(.99, True, "")] * 100 + [(.8, False, "")] * 100
+    assert "Too few" not in "\n".join(your_log.report(enough))
+
+
+def test_your_log_does_not_guess_dates_or_bars(tmp_path):
+    import subprocess, your_log
+    f = tmp_path / "log.csv"
+    f.write_text("confidence,accepted,date\n0.95,1,02/01/2026\n0.8,0,2026-10-02\n0.8,0,2026-13-02\n")
+    assert [r[2] for r in your_log.read(f)[0]] == ["", "2026-10", ""]
+    go = lambda bar: subprocess.run([sys.executable, your_log.__file__, str(f), "--bar", bar], capture_output=True, text=True)
+    assert go("90").returncode and "write 0.9" in go("90").stderr and go("nan").returncode
+    good = go("0.9")
+    assert good.returncode == 0 and "2 dates" in good.stdout and "2026-10: " in good.stdout and "02/01" not in good.stdout
+
+
 def test_text_test_reads_nothing_it_should_not():
     import text
     record = ('---\nnumber: 7\nconfidence: 0.93\ncloseReason: duplicate\nclosedBy: some-person\nreviewedAt: "2026-10-01"\n---\n\n# Issue #7 — It breaks\n\n## Summary\n\nSame as '
