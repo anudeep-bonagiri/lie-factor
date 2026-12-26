@@ -16,7 +16,7 @@ ALLOWED = {
     "0": "lowest value of a scale", "1": "highest value of a scale", "2": "score for a confirmed verdict", "0.5": "a coin flip", "0.65": "the frozen pass mark", "0.7": "edge of fair, cited", "0.8": "top of fair, cited",
     "100": "the frozen least number of cases, and the advice", "10,000": "number of resamples, stats.DRAWS", "1,000": "per thousand", "5": "row of the width estimate", "25": "row of the width estimate",
     "92": "cases in the team's own check, cited", "22": "cited, Kaddour et al.", "77": "cited, Kaddour et al.", "330214": "issue number", "133843": "issue number", "0.555": "the first look, whose script was not kept",
-    "24": "date, and millions of records, cited", "26": "date", "7": "date", "607": "the team's own count of dropped proposals, cited", "2026": "date", "84": "start of an axis", "4": "step 4 of the list", "3": "third of four points",
+    "24": "date, and millions of records, cited", "26": "date", "17": "date", "7": "date", "85": "a lower bar", "6.1": "name of a model, cited", "5.5": "name of a model, cited", "607": "the team's own count of dropped proposals, cited", "2026": "date", "84": "start of an axis", "4": "step 4 of the list", "3": "third of four points",
     "15": "number of bins, calibration.BINS", "0.05": "the one-sided 95% limit", "97.5": "the upper end of a 95% range", "8": "8 times in 10, calibration.checks", "10": "8 times in 10", "30": "fewest cases for a solid mark, in figures.py", "99": "a bar, and a share to earn",
     "80": "the share a team might need, an example", "50": "half of the second reader's sheet, agreement.EACH", "35": "minutes on the GPU, docs/PROOF.md", "21.9": "GB on the GPU, docs/PROOF.md", "2.0": "Apache 2.0, a licence"}
 bad = []
@@ -42,7 +42,7 @@ say(not odd, f"{len(typed)} numbers typed by hand, all on the list" + (f": {odd}
 
 pdf = subprocess.run(["pdftotext", "-layout", str(ROOT / "gallery" / "sure-of-itself.pdf"), "-"], capture_output=True, text=True, check=True).stdout
 text, sources = re.split(r"\n\s*References\s*\n", pdf)
-text += re.split(r"\n\f?\s*A\s+Checks on the first set\s*\n", sources)[1]  # the appendix and the checklist are checked as well
+text += re.split(r"\n\f?\s*A\s+More on what is already known\s*\n", sources)[1]  # the appendix and the checklist are checked as well
 known = {x for v in numbers.values() for x in NUM.findall(v.replace("%", " "))} | set(ALLOWED)
 figures = {x.rstrip("%") for m in json.loads((ROOT / "results" / "first.json").read_text())["months"].values() for x in (f"{m['share']:.0%}", f"{m['proposals']:,}")}
 figures |= {str(b["n"]) for k in ("before", "after", "second") for b in json.loads((ROOT / "results" / "calibration.json").read_text())["diagram"][k]}  # cases under each reliability diagram
@@ -82,5 +82,13 @@ claims |= {
     "bars: 90% is earned on the smaller projects and ruled out on VS Code": bars["second"][.9]["low"] >= .9 and bars["first"][.9]["high"] < .9,
     "months: a bar for 80% was earned by the end of October and lost on November alone": year["2026-11"]["so_far"]["low"] >= .8 > year["2026-12"]["last"]["low"],
     "forecast: the past share beats the stated number, but not when people are resampled": cal["forward"]["stated_minus_rate_range"][0] > 0 > cal["forward"]["stated_minus_rate_people"][0]}
+late, history = (json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in ("after", "prompt_history"))
+versions, months = late["prompts"]["all"], [v["share"] for m, v in two["months"].items() if m >= "2026-08"]
+claims |= {
+    "prompts: every readable version has the same rule for 90%, and only one used since then is missing": history["wordings_of_the_confidence_rule"] == 1 and history["all_have_the_rule"] and history["versions_used_since"] - history["of_those_published"] == 1,
+    "prompts: the lowest came in the last week of August and the highest three weeks later": late["prompts"]["low"]["last"] == "2026-08-31" and late["prompts"]["high"]["first"] == "2026-09-19",
+    "prompts: the versions add up to all proposals": sum(v["proposals"] for v in versions) == one["flow"]["proposals"],
+    "second set: no climb": min(months) > .9 and len(months) == 5,
+    "conclusions: almost every proposal to close was above the bar in December, but not almost every answer": one["months"]["2026-12"]["share"] > .9 > late["december_every_answer"]["share"]}
 for name, ok in claims.items(): say(ok, name)
 sys.exit(bool(bad))

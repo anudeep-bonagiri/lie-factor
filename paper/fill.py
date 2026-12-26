@@ -117,7 +117,7 @@ def numbers():
 def calibration(i, s, sign, p, pts, rng):
     """The part added on December 26, 2026, after every other number was known: results/calibration.json."""
     K, n = json.loads((ROOT / "results" / "calibration.json").read_text()), {}
-    n["cal.checked"] = i(json.loads((ROOT / "results" / "calibration.recount.json").read_text())["checked"])
+    n["late.checked"] = i(json.loads((ROOT / "results" / "calibration.recount.json").read_text())["checked"] + json.loads((ROOT / "results" / "first.recount.json").read_text())["prompts_and_other_bars"])
     n["cal.groups"], n["cal.shared"], n["cal.largest"], n["cal2.groups"] = i(K["groups"]["first"]["groups"]), i(K["groups"]["first"]["in_shared"]), i(K["groups"]["first"]["largest"]), i(K["groups"]["second"]["groups"])
     for k, g in K["sets"].items():
         t = f"cal.{k}."

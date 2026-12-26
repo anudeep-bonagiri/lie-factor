@@ -126,14 +126,31 @@ def months():
     pad(ax, None, [.25, .5, .75, 1]); ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0); save(fig, "months")
 
 
+def prompts():
+    """One dot per version of the prompt: the share of its proposals at 90% or more. The rule for 90% can be read from August 17 on."""
+    import datetime as dt
+    day = lambda t: dt.date.fromisoformat(t).toordinal()
+    V = [v for v in R["after"]["prompts"]["all"] if v["proposals"] >= 30]; P = R["after"]["prompts"]
+    fig, ax = plt.subplots(figsize=(2.68, 1.45)); fig.subplots_adjust(.15, .125, .985, .97)
+    x = [(day(v["first"]) + day(v["last"])) / 2 for v in V]; end = day("2026-12-31")
+    ax.axvspan(day("2026-08-17"), end, color=RULE, alpha=.75, lw=0, zorder=0); ax.plot(x, [v["share"] for v in V], color=SOFT, lw=.7, zorder=2)
+    ax.scatter(x, [v["share"] for v in V], s=[8 + v["proposals"] * .11 for v in V], color=INK, edgecolor=PAD, linewidth=.8, zorder=3)
+    for k, dx, dy, ha in (("low", 5, -.005, "left"), ("high", -4, .055, "right")):
+        i = next(j for j, v in enumerate(V) if v["version"] == P[k]["version"]); ax.text(x[i] + dx, V[i]["share"] + dy, f"{V[i]['share']:.0%}", fontname=BOLD, fontsize=8.5, ha=ha, va="center")
+    ax.text(end - 3, .3, "same rule for 90%\nin all of these", fontsize=7.5, ha="right", va="center", linespacing=1.15)
+    ax.set_xlim(day("2026-06-20"), end); ax.set_ylim(0, 1.09); ax.set_yticks([0, .5, 1]); ax.yaxis.set_major_formatter(pct)
+    ax.set_xticks([day(f"2026-{m:02}-15") for m in range(7, 13)], ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]); ax.tick_params(axis="x", length=0, labelcolor=INK); ax.tick_params(axis="y", length=0)
+    pad(ax, None, [.25, .5, .75, 1]); ax.spines["left"].set_visible(False); save(fig, "prompts")
+
+
 def second():
     two, a = R["second"], R["after"]
-    fig, ax = plt.subplots(figsize=(2.68, 1.45)); fig.subplots_adjust(.01, .25, .99, .97)
-    stack(ax, a["marks_second"], 3, 5.5)
-    ax.axhline(0, color=INK, lw=.8, zorder=2); ax.set_xlim(.835, .997); ax.set_ylim(-2.7, 11.5); ax.set_yticks([]); ax.xaxis.set_major_formatter(pct)
-    pad(ax, np.arange(.84, 1.0, .01), range(-2, 12, 2)); ax.set_xticks([.86, .9, .94, .98]); ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", length=0)
+    fig, ax = plt.subplots(figsize=size(6.5, 1.55)); fig.subplots_adjust(.01, .3, .995, .97)
+    stack(ax, a["marks_second"], 4, 13)
+    ax.axhline(0, color=INK, lw=.8, zorder=2); ax.set_xlim(.835, .997); ax.set_ylim(-2.6, 7.4); ax.set_yticks([]); ax.xaxis.set_major_formatter(pct)
+    pad(ax, np.arange(.84, 1.0, .01), range(-2, 8, 2)); ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", length=0)
     s = two["rules"]["main"]
-    ax.text(.838, 9.6, f"{s['accepted']} accepted", fontsize=12, fontname=BOLD, va="center"); ax.text(.838, -1.45, f"{s['rejected']} not", fontsize=12, fontname=BOLD, color=RED, va="center")
+    ax.text(.838, 5.6, f"{s['accepted']} accepted", fontsize=12, fontname=BOLD, va="center"); ax.text(.838, -1.4, f"{s['rejected']} not", fontsize=12, fontname=BOLD, color=RED, va="center")
     ax.set_xlabel("How sure the agent said it was", labelpad=1.5); save(fig, "second")
 
 
@@ -210,7 +227,7 @@ def bought():
 
 
 if __name__ == "__main__":
-    for f in (flow, marks, reliability, scores, months, second, bought, text): f()
+    for f in (flow, marks, reliability, scores, months, prompts, second, bought, text): f()
     WEB = True
     for f in (flow, marks, scores): f()
-    print("drew 8 figures for the paper and 3 for the slides")
+    print("drew 9 figures for the paper and 3 for the slides")
