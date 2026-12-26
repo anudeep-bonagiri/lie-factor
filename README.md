@@ -6,7 +6,7 @@ The VS Code team publishes what its issue agent proposed, how sure the agent sai
 
 ![The same 90% bar: 40% of the agent's proposals clear it in July, 93% in December](docs/media/ours-vs-theirs.png)
 
-The first doubt was the team's own. They checked about 90 confident proposals and wrote that ["Proposals at 0.95 were wrong as often as proposals at 0.9"](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper). What is new here: a count over their whole public ledger, rules frozen before a second set was opened, and a test of whether the text of a proposal says more than the number does.
+The first doubt was the team's own. They checked about 90 confident proposals and wrote that ["Proposals at 0.95 were wrong as often as proposals at 0.9"](https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper). What is new here: a count over their whole public ledger, rules frozen before a second set was opened, and a test of whether the text of a proposal says more than the number does. The closest earlier study, [Koohestani and others, 2025](https://arxiv.org/abs/2510.22614), compared the internal probabilities of code completion models with what developers accepted. This one looks at the confidence an agent states in words, for an action on work that belongs to other people.
 
 - **Page:** https://anudeepb.tech/hackathon/csai
 - **Paper:** [gallery/sure-of-itself.pdf](gallery/sure-of-itself.pdf)
@@ -29,6 +29,8 @@ The 0.570 hides two periods. Until a bot began closing issues in late October th
 Could a model that reads the same proposals do better? It was not shown to. After learning from 703 earlier decisions it scored 0.590 on 826 later ones, where the agent's number scored 0.546. The 95% range of its lead is -0.020 to +0.107. The plan was committed before the run.
 
 On VS Code the share of proposals at 90% or more went from 40% in July to 93% in December. The same bar did not mean the same thing.
+
+**The prompt kept changing, and its rule for 90% did not.** I counted this on December 26, after the paper was finished, so the paper does not have it yet. Every record names the version of the prompt that made it, and the 3,433 proposals come from 29 versions. From August 25 to 31, under one version, 11% of 38 proposals were at 90% or more. On September 19 and 20, under another, it was 96% of 127. The team has published its prompt since August 17, 14 of the 15 versions used since then, and the paragraph that says what 0.9 means is word for word the same in all 14 ([checks/prompt_history.py](checks/prompt_history.py)). The jump is there among duplicates alone too, from 20% of 10 to 98% of 59. The issues were different ones, so this does not prove that the prompt caused it.
 
 ## Which file does what
 
@@ -65,12 +67,18 @@ The text test needs a GPU once: `make text` writes the texts to `.raw/text/`, `a
 python analysis/your_log.py decisions.csv --bar 0.9
 ```
 
-The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if you have it, `date`. It says so when there are too few disagreements to trust the score.
+The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if you have it, `date`. It says so when there are too few disagreements, or too few agreements, to trust the score.
 
 ## How often is it wrong?
 
 - A person doing something else is not proof that the agent was wrong. This measures agreement, not truth.
 - Up to 156 of the 330 disagreements may be a plain Close click on GitHub, which may mean nothing. Without them people agreed 89% of the time and the number scored 0.548.
+- The gap of 5.5 points could be zero: when the 45 people are resampled it runs from −0.2 to 11.8.
+- The bar at 90% is one choice. At 85% the gap is 12.3 points, and at 80% it is 21.9, with only 96 decisions below. The prompt asks for a close only at high confidence, so 95% of the decisions are at 80% or more, and that holds the score down.
+- After the bot began closing issues, the newest prompt scored 0.623 on 209 decisions and the older ones 0.504 on 501. So "0.545 after that" is a mix as well.
+- The share at 90% did not climb in the smaller projects. It began there in August and was between 95% and 100% every month.
+- The 93% is of proposals to close. Of all 2,925 answers in December, 41% were at 90% or more.
+- The agent changed under the hood. The ledger names copilot as the engine for 3,378 proposals and codex for 55. The team's post names GPT-6.1 Sol for the first review and Claude Opus 5.5 for the second.
 - The frozen rule misses 122 decisions where a person posted the agent's comment and a bot closed the issue again. With them the score is 0.567.
 - A second AI did better than the number in the main version (0.625 against 0.529 on 1,094 cases). Under the strict definition the lead is gone.
 - One agent, one company, 45 people. In the smaller projects, 10 people, 9 of them the same.
@@ -79,7 +87,7 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 
 - `docs/KILL_TEST.md` and `docs/RULES.md`: the definitions, each committed before the run it governs. The last section of the paper says how they were made
 - `docs/AFTER_PLAN.md`: the plan for the text test, committed before it ran
-- `docs/PROOF.md`: the runs, with dates, and what a later review corrected
+- `docs/PROOF.md`: the runs, with dates, and what later reviews corrected
 - `analysis/`: the definitions as code, the statistics, one command per result file
 - `results/`: every count
 - `paper/`: LaTeX, figures, and a place for one drawing made by hand (`paper/hand/README.md`)
