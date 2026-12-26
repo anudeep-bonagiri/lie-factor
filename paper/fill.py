@@ -15,7 +15,7 @@ def numbers():
     n = {}
     i = lambda v: f"{int(v):,}"
     s = lambda v: f"{v:.3f}".replace("-", MINUS)
-    sign = lambda v: ("+" if v >= 0 else MINUS) + f"{abs(v):.3f}"
+    sign = lambda v: "0.000" if abs(v) < .0005 else ("+" if v >= 0 else MINUS) + f"{abs(v):.3f}"
     p = lambda v: f"{100 * v:.0f}%"
     pts = lambda v: f"{100 * v:.1f}".replace("-", MINUS)
     rng = lambda r, f=s: f"{f(r[0])} to {f(r[1])}"
@@ -95,6 +95,38 @@ def numbers():
     n["text.mass"], n["text.memory"] = p(t["asked"]["mean_mass"]), f"{t['asked']['most_memory_gb']:.1f}"
     n["text2.low"], n["text2.high"] = s(min(m["score"] for m in t["second"]["models"].values())), s(max(m["score"] for m in t["second"]["models"].values()))
     n["commit"] = one["commit"][:12]
+    n.update(calibration(i, s, sign, p, pts, rng))
+    return n
+
+
+def calibration(i, s, sign, p, pts, rng):
+    """The part added on December 26, 2026, after every other number was known: results/calibration.json."""
+    K, n = json.loads((ROOT / "results" / "calibration.json").read_text()), {}
+    n["cal.checked"] = i(json.loads((ROOT / "results" / "calibration.recount.json").read_text())["checked"])
+    n["cal.groups"], n["cal.shared"], n["cal.largest"], n["cal2.groups"] = i(K["groups"]["first"]["groups"]), i(K["groups"]["first"]["in_shared"]), i(K["groups"]["first"]["largest"]), i(K["groups"]["second"]["groups"])
+    for k, g in K["sets"].items():
+        t = f"cal.{k}."
+        n.update({t + "cases": i(g["cases"]), t + "stated": p(g["stated"]), t + "accepted": p(g["accepted"]), t + "ece": s(g["ece"]), t + "ece.range": rng(g["ece_range"]), t + "ece.people": rng(g["ece_range_people"]),
+                  t + "ece.ten": s(g["ece_ten_equal_count"]), t + "perfect": s(g["ece_if_perfect"][1]), t + "brier": s(g["brier"]), t + "base": s(g["uncertainty"]), t + "rel": s(g["reliability"]), t + "res": s(g["resolution"]), t + "luck": s(g["resolution_by_luck"]),
+                  t + "skill": sign(g["skill"]), t + "skill.range": rng(g["skill_range"], sign), t + "skill.people": rng(g["skill_range_people"], sign), t + "agent.range": rng(g["agent_range"])})
+    for k in ("first", "second", "clear", "before", "after"):
+        for b in K["bars"][k]:
+            if (at := round(100 * b["bar"])) in (90, 95, 99) and b["n"]:
+                t = f"buy.{k}.{at}."
+                n.update({t + "n": i(b["n"]), t + "share": p(b["share"]), t + "rate": p(b["rate"]), t + "low": p(b["low"]), t + "high": p(b["high"]), t + "range": rng(b["range"], p), t + "people": rng(b["range_people"], p), t + "not": i(b["n"] - b["accepted"])})
+    reach = next(b for b in K["bars"]["first"] if b["rate"] >= .9)
+    n["buy.reach"], n["buy.reach.before"] = p(reach["bar"]), p(reach["bar"] - .01)
+    for k, b in K["other_rules"].items(): n[f"rule.{k}.range"] = rng(b["range"], p)
+    for k in ("first", "clear"):
+        b = K["better_than_no_bar"][k]; n[f"nobar.{k}"], n[f"nobar.{k}.range"], n[f"nobar.{k}.people"] = pts(b["points"]), rng(b["range"], pts), rng(b["range_people"], pts)
+    n["gap.issues"] = rng(K["gap"]["range"], pts)
+    f = K["forward"]
+    n.update({"fwd.cases": i(f["cases"]), "fwd.stated": s(f["stated"]), "fwd.rate": s(f["past_rate"]), "fwd.told": s(f["translated"]), "fwd.diff": sign(f["stated_minus_rate"]), "fwd.diff.range": rng(f["stated_minus_rate_range"], sign), "fwd.diff.people": rng(f["stated_minus_rate_people"], sign),
+              "fwd.told.diff": sign(f["translated_minus_rate"]), "fwd.told.people": rng(f["translated_minus_rate_people"], sign), "fwd.ece.stated": s(f["ece_stated"]), "fwd.ece.told": s(f["ece_translated"])})
+    for m, t in (("2026-10", "oct"), ("2026-11", "nov"), ("2026-12", "dec")):
+        for k, g in K["months"][m].items(): n.update({f"exp.{t}.{k}.not": i(g["n"] - g["accepted"]), f"exp.{t}.{k}": p(g["rate"]), f"exp.{t}.{k}.n": i(g["n"]), f"exp.{t}.{k}.low": p(g["low"]), f"exp.{t}.{k}.high": p(g["high"])})
+    for k, g in K["checks"].items(): n["need." + k] = i(g["to_settle"])
+    for t, v in K["in_a_row"].items(): n["row." + t.rstrip("%")] = i(v)
     return n
 
 

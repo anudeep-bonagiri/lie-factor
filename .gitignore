@@ -38,3 +38,6 @@ paper/*.aux
 paper/*.log
 paper/*.out
 paper/main.pdf
+
+# the official NeurIPS style file and LaTeX packages, downloaded by paper/style.py and not ours to publish
+paper/style/

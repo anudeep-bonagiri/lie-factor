@@ -55,6 +55,10 @@ for (const m of months) { const h = first.filter((r) => when(r).startsWith(m) &&
 const logC = (n, k) => { let s = 0; for (let i = 1; i <= k; i++) s += Math.log(n - k + i) - Math.log(i); return s; }, tail = (n, k, p) => { let s = 0; for (let i = k; i <= n; i++) s += Math.exp(logC(n, i) + i * Math.log(p) + (n - i) * Math.log(1 - p)); return s; };
 const lower = (k, n) => { let a = 0, b = 1; for (let i = 0; i < 60; i++) { const m = (a + b) / 2; if (tail(n, k, m) < .05) a = m; else b = m; } return a; };
 for (const [k, v] of Object.entries(T.checks)) { const n = v.n, ok = Math.round(v.rate * n); if (Math.abs(lower(ok, n) - v.low) > 1e-6) { bad++; console.log("DIFFERENT limit", k); } checked++; }
+// Is that many checks enough 8 times in 10, and one fewer not?  Walk the binomial at the target to find the count that settles it, then ask how often the real share gets there.
+const point = (n, p) => { const a = [n * Math.log(1 - p)]; for (let k = 1; k <= n; k++) a.push(a[k - 1] + Math.log(n - k + 1) - Math.log(k) + Math.log(p) - Math.log(1 - p)); return a.map(Math.exp); };
+const often = (n, p, t = .9) => { const at = point(n, t), real = point(n, p); let s = 0, got = 0; if (p > t) { for (let k = n; k >= 0 && (s += at[k]) <= .05; k--) got += real[k]; } else for (let k = 0; k <= n && (s += at[k]) < .05; k++) got += real[k]; return got; };
+for (const [k, v] of Object.entries(T.checks)) if (v.to_settle < 5000) { checked += 2; if (!(often(v.to_settle, v.rate) >= .8 && often(v.to_settle - 1, v.rate) < .8)) { bad++; console.log("DIFFERENT number of checks", k, v.to_settle); } }
 for (const [t, n] of Object.entries(T.in_a_row)) same(`${n} in a row for ${t}`, Math.ceil(Math.log(.05) / Math.log(parseFloat(t) / 100)), n);
 
 fs.writeFileSync(`${ROOT}results/calibration.recount.json`, JSON.stringify({ checked, different: bad }, null, 1) + "\n");

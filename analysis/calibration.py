@@ -11,7 +11,7 @@ import ledger, rules
 from run import plain_click
 from stats import DRAWS, SEED, auc, resample
 
-BINS, BAR, TARGETS = 15, .9, (.80, .85, .90)
+BINS, BAR = 15, .9
 when = lambda r: r.get("closedAt", r.get("dismissedAt"))
 
 
@@ -98,7 +98,7 @@ def bought(c, y, issue, who, bar):
     """What a bar lets through, and the share of it that people accepted."""
     hi = c >= bar - 1e-9; n, k = int(hi.sum()), int(y[hi].sum())
     f = lambda i: y[i][hi[i]].mean() if hi[i].any() else np.nan
-    return dict(bar=bar, n=n, share=n / len(c), accepted=k, rate=k / n if n else None, low=low_limit(k, n) if n else None,
+    return dict(bar=bar, n=n, share=n / len(c), accepted=k, rate=k / n if n else None, low=low_limit(k, n) if n else None, high=high_limit(k, n) if n else None,
                 range=resample(f, len(c), issue) if n else None, range_people=resample(f, len(c), who) if n else None)
 
 
@@ -131,14 +131,11 @@ def months(rows, c, y):
     return out
 
 
-def checks(p, target, power=.8, most=4000):
+def checks(p, target, power=.8, most=50_000):
     """How many random checks until the count settles it 8 times in 10: the 95% limit clears the target (when p is above it) or falls under it (when p is below)."""
-    ok = []
-    for n in range(1, most):
-        k = np.arange(n + 1)
-        good = beta.ppf(.05, k, n - k + 1) >= target if p > target else beta.ppf(.95, k + 1, n - k) < target
-        ok.append(binom.pmf(k, n, p)[np.nan_to_num(good, nan=0).astype(bool)].sum() >= power)
-    ok = np.array(ok)
+    n = np.arange(1, most)
+    if p > target: ok = binom.sf(binom.isf(.05, n, target), n, p) >= power       # the lower limit reaches the target when so many would come up less than 1 time in 20 at the target itself
+    else: ok = binom.cdf(binom.ppf(.05, n, target) - 1, n, p) >= power           # the same from below for the upper limit
     return int(np.flatnonzero(~ok)[-1] + 2) if ok[-1] else None  # the count after which it never drops back
 
 
@@ -161,7 +158,8 @@ def main():
     out["sets"] = {k: calibration(*a) for k, a in arrays.items()}
     out["diagram"] = {k: diagram(*a[:3]) for k, a in arrays.items()}
     out["bars"] = {k: [bought(*a, round(b, 2)) for b in np.arange(.80, .995, .01)] for k, a in arrays.items()}
-    out["no_bar"] = {k: dict(n=len(a[1]), rate=float(a[1].mean())) for k, a in arrays.items()}
+    sure = np.array([float(r.get("verifyVerdict") == "confirmed") for r in first])  # the same count for two rules that do not use the number: always, and the second AI confirms
+    out["other_rules"] = dict(always=bought(np.ones(len(first)), *arrays["first"][1:], .5), confirmed=bought(sure, *arrays["first"][1:], .5))
     out["better_than_no_bar"] = {}
     for k in ("first", "clear"):  # the share accepted at the bar minus the share accepted with no bar at all
         c, y, g, w = arrays[k]; f = lambda i: y[i][c[i] >= BAR].mean() - y[i].mean()
@@ -170,8 +168,8 @@ def main():
     gap = lambda i: y[i][c[i] >= BAR].mean() - y[i][c[i] < BAR].mean()
     out["gap"] = dict(points=float(gap(np.arange(len(c)))), range=resample(gap, len(c), g))
     out["forward"], out["months"] = forward(first, *arrays["first"]), months(first, c, y)
-    real = {"vscode_90": out["bars"]["first"][10], "vscode_95": out["bars"]["first"][15], "smaller_90": out["bars"]["second"][10]}
-    out["checks"] = {k: dict(rate=v["rate"], n=v["n"], low=v["low"], **{f"to_settle_{t:.0%}": checks(v["rate"], t) for t in TARGETS}) for k, v in real.items()}
+    real = {"vscode_90": out["bars"]["first"][10], "vscode_95": out["bars"]["first"][15], "vscode_99": out["bars"]["first"][19], "always": out["other_rules"]["always"], "confirmed": out["other_rules"]["confirmed"], "clear_90": out["bars"]["clear"][10], "smaller_90": out["bars"]["second"][10]}
+    out["checks"] = {k: dict(rate=v["rate"], n=v["n"], low=v["low"], to_settle=checks(v["rate"], BAR)) for k, v in real.items()}
     out["in_a_row"] = {f"{t:.0%}": in_a_row(t) for t in (.80, .85, .90, .95, .99)}
     (ledger.ROOT / "results" / "calibration.json").write_text(json.dumps(out, indent=1, default=float) + "\n")
     print(json.dumps({k: v for k, v in out.items() if k not in ("diagram", "bars")}, indent=1, default=float))
