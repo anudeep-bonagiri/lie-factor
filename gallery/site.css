@@ -42,7 +42,7 @@ nav.head { position: sticky; top: 0; z-index: 2; }
 dialog { border: 0; padding: 26px 26px 22px; margin: auto; width: min(460px, calc(100vw - 32px)); max-height: calc(100svh - 32px); overflow: auto; color: var(--ink); background: #fff; box-shadow: 0 2px 3px rgb(31 42 48 / .25), 0 18px 40px rgb(31 42 48 / .28); rotate: .5deg; }
 dialog::backdrop { background: rgb(31 42 48 / .24); }
 @media (min-width: 860px) { dialog { margin-right: max(40px, calc(50vw - 460px)); } }
-dialog h2 { font-size: 25px; margin-bottom: 14px; }
+dialog h2 { font-size: 25px; margin-bottom: 14px; outline: 0; }
 dialog dl { display: grid; gap: 12px; } dialog dt { color: var(--soft); font-size: 16px; } dialog dd { margin: 0; font-size: 19px; line-height: 1.35; } dialog dd.no { color: var(--red); font-weight: 600; }
 dialog p { font-size: 16px; color: var(--soft); margin: 14px 0; border-top: 1px solid var(--heavy); padding-top: 12px; }
 .row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
@@ -64,5 +64,6 @@ details { max-width: 44em; border-top: 1px solid var(--heavy); } details:last-of
 summary { cursor: pointer; padding: 13px 0; font-weight: 600; } details p { padding-bottom: 16px; }
 footer { max-width: 1120px; margin: auto; padding: 20px 20px 48px; font-size: 16px; color: var(--soft); }
 @media (max-width: 359px) { .pencil { font-size: 15px !important; } .pencil svg { width: 44px; } .pencil span { padding: 0 12px 0 8px; } }
+@media (max-width: 299px) { .pencil { font-size: 14px !important; } .pencil svg { width: 36px; } .pencil::after { width: 9px; } .head > * { padding: 10px 9px !important; } }
 @media (max-width: 480px) { .head > * { padding: 10px 14px; } .pencil { font-size: 17px; } section { padding: 56px 20px; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

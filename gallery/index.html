@@ -21,7 +21,7 @@
     <figure id="mark"><figcaption><b data-n="above">83%</b><span>90% sure or more</span></figcaption><div data-sheet="100 17 10 11" data-label="83 dots and 17 red crosses"></div></figure>
     <figure><figcaption><b data-n="below">77%</b><span>less sure</span></figcaption><div data-sheet="100 23 10 4" data-label="77 dots and 23 red crosses"></div></figure>
   </div>
-  <p class="answer">Being 90% sure bought about <b data-n="gap">5.5</b> points. The team that runs the agent <a href="https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper" target="_blank" rel="noopener noreferrer">checked its most confident requests and found at least 1 in 5 wrong</a>.</p>
+  <p class="answer">Being 90% sure bought about <b data-n="gap">5.5</b> points, and that could be zero. The team that runs the agent <a href="https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper" target="_blank" rel="noopener noreferrer">checked its most confident requests and found at least 1 in 5 wrong</a>.</p>
   <p class="key"><span data-n="cases">1,751</span> requests to close VS Code reports, decided by people. <i>Red: they did something else.</i></p>
   <button class="pencil" type="button" id="show"><svg viewBox="0 0 56 54" aria-hidden="true"><path fill="#e3c79a" d="M56 0 16 21v12l40 21z"/><path fill="#bf3626" d="M22 17.8 2 27l20 9.2z"/><path fill="#d5503f" d="M56 0 47 4.7 56 13z"/><path fill="#9c281a" d="M56 54 47 49.3 56 41z"/></svg><span>Show me one they turned down</span></button>
 </div>
@@ -30,7 +30,8 @@
   <div class="bars" role="img" aria-label="Share of its proposals at 90% or more: July 40%, August 53%, September 77%, October 88%, November 93%, December 93%" id="bars"></div>
   <div class="words"><h2>90% sure did not stay 90% sure</h2>
   <p>This is how many of its proposals cleared a 90% bar each month. In July, <b data-n="jul">40%</b> did. In December, <b data-n="dec">93%</b>.</p>
-  <p>If you had set that bar in summer, it would have stopped almost nothing by winter. You would not have touched a thing.</p></div>
+  <p>If you had set that bar in summer, it would have stopped almost nothing by winter. You would not have touched a thing.</p>
+  <p>The team kept changing the agent's prompt. The rule for 90% in it stayed word for word the same in every version they published. Yet one version put <b data-n="prompt.low">11%</b> of its proposals there, and another, three weeks later, <b data-n="prompt.high">96%</b>.</p></div>
 </section>
 
 <section>
@@ -43,7 +44,8 @@
 <section class="end">
   <div><h2>What could be wrong here</h2>
   <details><summary>Doing something else does not prove the agent wrong</summary><p>I measure whether people went along with it. They can be wrong too. Of the <span data-n="rejected">330</span> times they did not, up to <span data-n="plain.idle">156</span> may only be a click on GitHub's plain Close button. Leave those out and people agreed <span data-n="clear.share">89%</span> of the time. The agent's number then scored <span data-n="clear.agent">0.548</span>.</p></details>
-  <details><summary>The number was better at first</summary><p>Until late October it scored <span data-n="before.agent">0.654</span>. Then a bot began closing some reports by itself, and on what was left for people it scored <span data-n="after.agent">0.545</span>.</p></details>
+  <details><summary>The gap could be zero, and another bar gives another gap</summary><p>Draw the 45 people again and again, and the gap runs from <span data-n="gap.people">−0.2 to 11.8</span> points. With the bar at 80% it is <span data-n="gap80">21.9</span> points, but only <span data-n="gap80.below">96</span> requests are below that. The agent is told to ask for a close only when it is highly confident, so it seldom gives a low number.</p></details>
+  <details><summary>The number was better at first</summary><p>Until late October it scored <span data-n="before.agent">0.654</span>. Then a bot began closing some reports by itself, and on what was left for people it scored <span data-n="after.agent">0.545</span>. In that later part the newest prompt did better, <span data-n="prompt.newest">0.623</span> against <span data-n="prompt.older">0.504</span> for the older ones.</p></details>
   <details><summary>I looked at VS Code before the rules were written</summary><p>So those numbers are a first finding, not a test. The smaller projects were the test, and I had not opened them. <span data-n="two.persons">10</span> people decided there, and <span data-n="two.persons.both">9</span> of them also decided on VS Code.</p></details>
   <details><summary>A model that reads the proposals was not shown to do better</summary><p>It learned from <span data-n="text.learn">703</span> earlier decisions and scored <span data-n="text.main">0.590</span> on later ones. The agent's number scored <span data-n="text.agent">0.546</span> on the same cases. That is too close to call.</p></details>
   <details><summary>It is one agent and one company</summary><p><span data-n="people">45</span> people made the decisions, and five of them made <span data-n="topfive">49%</span>. Another agent could do better or worse. Score your own.</p></details></div>
@@ -54,7 +56,7 @@
 <footer>By Anudeep Bonagiri, UTSA, December 2026. Microsoft and the VS Code team had no part in it.</footer>
 
 <dialog id="slip" aria-labelledby="slip-title">
-  <h2 id="slip-title">Are these two bug reports the same?</h2>
+  <h2 id="slip-title" tabindex="-1" autofocus>Are these two bug reports the same?</h2>
   <dl>
     <div><dt>The agent</dt><dd>Yes. 95% sure.</dd></div>
     <div><dt>A second AI</dt><dd>Yes.</dd></div>
