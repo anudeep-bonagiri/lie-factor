@@ -21,6 +21,8 @@ Before that I knew the names of the eight repositories and what the team's post 
 
 `python analysis/ledger.py second && python analysis/run.py second`
 
+What Git shows about the order: the kill test was committed at 14:26:09, the freeze (`92286af`) at 14:31:00 and the second set's result (`55e1021`) at 14:31:42, so 42 seconds apart. The times are from my own computer, and the repository went to GitHub the next day, so no outside clock backs them. The second commit holds two result files and nothing else. The two commands below write them. Run again on 2026-12-26 with the ledger already on disk, they took 7 seconds and wrote the same files.
+
 115 human-decided cases in 7 of the 8 repositories, 110 accepted. The agent's number scored 0.865 (0.714 to 0.986). The frozen limit was 0.65, so **Q1 failed**. The second AI led by +0.128 (-0.105 to +0.399): same direction, not settled.
 
 ## 3. Recount
