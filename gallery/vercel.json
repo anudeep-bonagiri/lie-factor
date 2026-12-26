@@ -26,6 +26,7 @@
       "permanent": false
     }
   ],
+  "cleanUrls": true,
   "framework": null,
   "buildCommand": "node deploy/prepare.mjs",
   "outputDirectory": "_out",
