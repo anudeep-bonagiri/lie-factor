@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Read 20 reports</title><link rel="icon" href="icon.svg">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#1d262c;font:18px/1.5 system-ui,-apple-system,sans-serif}
+main{max-width:620px;margin:0 auto;padding:28px 18px 80px}h1{font-size:30px;line-height:1.15;margin:0 0 14px}h2{font-size:22px;margin:0 0 6px}ol,ul{padding-left:22px}li{margin:6px 0}
+button,.open{display:block;width:100%;min-height:52px;margin:10px 0;padding:12px 16px;border:2px solid #1d262c;border-radius:8px;background:#fff;color:inherit;font:inherit;text-align:left;cursor:pointer;text-decoration:none}
+.open,.go{background:#1d262c;color:#fff;text-align:center;font-weight:700}button[aria-pressed=true]{background:#ffd84d;font-weight:700}
+.sets{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.sets button{text-align:center;padding:12px 0}.bar{height:8px;background:#d9ddd6;border-radius:4px;margin:0 0 22px}.bar i{display:block;height:100%;background:#1d262c;border-radius:4px}
+.nav{display:flex;gap:10px}.nav button{text-align:center}textarea{width:100%;min-height:120px;font:16px/1.4 ui-monospace,monospace;padding:12px;border:2px solid #1d262c;border-radius:8px}small{color:#4c575e}
+:focus-visible{outline:3px solid #2a66d9;outline-offset:2px}
+</style></head><body><main id="m"></main>
+<script>
+const N=[307203,176982,152688,319712,350246,321823,309494,258368,353485,312320,332983,282523,309661,322887,284183,314010,289048,335903,338133,255314,269599,280831,336106,319255,316615,260069,336980,143826,307293,293640,283871,289218,305409,242999,94513,313936,329771,337471,336783,295728,292926,207713,325325,343915,120270,330911,287278,306803,346274,327964,337633,333190,162936,321248,317757,319691,269183,341400,331092,299693,316716,334461,341029,320851,264577,326093,321080,320533,335509,309453,350701,336422,310102,337799,330821,291238,282790,299605,313193,331812,316391,313718,295976,288332,331494,346719,345186,338202,296933,328476,130172,335931,281851,338652,328128,291303,341042,334160,287286,333894];
+const A=["They closed it because it's the same as another report","They closed it because it's already fixed, or what it asks for already exists","They closed it for any other reason (works as meant, not planned, can't be repeated, just a question, somebody else's job)","They left it open, or opened it again and left it open","I can't tell from the page"];
+const m=document.getElementById('m'),q=new URLSearchParams(location.search);let set=+q.get('set')||0,at=-1,got={};
+const key=()=>'read20-'+set,save=()=>{try{localStorage.setItem(key(),JSON.stringify(got))}catch{}},load=()=>{try{got=JSON.parse(localStorage.getItem(key()))||{}}catch{got={}}};
+const el=(h)=>{m.innerHTML=h;scrollTo(0,0);const f=m.querySelector('h1,h2');if(f){f.tabIndex=-1;f.focus({preventScroll:true})}};
+function start(){if(set>=1&&set<=5)load();el(`<h1>Read 20 short reports</h1><p>It takes about 30 to 40 minutes. You read public bug reports about a code editor and say how the team settled each one. You don't need to know how to code.</p>
+<p><b>Pick the set number you were given:</b></p><div class="sets">${[1,2,3,4,5].map(i=>`<button data-s="${i}" aria-pressed="${i===set}">${i}</button>`).join('')}</div>
+<ol><li>Open the report. Read the whole page: the report, the comments, the labels, and what happened at the bottom.</li><li>Come back and pick one answer.</li><li>At the end, copy one line and paste it in the form.</li></ol>
+<ul><li>Work alone, and please don't look up what this is for until you're done.</li><li>GitHub writes "completed" when nobody picks a reason, so go by the whole page, not that word.</li><li>Ignore anything that happened after December 24, 2026.</li><li>Not sure? "I can't tell" is a fine answer.</li></ul>
+<p><small>For people 18 or older. Your answers stay on this device until you paste them. You can stop any time and come back.</small></p>
+<button class="go" id="go" ${set?'':'disabled'}>${Object.keys(got).length?'Keep going':'Start'}</button>`);
+m.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{set=+b.dataset.s;got={};start()});document.getElementById('go').onclick=()=>{const f=[...Array(20).keys()].find(i=>!got[i+1]);at=f===undefined?20:f;show()}}
+function show(){if(at>=20)return end();const n=N[(set-1)*20+at],c=at+1;el(`<div class="bar"><i style="width:${Object.keys(got).length*5}%"></i></div><h2>Report ${c} of 20</h2>
+<a class="open" href="https://github.com/microsoft/vscode/issues/${n}" target="_blank" rel="noopener noreferrer">Open the report</a><p><b>How did the team settle it?</b></p>
+${A.map((t,i)=>`<button data-a="${i+1}" aria-pressed="${got[c]===i+1}">${t}</button>`).join('')}<div class="nav"><button id="b">Back</button><button id="n" ${got[c]?'':'disabled'}>Next</button></div>`);
+m.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{got[c]=+b.dataset.a;save();m.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x===b));document.getElementById('n').disabled=false});
+document.getElementById('b').onclick=()=>{at--;at<0?start():show()};document.getElementById('n').onclick=()=>{at++;show()}}
+function end(){const miss=[...Array(20).keys()].filter(i=>!got[i+1]);if(miss.length){at=miss[0];return show()}const line=`SET ${set} | `+[...Array(20).keys()].map(i=>`${(set-1)*20+i+1}:${got[i+1]}`).join(' ');
+el(`<h1>Done. Thank you!</h1><p>Copy this line and paste it into the form.</p><textarea id="t" readonly>${line}</textarea><button class="go" id="c">Copy the line</button><button id="b">Change an answer</button>`);
+document.getElementById('c').onclick=async e=>{const t=document.getElementById('t');t.select();try{await navigator.clipboard.writeText(line);e.target.textContent='Copied'}catch{e.target.textContent=document.execCommand('copy')?'Copied':'Press and hold the text to copy it'}};document.getElementById('b').onclick=()=>{at=19;show()}}
+start();
+</script></body></html>
