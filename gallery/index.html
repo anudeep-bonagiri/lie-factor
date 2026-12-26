@@ -21,11 +21,12 @@
     <figure id="mark"><figcaption><b data-n="above">83%</b><span>90% sure or more</span></figcaption><div data-sheet="100 17 10 11" data-label="83 dots and 17 red crosses"></div></figure>
     <figure><figcaption><b data-n="below">77%</b><span>less sure</span></figcaption><div data-sheet="100 23 10 4" data-label="77 dots and 23 red crosses"></div></figure>
   </div>
+  <p class="answer">Being 90% sure bought about <b data-n="gap">5.5</b> points. The team that runs the agent <a href="https://code.visualstudio.com/blogs/2026/12/10/vscode-sweeper" target="_blank" rel="noopener noreferrer">checked its most confident requests and found at least 1 in 5 wrong</a>.</p>
   <p class="key"><span data-n="cases">1,751</span> requests to close VS Code reports, decided by people. <i>Red: they did something else.</i></p>
   <button class="pencil" type="button" id="show"><svg viewBox="0 0 56 54" aria-hidden="true"><path fill="#e3c79a" d="M56 0 16 21v12l40 21z"/><path fill="#bf3626" d="M22 17.8 2 27l20 9.2z"/><path fill="#d5503f" d="M56 0 47 4.7 56 13z"/><path fill="#9c281a" d="M56 54 47 49.3 56 41z"/></svg><span>Show me one they turned down</span></button>
 </div>
 
-<section>
+<section id="moved">
   <div class="bars" role="img" aria-label="Share of its proposals at 90% or more: July 40%, August 53%, September 77%, October 88%, November 93%, December 93%" id="bars"></div>
   <div class="words"><h2>90% sure did not stay 90% sure</h2>
   <p>This is how many of its proposals cleared a 90% bar each month. In July, <b data-n="jul">40%</b> did. In December, <b data-n="dec">93%</b>.</p>
@@ -60,7 +61,7 @@
     <div><dt>Someone on the team</dt><dd class="no">No.</dd></div>
   </dl>
   <p>Both are about commenting out CSS. One asks for line comments. The other asks to fix block comments. An agent acting alone would have closed it.</p>
-  <div class="row"><button type="button" id="shut">Back to the sheet</button><a href="https://github.com/microsoft/vscode/issues/330214" target="_blank" rel="noopener noreferrer">Issue 330214 on GitHub</a></div>
+  <div class="row"><button type="button" id="shut">Back to the sheet</button><button type="button" id="next" class="line">See how the 90% bar moved</button><a href="https://github.com/microsoft/vscode/issues/330214" target="_blank" rel="noopener noreferrer">Issue 330214 on GitHub</a></div>
 </dialog>
 <script type="module" src="page.js"></script>
 </body>

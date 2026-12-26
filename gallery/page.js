@@ -6,6 +6,7 @@ holder.firstChild.insertAdjacentHTML("beforeend", `<path class="ring" d="${ring(
 let wait;
 $("#show").addEventListener("click", () => { mark.classList.add("on"); clearTimeout(wait); wait = setTimeout(() => slip.open || slip.showModal(), still ? 0 : 650); });
 $("#shut").addEventListener("click", () => slip.close());
+$("#next").addEventListener("click", () => { slip.close(); $("#moved").scrollIntoView({ behavior: still ? "auto" : "smooth" }); });
 slip.addEventListener("click", (e) => { if (e.target === slip) slip.close(); });
 slip.addEventListener("close", () => { mark.classList.remove("on"); $("#show").focus({ preventScroll: true }); });
 

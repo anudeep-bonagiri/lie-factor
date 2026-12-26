@@ -20,10 +20,11 @@ nav.head { position: sticky; top: 0; z-index: 2; }
 
 .first { min-height: calc(100svh - 50px); max-width: 1120px; margin: auto; padding: 18px 20px 20px; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; align-items: center; }
 .first h1 { font-size: clamp(27px, 3.6vw, 46px); text-align: center; max-width: 17em; }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 9vw, 130px); width: min(100%, 800px, max(320px, 135svh - 340px)); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(22px, 9vw, 130px); width: min(100%, 800px, max(320px, 135svh - 510px)); }
 .pair figcaption { display: flex; flex-direction: column; margin-bottom: 8px; }
 .pair b { font-size: clamp(54px, 8.4vw, 104px); font-weight: 600; line-height: .95; letter-spacing: -.035em; }
 .pair span { font-size: clamp(16px, 1.6vw, 20px); }
+.answer { text-wrap: balance; font-size: clamp(18px, 1.7vw, 21px); line-height: 1.35; text-align: center; max-width: 34em; }
 .key { text-wrap: balance; font-size: 16px; color: var(--soft); text-align: center; }
 .key i { font-style: normal; color: var(--red); }
 #mark .ring { fill: none; stroke: var(--red); stroke-width: 2.6; stroke-linecap: round; stroke-dasharray: 130; stroke-dashoffset: 130; }
@@ -47,6 +48,8 @@ dialog p { font-size: 16px; color: var(--soft); margin: 14px 0; border-top: 1px 
 .row { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
 .row a, .row button { min-height: 44px; display: inline-flex; align-items: center; font: 600 17px/1.2 Familjen, sans-serif; }
 .row button { appearance: none; background: var(--ink); color: #fff; border: 0; padding: 0 20px; cursor: pointer; }
+.row button.line { background: none; color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
+#moved { scroll-margin-top: 50px; }
 
 section { max-width: 1120px; margin: auto; padding: 72px 20px; display: grid; gap: 28px clamp(28px, 6vw, 84px); align-items: center; border-top: 1.5px solid var(--ink); }
 section h2 { font-size: clamp(27px, 3vw, 38px); margin-bottom: 14px; }
