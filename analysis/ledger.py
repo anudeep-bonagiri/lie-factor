@@ -21,7 +21,7 @@ KEEP = """number triageAction previousTriageAction closeReason proposedLabel con
 currentState stateReason closedAt closerRole closedLabels proposedCommentUsed autoClosedAt autoObjectedAt
 dismissedAt dismissedKind closeVerdict priorCloseVerdict reopenedAt fixedSha
 verifyVerdict verifiedAt verifyEngine verifyCanonicalKind refutedBefore canonical closedDuplicateOf
-closedByPr closedByCommit""".split()
+closedByPr closedByCommit policyHash""".split()
 
 
 def git(*args, data=None):
