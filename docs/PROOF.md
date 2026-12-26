@@ -58,3 +58,16 @@ What a reader should know:
 - VS Code release numbers stay in the texts, so a model can still guess roughly when a case was written.
 - The language model put 70% of its weight on yes or no on average, and the rest on other first words. Its score uses only the share between the two.
 - `checks/recount.mjs` reads the outcomes again and compares every pair for all four models on both sets: 15 values, 0 different.
+
+## 2026-12-26 15:14 PASS command: `node checks/recount.mjs first`
+Commit: e380e9d
+Exit 0 in 1 s
+```
+{
+  set: 'first',
+  checked: 90,
+  different: 0,
+  proposals_in_index: 2558,
+  index_rows_that_differ: 0
+} and 8 of the text test
+```
