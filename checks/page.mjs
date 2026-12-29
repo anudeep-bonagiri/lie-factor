@@ -12,6 +12,8 @@ for (const file of ["index.html", "slides.html"]) {
   say(sheets.length && sheets.every((s) => want[s]), `${file}: the crosses add up (${sheets.join(", ")})`);
 }
 const said = new Set(Object.values(N).join(" ").replaceAll("\u2212", "-").match(/\d[\d,]*(?:\.\d+)?%?/g)), agreed = new Set(["90%", "95%", "0.5", "0.65", "0.9", "0.95", "80%", "85%", "6.1"]); // the bars, a coin flip, the frozen limit, the two scores in the team's own sentence, and a model's version
+// the five readers: how many cases they answered, and kappa with its range to two places, from the one scoring run
+const readers = JSON.parse(read("results/agreement.json")); for (const n of [readers.answered, ...[readers.kappa, ...readers.kappa_range].map((x) => x.toFixed(2))]) agreed.add(String(n));
 for (const file of ["README.md", "docs/PROOF.md"]) {
   const got = read(file).replace(/`[^`]*`|\$\d+|https?:\/\/[^\s)]+/g, " ").match(/(?<![\w.:])(?:\d+\.\d+|\d+%|\d{1,3},\d{3}|\d{3})(?![\w])%?/g) ?? [], odd = [...new Set(got)].filter((x) => !said.has(x) && !agreed.has(x));
   say(got.length > 10 && !odd.length, `${file}: ${got.length} results quoted, all true` + (odd.length ? ": " + odd.join(", ") : ""));
