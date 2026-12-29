@@ -50,7 +50,7 @@ This part was worked out last, after every other result was known, so it describ
 | Python | decides what counts as a human decision, and as accepted | [analysis/rules.py](analysis/rules.py) |
 | NumPy | area under the ROC curve, and the resamples behind each range | [analysis/stats.py](analysis/stats.py) |
 | NumPy, SciPy | calibration error, Brier score, what each bar buys and how many checks it needs | [analysis/calibration.py](analysis/calibration.py) |
-| Python | draws a blind sheet for a second reader and scores it with Cohen's kappa | [analysis/agreement.py](analysis/agreement.py) |
+| Python | draws a blind sheet of 100 cases for other readers and scores it with Cohen's kappa | [analysis/agreement.py](analysis/agreement.py) |
 | Node.js | counts everything again from the written definitions | [checks/recount.mjs](checks/recount.mjs), [checks/recount_calibration.mjs](checks/recount_calibration.mjs) |
 | PyTorch, Transformers | run Qwen3-Embedding-8B and Qwen3-32B (in 4 bits) over the proposals | [analysis/text_gpu.py](analysis/text_gpu.py) |
 | scikit-learn | learns from earlier decisions and scores later ones | [analysis/text_models.py](analysis/text_models.py) |
@@ -97,7 +97,7 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 - A second AI did better than the number in the main version (0.625 against 0.529 on 1,094 cases). Under the strict definition the lead is gone.
 - One agent, one company, 45 people. In the smaller projects, 10 people, 9 of them the same.
 - With the plain clicks left out the calibration error is 0.046 and not 0.100.
-- No second person has checked the outcomes yet. `labels/second_reader.csv` holds a hundred links for that, with no hint of what the agent said. It is empty today.
+- Five other people read 100 of the outcomes, 20 each, with no hint of what the agent or the rules said. They agreed with the rules on 85 of the 96 they could judge (kappa 0.77, 0.63 to 0.89). Each case was read once, and they took 5 to 16 minutes for 20 cases. The university was not asked whether this needs a review.
 
 ## Where things are
 
@@ -106,7 +106,7 @@ The file needs a header with `confidence` (0 to 1), `accepted` (1 or 0) and, if 
 - `docs/PROOF.md`: the runs, with dates, and what later reviews corrected
 - `analysis/`: the definitions as code, the statistics, one command per result file
 - `results/`: every count
-- `labels/`: the empty sheet for a second reader, and how to fill it
+- `labels/`: the 100 cases with the readers' answers, how they were asked, and which readers count
 - `paper/`: LaTeX, figures, and a place for one drawing made by hand (`paper/hand/README.md`)
 
 ## Data

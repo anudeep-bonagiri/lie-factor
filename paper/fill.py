@@ -111,6 +111,10 @@ def numbers():
     shares = [v["share"] for m, v in two["months"].items() if m >= "2026-08"]; n["two.month.low"], n["two.month.high"] = p(min(shares)), p(max(shares))
     n["commit"] = one["commit"][:12]
     n.update(calibration(i, s, sign, p, pts, rng))
+    a = json.loads((ROOT / "results" / "agreement.json").read_text())  # the five readers, scored once on December 29, 2026
+    n.update({"read.unsure": i(a["unsure"]), "read.compared": i(a["compared"]), "read.same": i(a["same"]), "read.only_person": i(a["table"]["only_person"]), "read.only_rules": i(a["table"]["only_rules"]),
+              "read.kappa": s(a["kappa"]), "read.kappa.range": rng(a["kappa_range"]), "read.weighted": s(a["kappa_weighted"]), "read.weighted.range": rng(a["kappa_weighted_range"]),
+              "read.share": p(a["accepted_if_the_person_is_right"]), "read.share.rules": p(a["accepted_by_rules"]), "read.plain": i(a["plain_clicks"]), "read.plain.yes": i(a["plain_clicks_read_as_going_along"])})
     return n
 
 

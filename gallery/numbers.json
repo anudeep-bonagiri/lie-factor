@@ -791,5 +791,18 @@
  "row.85": "19",
  "row.90": "29",
  "row.95": "59",
- "row.99": "299"
+ "row.99": "299",
+ "read.unsure": "4",
+ "read.compared": "96",
+ "read.same": "85",
+ "read.only_person": "7",
+ "read.only_rules": "4",
+ "read.kappa": "0.770",
+ "read.kappa.range": "0.627 to 0.894",
+ "read.weighted": "0.715",
+ "read.weighted.range": "0.541 to 0.884",
+ "read.share": "78%",
+ "read.share.rules": "81%",
+ "read.plain": "26",
+ "read.plain.yes": "4"
 }

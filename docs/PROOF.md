@@ -88,7 +88,7 @@ What a reader should know:
 - With 45 people the ranges that resample people are more than twice as wide. The error before the first automatic close is then no longer clearly above chance.
 - The number of checks (147, 414 and so on) takes the share seen in this data as the true one, and asks how many random checks settle it 8 times in 10.
 - The bars were tried in steps of one point from 80% to 99%. No bar up to 98% bought 90% on VS Code.
-- The sheet for a second reader was drawn on the same day with a fixed seed. Every link leads to an issue that is still there. Nobody has filled it in.
+- The sheet for a second reader was drawn on the same day with a fixed seed. Every link leads to an issue that is still there. Nobody had filled it in that day. On 2026-12-29 the answers of five readers were scored once with `analysis/agreement.py report`: 85 of 96 the same, kappa 0.770 (0.627 to 0.894), 4 not sure.
 
 ## 2026-12-26 15:14 PASS command: `node checks/recount.mjs first`
 Commit: e380e9d

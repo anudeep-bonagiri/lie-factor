@@ -18,7 +18,7 @@ ALLOWED = {
     "92": "cases in the team's own check, cited", "22": "cited, Kaddour et al.", "77": "cited, Kaddour et al.", "330214": "issue number", "133843": "issue number", "0.555": "the first look, whose script was not kept",
     "24": "date, and millions of records, cited", "26": "date", "17": "date", "7": "date", "85": "a lower bar", "6.1": "name of a model, cited", "5.5": "name of a model, cited", "607": "the team's own count of dropped proposals, cited", "2026": "date", "84": "start of an axis", "4": "step 4 of the list", "3": "third of four points",
     "15": "number of bins, calibration.BINS", "0.05": "the one-sided 95% limit", "97.5": "the upper end of a 95% range", "8": "8 times in 10, calibration.checks", "10": "8 times in 10", "30": "fewest cases for a solid mark, in figures.py", "99": "a bar, and a share to earn",
-    "80": "the share a team might need, an example", "50": "half of the second reader's sheet, agreement.EACH", "35": "minutes on the GPU, docs/PROOF.md", "21.9": "GB on the GPU, docs/PROOF.md", "2.0": "Apache 2.0, a licence"}
+    "80": "the share a team might need, an example", "50": "half of the readers' sheet, agreement.EACH", "20": "issues per reader", "18": "the readers' least age", "29": "date", "40": "minutes the readers were told to expect", "16": "most minutes a reader reported", "35": "minutes on the GPU, docs/PROOF.md", "21.9": "GB on the GPU, docs/PROOF.md", "2.0": "Apache 2.0, a licence"}
 bad = []
 say = lambda ok, what: (print(("ok   " if ok else "FAIL ") + what), None if ok else bad.append(what))
 numbers, src = fill.numbers(), (ROOT / "paper" / "main.tex").read_text().replace(r"\input{checklist.tex}", (ROOT / "paper" / "checklist.tex").read_text())
@@ -70,6 +70,9 @@ claims = {
     "first set passes the kill test": all(one["rules"][k]["agent"] <= .65 for k in one["rules"]) and one["checks"]["no agent comment"]["agent"] <= .65,
     "lead holds only under main": [one["rules"][k]["both"]["lead_range"][0] > 0 for k in ("strict", "main", "loose")] == [False, True, False],
     "all second-set cases at 95% or more were accepted": two["bar"]["top"]["accepted"] == two["bar"]["top"]["n"]}
+read = json.loads((ROOT / "results" / "agreement.json").read_text()); t = read["table"]; seen = read["same"] / read["compared"]
+yes, went = (t["both_accepted"] + t["only_rules"]) / read["compared"], (t["both_accepted"] + t["only_person"]) / read["compared"]; chance = yes * went + (1 - yes) * (1 - went)
+claims |= {"readers: the four cells add up and kappa comes out the same from them": sum(t.values()) == read["compared"] == 100 - read["unsure"] and t["both_accepted"] + t["neither"] == read["same"] and abs((seen - chance) / (1 - chance) - read["kappa"]) < 1e-9}
 cal = json.loads((ROOT / "results" / "calibration.json").read_text())
 S, bars, year = cal["sets"], {k: {round(b["bar"], 2): b for b in v} for k, v in cal["bars"].items()}, cal["months"]
 claims |= {
