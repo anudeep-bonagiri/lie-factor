@@ -1,0 +1,53 @@
+% The 16 questions of the NeurIPS 2026 paper checklist, word for word. The guidelines under each question are left out.
+\section*{NeurIPS paper checklist}
+This paper was not submitted to NeurIPS. It uses that conference's preprint layout and answers its checklist, because the event it was written for judges against that standard. The questions are the ones of 2026, without the guidelines printed under them.
+\begin{enumerate}\small\setlength{\itemsep}{3pt}
+\item \textbf{Claims.} Do the main claims made in the abstract and introduction accurately reflect the paper's contributions and scope?
+
+\answerYes{} The abstract and Section 1 say what was measured, on what, and that the main result failed on the second set.
+\item \textbf{Limitations.} Does the paper discuss the limitations of the work performed by the authors?
+
+\answerYes{} Section~\ref{sec:limits}. Section~\ref{sec:order} says what was not blind.
+\item \textbf{Theory assumptions and proofs.} For each theoretical result, does the paper provide the full set of assumptions and a complete (and correct) proof?
+
+\answerNA{} There are no theorems. The measures are defined in equations \ref{eq:auc} to \ref{eq:kappa}.
+\item \textbf{Experimental result reproducibility.} Does the paper fully disclose all the information needed to reproduce the main experimental results of the paper to the extent that it affects the main claims and/or conclusions of the paper (regardless of whether the code and data are provided or not)?
+
+\answerYes{} One fixed commit of a public ledger, written definitions, and one command from there to every result. A second program counts again.
+\item \textbf{Open access to data and code.} Does the paper provide open access to the data and code, with sufficient instructions to faithfully reproduce the main experimental results, as described in supplemental material?
+
+\answerYes{} The code is public. The data is public at its source and is downloaded by a script, because it has no licence that would let me copy it.
+\item \textbf{Experimental setting/details.} Does the paper specify all the training and test details (e.g., data splits, hyperparameters, how they were chosen, type of optimizer) necessary to understand the results?
+
+\answerYes{} Appendix~\ref{app:text} and the committed plan give the split, the inputs, the models and how the penalty was chosen.
+\item \textbf{Experiment statistical significance.} Does the paper report error bars suitably and correctly defined or other appropriate information about the statistical significance of the experiments?
+
+\answerYes{} Every main number has a 95\% bootstrap range. Section~\ref{sec:measures} says what is resampled: cases, people, or groups of related issues.
+\item \textbf{Experiments compute resources.} For each experiment, does the paper provide sufficient information on the computer resources (type of compute workers, memory, time of execution) needed to reproduce the experiments?
+
+\answerYes{} The text test used one rented A100 for 35 minutes, with at most 21.9 GB of memory. The calibration part takes two minutes on a laptop. Everything else runs on a laptop too.
+\item \textbf{Code of ethics.} Does the research conducted in the paper conform, in every respect, with the NeurIPS Code of Ethics \url{https://neurips.cc/public/EthicsGuidelines}?
+
+\answerYes{} The study counts public work records. No person is named in connection with a decision, and account names become numbers as records are read.
+\item \textbf{Broader impacts.} Does the paper discuss both potential positive societal impacts and negative societal impacts of the work performed?
+
+\answerYes{} Sections 1, \ref{sec:instead} and \ref{sec:limits}. A better rule frees people's time. The risk is that a team copies a bar from this paper instead of counting its own, and the paper argues against that.
+\item \textbf{Safeguards.} Does the paper describe safeguards that have been put in place for responsible release of data or models that have a high risk for misuse (e.g., pre-trained language models, image generators, or scraped datasets)?
+
+\answerNA{} No model or dataset is released. The repository holds counts, code and links.
+\item \textbf{Licenses for existing assets.} Are the creators or original owners of assets (e.g., code, data, models), used in the paper, properly credited and are the license and terms of use explicitly mentioned and properly respected?
+
+\answerYes{} Each source is cited. The ledger is public and has no licence, so it is not copied. The two Qwen models are under Apache 2.0. The NeurIPS style file is downloaded from its publisher and not copied.
+\item \textbf{New assets.} Are new assets introduced in the paper well documented and is the documentation provided alongside the assets?
+
+\answerYes{} The code is under the MIT licence, with a README, tests, and written definitions.
+\item \textbf{Crowdsourcing and research with human subjects.} For crowdsourcing experiments and research with human subjects, does the paper include the full text of instructions given to participants and screenshots, if applicable, as well as details about compensation (if any)?
+
+\answerYes{} Five people each read 20 public issue pages and said how the team had settled them. Appendix~\ref{app:reader} gives the question, the answers and the instructions, and the page they used is in the repository. They were not paid. All other outcomes are decisions that a team had already made and published.
+\item \textbf{Institutional review board (IRB) approvals or equivalent for research with human subjects.} Does the paper describe potential risks incurred by study participants, whether such risks were disclosed to the subjects, and whether Institutional Review Board (IRB) approvals (or an equivalent approval/review based on the requirements of your country or institution) were obtained?
+
+\answerNo{} I did not ask my university whether this reading task needs a review. The five readers said that they were 18 or older and that their answers could be counted in a student paper without their names. They judged public web pages, and were asked nothing about themselves except a first name, so that I could thank them, how long it took, and whether anything was confusing. The names are not in the paper or the repository.
+\item \textbf{Declaration of LLM usage.} Does the paper describe the usage of LLMs if it is an important, original, or non-standard component of the core methods in this research? Note that if the LLM is used only for writing, editing, or formatting purposes and does \emph{not} impact the core methodology, scientific rigor, or originality of the research, declaration is not required.
+
+\answerYes{} The last section before the references says what an AI assistant did. Appendix~\ref{app:text} describes the two language models in the text test.
+\end{enumerate}

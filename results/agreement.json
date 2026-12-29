@@ -1,0 +1,26 @@
+{
+ "answered": 100,
+ "unsure": 4,
+ "compared": 96,
+ "same": 85,
+ "table": {
+  "both_accepted": 46,
+  "only_rules": 4,
+  "only_person": 7,
+  "neither": 39
+ },
+ "kappa": 0.7698343504795115,
+ "kappa_range": [
+  0.6269430051813467,
+  0.8939929328621907
+ ],
+ "kappa_weighted": 0.7150382426259506,
+ "kappa_weighted_range": [
+  0.5405661317518545,
+  0.8835812475880344
+ ],
+ "accepted_by_rules": 0.8115362649914335,
+ "accepted_if_the_person_is_right": 0.7752926278151617,
+ "plain_clicks": 26,
+ "plain_clicks_read_as_going_along": 4
+}

@@ -62,13 +62,33 @@ What a reader should know:
 - `checks/recount.mjs` reads the outcomes again and compares every pair for all four models on both sets: 15 values, 0 different.
 
 ## 6. What a second strict review added, 2026-12-26
-Found after the paper was finished, so none of this is in the PDF yet. `python checks/prompt_history.py`, then `python analysis/after.py`. `checks/recount.mjs` counts 74 of these values again: 0 different.
+Found after the first version of the paper was finished. The paper marks it with a double dagger, apart from the frozen question. `python checks/prompt_history.py`, then `python analysis/after.py`. `checks/recount.mjs` counts 74 of these values again: 0 different.
 - **29 prompt versions.** Every record carries the hash of the prompt that made it. Among the 17 versions with at least 30 proposals, the share at 90% or more runs from 11% (38 proposals, August 25 to 31) to 96% (127 proposals, September 19 and 20). By kind of reason, first version against second: duplicates 20% of 10 and 98% of 59, already fixed 67% of 3 and 98% of 43, judgement 0% of 25 and 88% of 25.
 - **One wording of the rule.** The team has published the prompt since August 17. 14 of the 15 versions used since then can be read, and they made 2,696 of the 3,433 proposals. The paragraph on what the confidence means is the same in all 14.
 - **After the first automatic close,** the newest prompt scores 0.623 (0.526 to 0.719) on 209 decisions, 41 not accepted, and the older ones 0.504 (0.449 to 0.559) on 501. The difference is +0.119 (+0.009 to +0.232). I picked this split after seeing the data.
 - **Other bars.** The gap in the share accepted is 21.9 points at 80% (people resampled: 11.2 to 33.9, only 96 decisions below), 12.3 at 85% (4.1 to 22.6) and 7.0 at 95% (2.7 to 11.0). At 90% it is 5.5 (−0.2 to 11.8).
 - **A frozen question I had not reported.** Q5, the share at 90% or more by month, for the second set: 95% in August and between 97% and 100% in every month after. No climb there.
 - **`analysis/your_log.py` was too sure.** With 3 accepted and 150 refused it printed `Score 1.000` and no warning. It now warns on the smaller of the two groups, refuses a bar above 1, and leaves out dates it cannot read for certain.
+
+## 7. Calibration and what a bar buys, 2026-12-26
+Added last. Every number above was known, no plan was written first and no limit was set, so this describes the data and tests nothing. The paper marks each number from it with a double dagger. The definitions of a decision and of accepted are the frozen ones.
+
+`python analysis/calibration.py`, about two minutes on a laptop, writes `results/calibration.json`. `node checks/recount_calibration.mjs` works the point values out again from the equations: 299 values, 0 different.
+
+| Set | Cases | Calibration error | An exact number stays under | Brier score | Skill against always saying the average |
+|---|---|---|---|---|---|
+| VS Code | 1,751 | 0.100 (0.083 to 0.119) | 0.020 | 0.161 | -0.051 (-0.076 to -0.026) |
+| Before the first automatic close | 1,041 | 0.058 (0.038 to 0.081) | 0.029 | 0.132 | +0.031 (0.000 to +0.060) |
+| After it | 710 | 0.171 (0.142 to 0.202) | 0.027 | 0.203 | -0.158 (-0.203 to -0.118) |
+| Plain clicks left out | 1,594 | 0.046 (0.032 to 0.062) | 0.021 | 0.099 | -0.016 (-0.038 to +0.006) |
+| Second set | 115 | 0.027 (0.009 to 0.065) | 0.052 | 0.039 | +0.060 (-0.184 to +0.094) |
+
+What a reader should know:
+- The ranges resample groups of related cases. The ledger has one record per issue, but 354 of the 1,751 cases share an original issue or a fixing commit with another case. That leaves 1,526 groups.
+- With 45 people the ranges that resample people are more than twice as wide. The error before the first automatic close is then no longer clearly above chance.
+- The number of checks (147, 414 and so on) takes the share seen in this data as the true one, and asks how many random checks settle it 8 times in 10.
+- The bars were tried in steps of one point from 80% to 99%. No bar up to 98% bought 90% on VS Code.
+- The sheet for a second reader was drawn on the same day with a fixed seed. Every link leads to an issue that is still there. Nobody had filled it in that day. On 2026-12-29 the answers of five readers were scored once with `analysis/agreement.py report`: 85 of 96 the same, kappa 0.770 (0.627 to 0.894), 4 not sure.
 
 ## 2026-12-26 15:14 PASS command: `node checks/recount.mjs first`
 Commit: e380e9d

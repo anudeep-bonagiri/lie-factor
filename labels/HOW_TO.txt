@@ -1,0 +1,30 @@
+Second reader, 100 cases
+========================
+
+Thank you for doing this. Please do it alone, and do not open the paper, the page or the rest of this repository first. They would tell you what the answer is meant to be.
+
+1. Open second_reader.csv in any spreadsheet program.
+2. Open the link of a case. It is a report in the public VS Code issue tracker.
+3. Read the whole page: the report, the comments, the labels and the events at the bottom. Then ask:
+
+      How did the VS Code team settle this report?
+
+4. Write one number in the "answer" column:
+
+      1   They closed it because it is the same as another report.
+      2   They closed it because it is already fixed, or because what it asks for already exists.
+      3   They closed it for any other reason: it works as meant, it is not planned, it cannot be repeated, it is a question, it belongs to somebody else.
+      4   They left it open, or opened it again and left it open.
+      5   I cannot tell from the page.
+
+5. "note" is for anything you want to say. It can stay empty.
+
+Good to know
+- GitHub writes "completed" next to a close when nobody picks a reason. So go by the whole page and not by that word alone.
+- Judge the page as it was on December 24, 2026. Leave out anything that happened after that day.
+- Do not write people's names in the notes.
+- Answer all 100 before anyone looks at the result.
+
+When all 100 are filled, save the file as CSV in the same place and run:
+
+      python analysis/agreement.py report

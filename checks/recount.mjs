@@ -131,6 +131,6 @@ for (const repo of theirs.repositories) {
   }
 }
 if (moved > inIndex * .005) { bad++; console.log("index and ledger disagree on", moved, "of", inIndex); }
-const report = { set: which, checked, different: bad, proposals_in_index: inIndex, index_rows_that_differ: moved };
+const report = { set: which, checked, different: bad, proposals_in_index: inIndex, index_rows_that_differ: moved, ...(prompts ? { prompts_and_other_bars: prompts } : {}) }; // the last one is apart, so the count of checks in the paper and the video stays what it was
 fs.writeFileSync(`${ROOT}results/${which}.recount.json`, JSON.stringify(report, null, 1) + "\n");
 console.log(report, `and ${text} of the text test` + (prompts ? `, ${prompts} of the prompt versions and other bars` : "")); process.exit(bad ? 1 : 0);

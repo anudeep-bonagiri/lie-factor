@@ -1,0 +1,15 @@
+Which readers count
+===================
+
+Written on December 28, 2026, after the five lines came in and before any of them was compared with the rules.
+
+Why it is needed: four of the five lines reached the form within one minute, and the readers gave times of 5 to 16 minutes where the page says 30 to 40. So how each set was read has to be settled first.
+
+1. A set counts if one person read all 20 reports in it, alone, without knowing what the study was about, and did no other set. The author cannot be a reader. The author says for each set whether this holds.
+2. It does not matter who typed the line into the form.
+3. A short time does not remove a set. The times are reported.
+4. A set that does not count can be read again by a new person, before the result is known.
+5. analysis/agreement.py needs all 100 answers. If any set is still missing at midday on December 31, 2026, no agreement is reported and the paper keeps saying that no second person has checked the outcomes.
+6. If all five count, the script runs once and the paper gives the result, whatever it is.
+
+The author's answers, December 29, 2026, still before any answer was scored: five different people, one set each. Each worked alone, was not paid and did not know what the study was about. All five sets count. The university was not asked whether this needs a review.

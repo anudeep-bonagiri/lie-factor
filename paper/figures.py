@@ -9,7 +9,7 @@ from matplotlib import font_manager as fm
 from matplotlib.ticker import FuncFormatter
 
 ROOT = Path(__file__).resolve().parent.parent
-R = {k: json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in ("first", "second", "after")}
+R = {k: json.loads((ROOT / "results" / f"{k}.json").read_text()) for k in ("first", "second", "after", "calibration")}
 INK, SOFT, RED, PAD, RULE = "#1f2a30", "#55646b", "#c23a2a", "#eef3e7", "#d5e0ca"
 for f in (ROOT / "fonts").glob("FamiljenGrotesk-*.ttf"):
     fm.fontManager.addfont(f)
@@ -18,7 +18,7 @@ plt.rcParams.update({"font.family": "Familjen Grotesk", "font.size": 8.5, "text.
                      "axes.spines.top": False, "axes.spines.right": False, "xtick.major.width": .6, "ytick.major.width": .6, "axes.unicode_minus": True})
 TILT = {False: 9.4, True: 9.9}  # the dashed line as drawn, in degrees
 WEB = False  # the slides use the same figures drawn smaller, so the lettering comes out larger
-size = lambda w, h: (w * .8, h * .86) if WEB else (w, h)
+size = lambda w, h: (w * .8, h * .86) if WEB else (w * 5.5 / 6.5, h * .84)  # the text of the paper is 5.5 inches wide
 BOLD = "Familjen Grotesk Bold"
 logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
 pct = FuncFormatter(lambda v, _: f"{v:.0%}")
@@ -65,19 +65,20 @@ def stack(ax, marks, wide, size, step=.01):
 
 def marks():
     one, a = R["first"], R["after"]
-    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.9 if WEB else 5.0), height_ratios=[2.6 if WEB else 2.4, 1], sharex=True)
-    fig.subplots_adjust(.13 if WEB else .105, .1 if WEB else .085, .995, .99, hspace=.06)
-    stack(top, a["marks"], 4, 3.7)
-    hi = max(m["accepted"] for m in a["marks"]) // 4 + (27 if WEB else 25); lo = max(m["rejected"] for m in a["marks"]) // 4 + 3
+    fig, (top, low) = plt.subplots(2, 1, figsize=size(6.5, 5.9 if WEB else 4.2), height_ratios=[2.6 if WEB else 2.35, 1], sharex=True)
+    fig.subplots_adjust(.13 if WEB else .115, .1 if WEB else .13, .995, .99, hspace=.06)
+    wide = 4 if WEB else 5
+    stack(top, a["marks"], wide, 3.7 if WEB else 2.7)
+    hi = max(m["accepted"] for m in a["marks"]) // wide + (27 if WEB else 31); lo = max(m["rejected"] for m in a["marks"]) // wide + 3
     top.set_ylim(-lo, hi); top.set_yticks([]); top.spines["left"].set_visible(False); top.spines["bottom"].set_visible(False)
     top.tick_params(bottom=False); top.axhline(0, color=INK, lw=.8, zorder=2)
     pad(top, np.arange(.6, 1.0, .05), range(-10, hi, 10))
     b = one["bar"]
     for x, s, what, ha in ((.888, b["below"], "when it said less", "right"), (.902, b["at_or_above"], "at 90% or more", "left")):
         top.text(x, hi - 1.5, f"{s['share']:.0%}", fontsize=30, fontname=BOLD, ha=ha, va="top")
-        top.text(x, hi - (14.8 if WEB else 14.4), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
+        top.text(x, hi - (14.8 if WEB else 17.6), f"of {s['n']:,} accepted\n{what}", fontsize=8.5, ha=ha, va="top", linespacing=1.25)
     top.axvline(.895, color=INK, lw=.8, ls=(0, (4, 3)), zorder=1)
-    top.text(.615, 9.5, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -8.2, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
+    top.text(.615, 9.5 if WEB else 8, "Each dot: people went along with it", fontsize=8.5, va="center"); top.text(.615, -8.2 if WEB else -6.6, "Each cross: they did something else", fontsize=8.5, color=RED, va="center")
     x = np.array([.6, 1.0]); low.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
     low.text(.622, .672, "if the number meant what it says", fontsize=8, color=SOFT, rotation=TILT[WEB], rotation_mode="anchor", va="bottom")
     B = one["bands"]
@@ -117,30 +118,47 @@ def scores():
 
 def months():
     m = R["first"]["months"]; names = dict(zip(["06", "07", "08", "09", "10", "11", "12"], ["Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]))
-    fig, ax = plt.subplots(figsize=size(6.5, 2.0)); fig.subplots_adjust(.07, .2, .995, .97)
+    fig, ax = plt.subplots(figsize=(2.68, 1.45)); fig.subplots_adjust(.15, .125, .995, .97)
     for i, (k, v) in enumerate(m.items()):
-        ax.bar(i, v["share"], width=.62, color=INK, zorder=2); ax.text(i, v["share"] + .025, f"{v['share']:.0%}", ha="center", fontname=BOLD, fontsize=10.5)
-        ax.text(i, .035, f"{v['proposals']:,}", ha="center", color="white", fontsize=7.5)
+        ax.bar(i, v["share"], width=.78, color=INK, zorder=2); ax.text(i, v["share"] + .025, f"{v['share']:.0%}", ha="center", fontname=BOLD, fontsize=8.5)
+        ax.text(i, .035, f"{v['proposals']:,}", ha="center", color="white", fontsize=6)
     ax.set_xticks(range(len(m)), [names[k[-2:]] for k in m]); ax.tick_params(axis="x", length=0, labelcolor=INK); ax.set_ylim(0, 1.09); ax.set_yticks([0, .5, 1]); ax.yaxis.set_major_formatter(pct)
     pad(ax, None, [.25, .5, .75, 1]); ax.spines["left"].set_visible(False); ax.tick_params(axis="y", length=0); save(fig, "months")
 
 
+def prompts():
+    """One dot per version of the prompt: the share of its proposals at 90% or more. The rule for 90% can be read from August 17 on."""
+    import datetime as dt
+    day = lambda t: dt.date.fromisoformat(t).toordinal()
+    V = [v for v in R["after"]["prompts"]["all"] if v["proposals"] >= 30]; P = R["after"]["prompts"]
+    fig, ax = plt.subplots(figsize=(2.68, 1.45)); fig.subplots_adjust(.15, .125, .985, .97)
+    x = [(day(v["first"]) + day(v["last"])) / 2 for v in V]; end = day("2026-12-31")
+    ax.axvspan(day("2026-08-17"), end, color=RULE, alpha=.75, lw=0, zorder=0); ax.plot(x, [v["share"] for v in V], color=SOFT, lw=.7, zorder=2)
+    ax.scatter(x, [v["share"] for v in V], s=[8 + v["proposals"] * .11 for v in V], color=INK, edgecolor=PAD, linewidth=.8, zorder=3)
+    for k, dx, dy, ha in (("low", 5, -.005, "left"), ("high", -4, .055, "right")):
+        i = next(j for j, v in enumerate(V) if v["version"] == P[k]["version"]); ax.text(x[i] + dx, V[i]["share"] + dy, f"{V[i]['share']:.0%}", fontname=BOLD, fontsize=8.5, ha=ha, va="center")
+    ax.text(end - 3, .3, "same rule for 90%\nin all of these", fontsize=7.5, ha="right", va="center", linespacing=1.15)
+    ax.set_xlim(day("2026-06-20"), end); ax.set_ylim(0, 1.09); ax.set_yticks([0, .5, 1]); ax.yaxis.set_major_formatter(pct)
+    ax.set_xticks([day(f"2026-{m:02}-15") for m in range(7, 13)], ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]); ax.tick_params(axis="x", length=0, labelcolor=INK); ax.tick_params(axis="y", length=0)
+    pad(ax, None, [.25, .5, .75, 1]); ax.spines["left"].set_visible(False); save(fig, "prompts")
+
+
 def second():
     two, a = R["second"], R["after"]
-    fig, ax = plt.subplots(figsize=size(6.5, 1.75)); fig.subplots_adjust(.02, .235, .995, .98)
-    stack(ax, a["marks_second"], 4, 17)
-    ax.axhline(0, color=INK, lw=.8, zorder=2); ax.set_xlim(.835, .997); ax.set_ylim(-2.4, 7.2); ax.set_yticks([]); ax.xaxis.set_major_formatter(pct)
+    fig, ax = plt.subplots(figsize=size(6.5, 1.55)); fig.subplots_adjust(.01, .3, .995, .97)
+    stack(ax, a["marks_second"], 4, 13)
+    ax.axhline(0, color=INK, lw=.8, zorder=2); ax.set_xlim(.835, .997); ax.set_ylim(-2.6, 7.4); ax.set_yticks([]); ax.xaxis.set_major_formatter(pct)
     pad(ax, np.arange(.84, 1.0, .01), range(-2, 8, 2)); ax.spines["left"].set_visible(False); ax.spines["bottom"].set_visible(False); ax.tick_params(axis="x", length=0)
     s = two["rules"]["main"]
-    ax.text(.838, 5.6, f"{s['accepted']} accepted", fontsize=13, fontname=BOLD, va="center"); ax.text(.838, -1.3, f"{s['rejected']} not", fontsize=13, fontname=BOLD, color=RED, va="center")
-    ax.set_xlabel("How sure the agent said it was"); save(fig, "second")
+    ax.text(.838, 5.6, f"{s['accepted']} accepted", fontsize=12, fontname=BOLD, va="center"); ax.text(.838, -1.4, f"{s['rejected']} not", fontsize=12, fontname=BOLD, color=RED, va="center")
+    ax.set_xlabel("How sure the agent said it was", labelpad=1.5); save(fig, "second")
 
 
 def text():
     """The text test: every model and the agent's number on the same later cases, then the smaller projects, then what was said against what happened."""
     t = R["after"]["text"]; rows = [("The agent's own number", None), ("Main model: meaning", "vectors"), ("Words", "words"), ("Language model, asked", "asked"), ("Kind of reason alone", "reason")]
-    fig, (a, b, c) = plt.subplots(1, 3, figsize=size(6.5, 2.05)); fig.subplots_adjust(0, .175, 1, .8)
-    for ax, (left, wide) in zip((a, b, c), ((.2, .225), (.437, .225), (.735, .258))): ax.set_position([left, .175, wide, .625])
+    fig, (a, b, c) = plt.subplots(1, 3, figsize=size(6.5, 2.6)); fig.subplots_adjust(0, .175, 1, .8)
+    for ax, (left, wide) in zip((a, b, c), ((.245, .215), (.472, .215), (.775, .22))): ax.set_position([left, .175, wide, .625])
     y = -np.arange(len(rows), dtype=float)
     for ax, g, name in ((a, t["test"], f"VS Code, {t['test']['cases']} cases"), (b, t["second"], f"Smaller projects, {t['second']['cases']}")):
         for (_, k), v in zip(rows, y):
@@ -149,7 +167,7 @@ def text():
             ax.scatter(score, v, s=34 if k is None else 24, marker="o" if k is None else "s", color=INK if k is None else PAD, zorder=3, edgecolor=PAD if k is None else INK, linewidth=1 if k is None else 1.2)
             ax.text(1.3, v, f"{score:.3f}", ha="right", va="center", fontsize=8, fontname=BOLD)
         ax.axvline(.5, color=RED, lw=1, zorder=1); ax.axvline(.7, color=SOFT, lw=.8, ls=(0, (4, 3)), zorder=1)
-        ax.text(.5, .66, "coin flip", ha="center", fontsize=7.5, color=RED); ax.text(.72, .66, "fair", ha="center", fontsize=7.5, color=SOFT)
+        ax.text(.56, .66, "coin flip", ha="right", fontsize=7.5, color=RED); ax.text(.66, .66, "fair", ha="left", fontsize=7.5, color=SOFT)
         ax.set_xlim(.18, 1.32); ax.set_xticks([.3, .5, .7, .9]); ax.set_ylim(y[-1] - .55, .55); pad(ax, [.2, .4, .6, .8]); ax.spines["left"].set_visible(False)
         ax.set_title(name, fontsize=8.5, fontname=BOLD, loc="left", pad=13); ax.tick_params(axis="y", length=0, labelcolor=INK)
     a.set_yticks(y, [r[0] for r in rows], fontsize=8.2); b.set_yticks([])
@@ -158,14 +176,58 @@ def text():
         c.plot(np.arange(len(g)), [k["mean"] for k in g], color=INK if agent else SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
         for q, k in zip(x, g): c.plot([q] * 2, k["range"], color=INK, lw=1.2, zorder=3, solid_capstyle="round")
         c.scatter(x, [k["share"] for k in g], s=28 if agent else 22, marker=m, color=INK if agent else PAD, zorder=4, edgecolor=PAD if agent else INK, linewidth=1 if agent else 1.2)
-    c.text(1.9, t["calibration"]["agent"][2]["mean"] + .022, "what the agent said", fontsize=7.5, ha="center", color=INK)
+    c.text(-.3, .985 if not WEB else .97, "what the agent said", fontsize=7.5, ha="left", va="center", color=INK)
     c.set_xlim(-.4, 4.4); c.set_ylim(.58, 1.02); c.set_xticks([-.35, 4.35], ["least sure", "most sure"]); [q.set_ha(h) for q, h in zip(c.get_xticklabels(), ("left", "right"))]; c.set_yticks([.6, .7, .8, .9, 1]); c.yaxis.set_major_formatter(pct)
     c.tick_params(axis="x", length=0); pad(c, None, [.6, .7, .8, .9, 1])
     c.set_title("Said, and accepted", fontsize=8.5, fontname=BOLD, loc="left", pad=13); save(fig, "text")
 
 
+def reliability():
+    """What the agent said against what people did, on the same stated numbers, with the number of cases in each bin underneath."""
+    K = R["calibration"]; panels = [("before", "VS Code, before the bot"), ("after", "VS Code, after"), ("second", "Smaller projects")]
+    fig, axes = plt.subplots(2, 3, figsize=(5.5, 2.45), height_ratios=[4.2, 1], sharex=True, sharey="row"); fig.subplots_adjust(.112, .185, .995, .92, hspace=.07, wspace=.07)
+    for (k, name), top, low in zip(panels, axes[0], axes[1]):
+        B, s = K["diagram"][k], K["sets"][k]; x = np.array([.57, 1.0]); top.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2)
+        for b in B:
+            few = b["n"] < 30  # under 30 cases a share says little, so the mark is hollow and has no range
+            top.plot([b["stated"]] * 2, [b["stated"], b["share"]], color=RED, lw=3.2, alpha=.28, zorder=2, solid_capstyle="butt")
+            if not few: top.plot([b["stated"]] * 2, b["range"], color=INK, lw=1.3, zorder=3, solid_capstyle="round")
+            top.scatter(b["stated"], b["share"], s=20 if few else 30, color=PAD if few else INK, zorder=4, edgecolor=INK if few else PAD, linewidth=1)
+        top.text(.99, .455, f"{s['ece']:.3f}", fontsize=17, fontname=BOLD, va="center", ha="right"); top.text(.99, .362, "calibration error", fontsize=8, va="center", ha="right")
+        top.set_title(name, fontsize=9, fontname=BOLD, loc="left", pad=4); pad(top, np.arange(.6, 1.01, .1), np.arange(.4, 1.01, .1))
+        low.bar([(b["low"] + b["high"]) / 2 for b in B], [b["n"] / s["cases"] for b in B], width=.052, color=INK, zorder=2)
+        for b in B: low.text((b["low"] + b["high"]) / 2, b["n"] / s["cases"] + .05, f"{b['n']:,}", ha="center", fontsize=6.8, color=INK)
+        pad(low, np.arange(.6, 1.01, .1)); low.set_ylim(0, 1.02); low.set_yticks([]); low.spines["left"].set_visible(False)
+        low.set_xlim(.565, 1.005); low.set_xticks([.6, .7, .8, .9]); low.xaxis.set_major_formatter(pct); top.tick_params(bottom=False); top.spines["bottom"].set_visible(False)
+    a = axes[0][0]; a.set_ylim(.315, 1.06); a.set_yticks([.4, .5, .6, .7, .8, .9, 1]); a.yaxis.set_major_formatter(pct); a.set_ylabel("Share accepted"); axes[1][0].set_ylabel("Cases", labelpad=24)
+    axes[0][0].text(.612, .63, "if it meant what it says", fontsize=7.2, color=SOFT, rotation=32.3, rotation_mode="anchor", va="bottom")
+    axes[1][1].set_xlabel("How sure the agent said it was"); save(fig, "reliability")
+
+
+def bought():
+    """Left: the share accepted above each bar. Right: the 90% bar by month of decision, beside what the log up to then had promised."""
+    K = R["calibration"]; fig, (a, b) = plt.subplots(1, 2, figsize=(5.5, 2.2), sharey=True, width_ratios=[1.25, 1]); fig.subplots_adjust(.112, .195, .995, .905, wspace=.06)
+    x = np.array([.795, .995]); a.plot(x, x, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=2); a.text(.9935, .9865, "what the bar says", fontsize=7.5, color=SOFT, rotation=21.5, rotation_mode="anchor", va="top", ha="right")
+    for k, name, mark, at in (("second", "Smaller projects", "s", (.801, .9)), ("first", "VS Code", "o", (.801, .782))):
+        B = [v for v in K["bars"][k] if v["n"] >= 30]; X = [v["bar"] for v in B]
+        a.fill_between(X, [v["range"][0] for v in B], [v["range"][1] for v in B], color=INK, alpha=.13, lw=0, zorder=1)
+        a.plot(X, [v["rate"] for v in B], color=INK, lw=1.3, zorder=3)
+        a.scatter(X[::5], [v["rate"] for v in B][::5], s=26, marker=mark, color=INK if mark == "o" else PAD, edgecolor=PAD if mark == "o" else INK, linewidth=1.1, zorder=4)
+        a.text(*at, name, fontsize=8.5, fontname=BOLD, va="center")
+    v = K["bars"]["first"][10]; a.annotate(f"a 90% bar\nbought {v['rate']:.0%}", (.9, v["rate"] - .006), (.905, .757), fontsize=8, va="center", ha="left", linespacing=1.15, arrowprops=dict(arrowstyle="-", color=INK, lw=.6, shrinkA=0, shrinkB=1, relpos=(0, .8)))
+    a.set_xlim(.795, .996); a.set_ylim(.658, 1.008); a.set_yticks([.7, .8, .9, 1]); a.xaxis.set_major_formatter(pct); a.yaxis.set_major_formatter(pct); a.set_xticks([.8, .85, .9, .95]); a.set_ylabel("Share accepted above it"); a.set_xlabel("Where the bar is set")
+    pad(a, np.arange(.8, 1, .05), np.arange(.7, 1.01, .05)); a.set_title("What a bar buys", fontsize=9, fontname=BOLD, loc="left", pad=5)
+    M = {k: m for k, m in K["months"].items() if m["now"]}; names = dict(zip(["07", "08", "09", "10", "11", "12"], ["Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]))
+    for i, (k, m) in enumerate(M.items()):
+        n = m["now"]; b.plot([i, i], [n["low"], n["high"]], color=INK, lw=1.3, zorder=3, solid_capstyle="round"); b.scatter(i, n["rate"], s=32, color=INK, edgecolor=PAD, linewidth=1, zorder=4)
+        if m["so_far"]: b.plot([i - .33, i + .33], [m["so_far"]["rate"]] * 2, color=RED, lw=1.8, zorder=2, solid_capstyle="butt")
+    b.axhline(.9, color=SOFT, lw=1, ls=(0, (4, 3)), zorder=1); b.text(5.42, .904, "what the bar says", fontsize=7.5, color=SOFT, ha="right", va="bottom"); b.text(-.45, .674, "red: what the log had shown until then", fontsize=7.5, color=RED, va="center")
+    b.set_xticks(range(len(M)), [names[k[-2:]] for k in M]); b.set_xlim(-.55, 5.5); b.tick_params(axis="y", length=0); b.spines["left"].set_visible(False); b.set_xlabel("Month of the decision")
+    pad(b, None, np.arange(.7, 1.01, .05)); b.set_title("The 90% bar on VS Code", fontsize=9, fontname=BOLD, loc="left", pad=5); save(fig, "bought")
+
+
 if __name__ == "__main__":
-    for f in (flow, marks, scores, months, second, text): f()
+    for f in (flow, marks, reliability, scores, months, prompts, second, bought, text): f()
     WEB = True
     for f in (flow, marks, scores): f()
-    print("drew 6 figures for the paper and 3 for the slides")
+    print("drew 9 figures for the paper and 3 for the slides")

@@ -139,3 +139,48 @@ def test_text_test_finds_nothing_in_noise():
     rng = np.random.default_rng(5); X = rng.normal(0, 1, (400, 20)); ok = rng.random(400) < .7; order = np.arange(400).astype(str)
     f, _ = text_models.fit("vectors", X, None, ok, np.arange(300), order)
     assert .3 < auc(f(np.arange(300, 400)), ok[300:]) < .7
+
+
+def test_calibration_measures_by_hand():
+    import calibration as cal
+    c, y = np.array([.9, .9, .9, .9, .6, .6]), np.array([1, 1, 1, 0, 0, 1.])
+    assert abs(cal.ece(c, y) - (4 * .15 + 2 * .1) / 6) < 1e-12
+    s, rel, res, unc = cal.brier(c, y)
+    assert abs(s - (3 * .01 + .81 + .36 + .16) / 6) < 1e-12 and abs(rel - res + unc - s) < 1e-12
+    assert list(cal.bins([.6, .61, .8, .93, .94, 1.])) == [9, 10, 12, 14, 15, 15]  # a value on an edge belongs to the bin it closes
+    assert list(np.bincount(cal.equal_count(np.linspace(0, 1, 50), 10))) == [5] * 10
+
+
+def test_cases_about_the_same_issue_share_a_group():
+    import calibration as cal
+    rows = [rec(number=1, closedDuplicateOf="9"), rec(number=2, verifyCanonical="9"), rec(number=3, fixedSha="abcdef123456"), rec(number=9, fixedSha="abcdef123499"), rec(number=5),
+            rec(number=6, closedDuplicateOf="5", closedDuplicateOfRepo="other/repo"), rec(number=5, repo="other/repo")]
+    g = cal.groups(rows)
+    assert g[0] == g[1] == g[3] == g[2] and g[5] == g[6] and len(set(g)) == 3 and g[4] not in (g[0], g[5])
+
+
+def test_number_of_checks_does_what_it_says():
+    import calibration as cal
+    assert cal.in_a_row(.9) == 29 and .9 ** 29 < .05 < .9 ** 28
+    assert abs(cal.low_limit(8, 10) - .4931) < 1e-3  # the usual one-sided example
+    rng = np.random.default_rng(6)
+    for p, target, n in ((.7, .9, cal.checks(.7, .9)), (.97, .9, cal.checks(.97, .9))):
+        k = rng.binomial(n, p, 4000); settled = [cal.low_limit(x, n) >= target if p > target else cal.high_limit(x, n) < target for x in k]
+        assert np.mean(settled) > .78, (p, n)
+
+
+def test_agreement_of_two_readers(tmp_path):
+    import agreement
+    a, b = [1] * 25 + [0] * 25, [1] * 20 + [0] * 5 + [1] * 10 + [0] * 15
+    assert abs(agreement.kappa(a, b) - .4) < 1e-12 and agreement.kappa(a, a) == 1  # the textbook 20, 5, 10, 15
+    every = {i: rec(number=i, stateReason="duplicate" if i % 2 else "completed") for i in range(1, 101)}  # every other one closed with GitHub's default
+    out = agreement.compare({i: "1" if i % 2 or i <= 20 else "5" if i == 100 else "3" for i in every}, every)
+    assert out["unsure"] == 1 and out["table"] == dict(both_accepted=50, only_rules=0, only_person=10, neither=39) and out["plain_clicks_read_as_going_along"] == 10
+    assert out["kappa_range"][0] <= out["kappa"] <= out["kappa_range"][1] and abs(out["accepted_if_the_person_is_right"] - (.5 + .5 * 10 / 49)) < 1e-12
+
+
+def test_the_sheet_gives_nothing_away():
+    import agreement, csv
+    rows = list(csv.reader(agreement.SHEET.open(newline="", encoding="utf-8-sig")))
+    assert rows[0] == ["case", "link", "answer", "note"] and len(rows) == 101 and len({r[1] for r in rows}) == 101
+    assert all(r[1].startswith("https://github.com/microsoft/vscode/issues/") for r in rows[1:]) and not any(str(agreement.SHOWN) in r[1] for r in rows)
