@@ -11,3 +11,5 @@ Why it is needed: four of the five lines reached the form within one minute, and
 4. A set that does not count can be read again by a new person, before the result is known.
 5. analysis/agreement.py needs all 100 answers. If any set is still missing at midday on December 31, 2026, no agreement is reported and the paper keeps saying that no second person has checked the outcomes.
 6. If all five count, the script runs once and the paper gives the result, whatever it is.
+
+The author's answers, December 29, 2026, still before any answer was scored: five different people, one set each. Each worked alone, was not paid and did not know what the study was about. All five sets count. The university was not asked whether this needs a review.
